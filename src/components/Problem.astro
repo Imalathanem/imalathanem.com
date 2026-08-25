@@ -1,0 +1,58 @@
+---
+const before = [
+  "İş emri defterde, sayfası yırtılıyor",
+  "Termin tarihi kimin aklındaysa o",
+  "Sevkiyat WhatsApp grubunda kayboluyor",
+  "Ay sonunda kaç iş bitti, kimse bilmiyor",
+] as const;
+
+const after = [
+  "İş emri kayıtta, numarası var",
+  "Termin ekranda, geciken kırmızı",
+  "Sevkiyat irsaliyeye bağlı, plakası belli",
+  "Rapor hazır: açık, üretimde, tamamlanan",
+] as const;
+---
+
+<section class="border-y border-ink/10 bg-card/60">
+  <div class="mx-auto grid max-w-6xl gap-0 px-5 md:grid-cols-2">
+    <div class="border-b border-ink/10 py-12 md:border-r md:border-b-0 md:py-16 md:pr-12">
+      <p class="text-xs font-semibold tracking-[0.2em] text-wait uppercase">Şimdi</p>
+      <h2 class="mt-3 text-2xl font-semibold sm:text-3xl">
+        İş emri defterde, üretim tezgahda, sevkiyat WhatsApp’ta.
+      </h2>
+      <ul class="mt-6 flex flex-col gap-2.5 text-steel">
+        {
+          before.map((item) => (
+            <li class="flex items-start gap-2.5">
+              <span class="mt-0.5 text-wait" aria-hidden="true">
+                ✕
+              </span>
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="py-12 md:py-16 md:pl-12">
+      <p class="text-xs font-semibold tracking-[0.2em] text-copper uppercase">
+        İmalathanem ile
+      </p>
+      <h2 class="mt-3 text-2xl font-semibold sm:text-3xl">
+        İş emrinden üretime, sevkiyata ve tamamlamaya tek akışta yürür.
+      </h2>
+      <ul class="mt-6 flex flex-col gap-2.5 text-steel">
+        {
+          after.map((item) => (
+            <li class="flex items-start gap-2.5">
+              <span class="mt-0.5 font-bold text-ok" aria-hidden="true">
+                ✓
+              </span>
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

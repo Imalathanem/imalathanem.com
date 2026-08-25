@@ -1,0 +1,100 @@
+---
+const steps = [
+  {
+    n: "01",
+    title: "İş emri gir",
+    body: "Ne üretilecek, kim yapacak, ne zaman bitsin — iş emrini aç.",
+    state: "Bekliyor",
+    chip: "chip-wait",
+  },
+  {
+    n: "02",
+    title: "Üretime gönder",
+    body: "Onaylanan iş emrini hatta ver, üretimi takip et.",
+    state: "Üretimde",
+    chip: "chip-run",
+  },
+  {
+    n: "03",
+    title: "Sevkiyatı başlat",
+    body: "Ürün hazır olunca sevkiyatı aç, yola çıkar.",
+    state: "Sevkiyatta",
+    chip: "chip-ship",
+  },
+  {
+    n: "04",
+    title: "İşi tamamla",
+    body: "Teslim bitti, iş emrini kapat. Kayıt tamamlansın.",
+    state: "Tamamlandı",
+    chip: "chip-ok",
+  },
+] as const;
+
+const log = [
+  { time: "08:12", text: "İE-2026-0142 açıldı · Demir Kalıp San.", chip: "chip-wait", state: "Bekliyor" },
+  { time: "09:40", text: "Kesim hattına verildi · 320 adet", chip: "chip-run", state: "Üretimde" },
+  { time: "14:05", text: "Büküm %64 tamamlandı", chip: "chip-run", state: "Üretimde" },
+  { time: "16:30", text: "SVK-0311 irsaliyesi kesildi · 34 KJ 4471", chip: "chip-ship", state: "Sevkiyatta" },
+] as const;
+---
+
+<section id="nasil-calisir" class="border-y border-ink/10 bg-card/50">
+  <div class="mx-auto max-w-6xl px-5 py-20">
+    <p class="text-sm font-semibold tracking-[0.18em] text-copper uppercase">
+      Nasıl çalışır
+    </p>
+    <h2 class="mt-3 max-w-2xl text-3xl font-semibold sm:text-4xl">
+      Dört durum. İş biter.
+    </h2>
+    <p class="mt-3 max-w-lg text-steel">
+      Her iş emri bu dört durumdan geçer. Hangi işin nerede olduğunu aramaya
+      gerek kalmaz.
+    </p>
+
+    <ol class="relative mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+      <span
+        class="pointer-events-none absolute top-5 right-6 left-6 hidden h-px bg-gradient-to-r from-copper/15 via-copper/50 to-ok/50 lg:block"
+        aria-hidden="true"></span>
+      {
+        steps.map((step) => (
+          <li class="relative lg:pr-4">
+            <span
+              class="mono relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-line bg-panel text-xs font-bold text-copper shadow-sm"
+              aria-hidden="true"
+            >
+              {step.n}
+            </span>
+            <h3 class="mt-4 text-2xl font-semibold">{step.title}</h3>
+            <p class="mt-2 text-steel">{step.body}</p>
+            <p class="mt-3">
+              <span class="text-[0.65rem] font-bold tracking-[0.1em] text-wait uppercase">
+                Durum:{" "}
+              </span>
+              <span class:list={["chip", step.chip]}>{step.state}</span>
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="panel mt-14">
+      <div class="panel-bar">
+        <span class="panel-path">Hareket geçmişi · İE-2026-0142</span>
+        <span class="mono ml-auto text-[0.65rem] text-steel">21.08.2026</span>
+      </div>
+      <ul class="divide-y divide-line">
+        {
+          log.map((item) => (
+            <li class="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-4 py-2.5">
+              <span class="mono text-[0.72rem] font-semibold text-wait">
+                {item.time}
+              </span>
+              <span class="min-w-0 flex-1 text-[0.82rem]">{item.text}</span>
+              <span class:list={["chip", item.chip]}>{item.state}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

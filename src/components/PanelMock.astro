@@ -1,0 +1,161 @@
+---
+import { PANEL_HOST } from "../lib/links";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+
+const nav = [
+  { label: "Panel", active: false },
+  { label: "İş emirleri", active: true },
+  { label: "Üretim", active: false },
+  { label: "Sevkiyat", active: false },
+  { label: "Stok", active: false },
+  { label: "Cari", active: false },
+  { label: "Rapor", active: false },
+] as const;
+
+const stats = [
+  { label: "Açık", value: "12" },
+  { label: "Üretimde", value: "5" },
+  { label: "Sevkiyat", value: "3" },
+  { label: "Tamamlanan", value: "47" },
+] as const;
+
+const orders = [
+  {
+    no: "İE-2026-0142",
+    firm: "Demir Kalıp",
+    qty: "320",
+    term: "24 Ağu",
+    state: "Üretimde",
+    chip: "chip-run",
+    pct: 64,
+  },
+  {
+    no: "İE-2026-0141",
+    firm: "Ertaş Mobilya",
+    qty: "75",
+    term: "22 Ağu",
+    state: "Sevkiyatta",
+    chip: "chip-ship",
+    pct: 92,
+  },
+  {
+    no: "İE-2026-0140",
+    firm: "Akın Plastik",
+    qty: "40",
+    term: "27 Ağu",
+    state: "Bekliyor",
+    chip: "chip-wait",
+    pct: 8,
+  },
+  {
+    no: "İE-2026-0139",
+    firm: "Bozkurt Metal",
+    qty: "1.200",
+    term: "19 Ağu",
+    state: "Tamamlandı",
+    chip: "chip-ok",
+    pct: 100,
+  },
+] as const;
+---
+
+<div class={`panel ${className}`} aria-hidden="true">
+  <div class="panel-bar">
+    <span class="panel-dot"></span>
+    <span class="panel-dot"></span>
+    <span class="panel-dot"></span>
+    <span class="panel-path ml-2 truncate">{PANEL_HOST} / is-emirleri</span>
+  </div>
+
+  <div class="flex">
+    <aside class="hidden w-36 shrink-0 border-r border-line bg-panel-sub py-3 sm:block">
+      <p class="px-3 pb-2 text-[0.6rem] font-bold tracking-[0.12em] text-wait uppercase">
+        Menü
+      </p>
+      <ul class="flex flex-col gap-0.5 px-2 text-[0.78rem]">
+        {
+          nav.map((item) => (
+            <li
+              class:list={[
+                "rounded px-2 py-1.5",
+                item.active
+                  ? "bg-copper/12 font-semibold text-copper"
+                  : "text-steel",
+              ]}
+            >
+              {item.label}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-4 border-t border-line px-3 pt-3">
+        <p class="text-[0.6rem] font-bold tracking-[0.12em] text-wait uppercase">
+          Hat durumu
+        </p>
+        <p class="mono mt-1 text-[0.7rem] text-ok">● 3 hat çalışıyor</p>
+      </div>
+    </aside>
+
+    <div class="min-w-0 flex-1">
+      <div class="flex items-center justify-between gap-3 border-b border-line px-3 py-2.5 sm:px-4">
+        <p class="text-sm font-semibold">İş emirleri</p>
+        <span class="rounded bg-copper px-2.5 py-1 text-[0.7rem] font-semibold text-paper">
+          + Yeni iş emri
+        </span>
+      </div>
+
+      <dl class="grid grid-cols-2 gap-2 px-3 py-3 sm:grid-cols-4 sm:px-4">
+        {
+          stats.map((stat) => (
+            <div class="stat-tile">
+              <dt>{stat.label}</dt>
+              <dd>{stat.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <table class="panel-table">
+        <thead>
+          <tr>
+            <th>İş emri</th>
+            <th class="hidden sm:table-cell">Müşteri</th>
+            <th class="hidden md:table-cell">Adet</th>
+            <th class="hidden lg:table-cell">Termin</th>
+            <th>Durum</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            orders.map((order) => (
+              <tr>
+                <td>
+                  <span class="mono block text-[0.72rem] font-semibold whitespace-nowrap">
+                    {order.no}
+                  </span>
+                  <span class="block text-[0.7rem] text-steel sm:hidden">
+                    {order.firm}
+                  </span>
+                  <span class="meter mt-1.5 block max-w-24">
+                    <span style={`width:${order.pct}%`} />
+                  </span>
+                </td>
+                <td class="hidden whitespace-nowrap text-steel sm:table-cell">{order.firm}</td>
+                <td class="mono hidden md:table-cell">{order.qty}</td>
+                <td class="mono hidden text-steel lg:table-cell">{order.term}</td>
+                <td>
+                  <span class:list={["chip", order.chip]}>{order.state}</span>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

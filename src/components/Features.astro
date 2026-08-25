@@ -1,0 +1,68 @@
+---
+import MockOrder from "./mocks/MockOrder.astro";
+import MockProduction from "./mocks/MockProduction.astro";
+import MockShipping from "./mocks/MockShipping.astro";
+import MockDone from "./mocks/MockDone.astro";
+
+const features = [
+  {
+    step: "01",
+    title: "İş emri gir",
+    body: "Siparişi iş emrine çevir. Kim neyi, ne zaman üretecek net olsun.",
+    mock: MockOrder,
+  },
+  {
+    step: "02",
+    title: "Üretime gönder",
+    body: "İş emrini hatta ver. Hangi hatta kaç adet bittiğini anlık gör.",
+    mock: MockProduction,
+  },
+  {
+    step: "03",
+    title: "Sevkiyatı başlat",
+    body: "Hazır ürünü sevk et. Ne yola çıktı, ne depoda kaldı karışmasın.",
+    mock: MockShipping,
+  },
+  {
+    step: "04",
+    title: "İşi tamamla",
+    body: "Teslimi kapat, iş emrini bitir. Atölyede yarım iş kalmasın.",
+    mock: MockDone,
+  },
+];
+---
+
+<section id="ozellikler" class="mx-auto max-w-6xl px-5 py-20">
+  <p class="text-sm font-semibold tracking-[0.18em] text-copper uppercase">
+    Özellikler
+  </p>
+  <h2 class="mt-3 max-w-xl text-3xl font-semibold sm:text-4xl">
+    İş emrinden teslimata, tek akış.
+  </h2>
+  <p class="mt-3 max-w-lg text-steel">
+    Aşağıdaki ekranlar programın kendisinden. Defter, Excel ve WhatsApp yerine
+    tek yerde.
+  </p>
+
+  <div class="mt-10 grid gap-5 sm:grid-cols-2">
+    {
+      features.map((feature) => {
+        const Mock = feature.mock;
+        return (
+          <article class="flex flex-col rounded-lg border border-ink/10 bg-card p-5">
+            <div class="flex items-center gap-3">
+              <span class="mono flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-ink text-[0.75rem] font-bold text-paper">
+                {feature.step}
+              </span>
+              <h3 class="text-2xl font-semibold">{feature.title}</h3>
+            </div>
+            <p class="mt-2 text-steel">{feature.body}</p>
+            <div class="mt-5">
+              <Mock />
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+</section>

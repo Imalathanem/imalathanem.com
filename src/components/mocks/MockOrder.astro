@@ -1,0 +1,54 @@
+---
+const fields = [
+  { label: "Müşteri", value: "Demir Kalıp San. Tic. Ltd." },
+  { label: "Ürün", value: "Sac braket · 3 mm DKP" },
+] as const;
+---
+
+<div class="panel" aria-hidden="true">
+  <div class="panel-bar">
+    <span class="panel-path">Yeni iş emri</span>
+    <span class="mono ml-auto text-[0.65rem] text-copper">İE-2026-0143</span>
+  </div>
+  <div class="flex flex-col gap-2.5 p-4">
+    {
+      fields.map((field) => (
+        <label class="block">
+          <span class="text-[0.6rem] font-bold tracking-[0.1em] text-wait uppercase">
+            {field.label}
+          </span>
+          <span class="mt-1 block rounded border border-line bg-panel-sub px-2.5 py-1.5 text-[0.8rem]">
+            {field.value}
+          </span>
+        </label>
+      ))
+    }
+    <div class="grid grid-cols-2 gap-2.5">
+      <label class="block">
+        <span class="text-[0.6rem] font-bold tracking-[0.1em] text-wait uppercase">
+          Adet
+        </span>
+        <span
+          class="mono mt-1 block rounded border border-line bg-panel-sub px-2.5 py-1.5 text-[0.8rem]"
+        >
+          320
+        </span>
+      </label>
+      <label class="block">
+        <span class="text-[0.6rem] font-bold tracking-[0.1em] text-wait uppercase">
+          Termin
+        </span>
+        <span
+          class="mono mt-1 block rounded border border-line bg-panel-sub px-2.5 py-1.5 text-[0.8rem]"
+        >
+          24.08.2026
+        </span>
+      </label>
+    </div>
+    <span
+      class="mt-1 block rounded bg-copper px-3 py-1.5 text-center text-[0.75rem] font-semibold text-paper"
+    >
+      İş emrini kaydet
+    </span>
+  </div>
+</div>

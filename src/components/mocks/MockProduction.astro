@@ -1,0 +1,31 @@
+---
+const lines = [
+  { name: "Kesim hattı", op: "Hasan U.", pct: 100, note: "320 / 320" },
+  { name: "Büküm", op: "Murat K.", pct: 64, note: "205 / 320" },
+  { name: "Kaynak", op: "Selim A.", pct: 22, note: "70 / 320" },
+  { name: "Boya", op: "—", pct: 0, note: "0 / 320" },
+] as const;
+---
+
+<div class="panel" aria-hidden="true">
+  <div class="panel-bar">
+    <span class="panel-path">Üretim · İE-2026-0142</span>
+    <span class="chip chip-run ml-auto">Üretimde</span>
+  </div>
+  <div class="flex flex-col gap-3 p-4">
+    {
+      lines.map((line) => (
+        <div>
+          <div class="flex items-baseline justify-between gap-2 text-[0.78rem]">
+            <span class="font-semibold">{line.name}</span>
+            <span class="mono text-[0.7rem] text-steel">{line.note}</span>
+          </div>
+          <span class="meter mt-1.5 block">
+            <span style={`width:${line.pct}%`} />
+          </span>
+          <p class="mt-1 text-[0.68rem] text-wait">Operatör: {line.op}</p>
+        </div>
+      ))
+    }
+  </div>
+</div>

@@ -1,0 +1,39 @@
+---
+const rows = [
+  { no: "SVK-0311", firm: "Ertaş Mobilya", plate: "34 KJ 4471", chip: "chip-ship", state: "Yolda" },
+  { no: "SVK-0310", firm: "Bozkurt Metal", plate: "16 AR 2098", chip: "chip-ok", state: "Teslim" },
+  { no: "SVK-0309", firm: "Akın Plastik", plate: "—", chip: "chip-wait", state: "Hazırlanıyor" },
+] as const;
+---
+
+<div class="panel" aria-hidden="true">
+  <div class="panel-bar">
+    <span class="panel-path">Sevkiyat</span>
+    <span class="mono ml-auto text-[0.65rem] text-steel">3 kayıt</span>
+  </div>
+  <table class="panel-table">
+    <thead>
+      <tr>
+        <th>İrsaliye</th>
+        <th>Plaka</th>
+        <th>Durum</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <td>
+              <span class="mono text-[0.75rem] font-semibold">{row.no}</span>
+              <span class="block text-[0.68rem] text-steel">{row.firm}</span>
+            </td>
+            <td class="mono text-[0.72rem] text-steel">{row.plate}</td>
+            <td>
+              <span class:list={["chip", row.chip]}>{row.state}</span>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

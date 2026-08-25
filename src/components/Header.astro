@@ -1,0 +1,79 @@
+---
+import { PANEL_LOGIN, PANEL_SIGNUP } from "../lib/links";
+---
+
+<header class="sticky top-0 z-40 border-b border-ink/10 bg-paper/85 backdrop-blur-md">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
+    <a href="/" class="flex items-center gap-2.5" aria-label="İmalathanem ana sayfa">
+      <img
+        src="/assets/maskot.png"
+        alt=""
+        width="40"
+        height="44"
+        class="h-10 w-auto"
+      />
+      <span class="font-display text-lg font-semibold tracking-tight">İmalathanem</span>
+    </a>
+
+    <nav class="hidden items-center gap-7 text-sm font-medium text-steel md:flex" aria-label="Ana menü">
+      <a class="hover:text-ink" href="/#ozellikler">Özellikler</a>
+      <a class="hover:text-ink" href="/#nasil-calisir">Nasıl çalışır</a>
+      <a class="hover:text-ink" href="/blog" aria-current={Astro.url.pathname.startsWith("/blog") ? "page" : undefined}>Blog</a>
+      <a class="hover:text-ink" href="/#fiyatlar">Fiyatlar</a>
+    </nav>
+
+    <div class="hidden items-center gap-2 md:flex">
+      <a class="btn-ghost !px-4 !py-2" href={PANEL_LOGIN}>Giriş</a>
+      <a class="btn-primary !px-4 !py-2" href={PANEL_SIGNUP}>Hemen başla</a>
+    </div>
+
+    <button
+      id="menu-toggle"
+      type="button"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-ink/15 md:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Menüyü aç"
+    >
+      <span class="flex flex-col gap-1.5">
+        <span class="block h-0.5 w-5 bg-ink"></span>
+        <span class="block h-0.5 w-5 bg-ink"></span>
+        <span class="block h-0.5 w-5 bg-ink"></span>
+      </span>
+    </button>
+  </div>
+
+  <nav
+    id="mobile-menu"
+    class="hidden border-t border-ink/10 px-5 py-4 md:hidden"
+  >
+    <div class="flex flex-col gap-3 text-sm font-medium">
+      <a href="/#ozellikler">Özellikler</a>
+      <a href="/#nasil-calisir">Nasıl çalışır</a>
+      <a href="/blog">Blog</a>
+      <a href="/#fiyatlar">Fiyatlar</a>
+      <a class="btn-ghost mt-2" href={PANEL_LOGIN}>Giriş</a>
+      <a class="btn-primary" href={PANEL_SIGNUP}>Hemen başla</a>
+    </div>
+  </nav>
+</header>
+<div class="header-ruler" aria-hidden="true"></div>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+
+  toggle?.addEventListener("click", () => {
+    const open = menu?.classList.toggle("hidden") === false;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Menüyü kapat" : "Menüyü aç");
+  });
+
+  menu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      menu.classList.add("hidden");
+      toggle?.setAttribute("aria-expanded", "false");
+      toggle?.setAttribute("aria-label", "Menüyü aç");
+    });
+  });
+</script>

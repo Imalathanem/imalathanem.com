@@ -1,0 +1,31 @@
+---
+const checks = [
+  { label: "Üretim tamam", meta: "320 adet" },
+  { label: "Kalite kontrol", meta: "4 fire" },
+  { label: "Sevk edildi", meta: "SVK-0310" },
+  { label: "Teslim alındı", meta: "19.08.2026" },
+] as const;
+---
+
+<div class="panel" aria-hidden="true">
+  <div class="panel-bar">
+    <span class="panel-path">İş emri · İE-2026-0139</span>
+    <span class="chip chip-ok ml-auto">Tamamlandı</span>
+  </div>
+  <div class="flex flex-col gap-2 p-4">
+    {
+      checks.map((check) => (
+        <div class="flex items-center gap-2.5 rounded border border-line bg-panel-sub px-2.5 py-1.5">
+          <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-ok text-[0.6rem] font-bold text-paper">
+            ✓
+          </span>
+          <span class="text-[0.78rem] font-medium">{check.label}</span>
+          <span class="mono ml-auto text-[0.68rem] text-steel">{check.meta}</span>
+        </div>
+      ))
+    }
+    <p class="mono mt-1 text-center text-[0.68rem] text-wait">
+      Kapanış: 19.08.2026 17:42 · Ahmet B.
+    </p>
+  </div>
+</div>

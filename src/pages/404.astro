@@ -1,0 +1,23 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout
+  title="Sayfa bulunamadı | İmalathanem"
+  description="Aradığınız sayfa yok. İmalathanem ana sayfasına veya bloga dönebilirsiniz."
+  robots="noindex, follow"
+>
+  <Header />
+  <main id="icerik" class="mx-auto max-w-3xl px-5 py-24 text-center">
+    <p class="text-sm font-semibold tracking-[0.18em] text-copper uppercase">404</p>
+    <h1 class="mt-3 text-4xl font-semibold">Sayfa bulunamadı.</h1>
+    <p class="mt-4 text-steel">Bu adres taşınmış veya hiç yoktu.</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a class="btn-primary" href="/">Ana sayfa</a>
+      <a class="btn-ghost" href="/blog">Blog</a>
+    </div>
+  </main>
+  <Footer />
+</Layout>

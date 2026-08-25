@@ -1,0 +1,40 @@
+---
+import type { BlogPost } from "../lib/blog";
+import { formatPostDate } from "../lib/blog";
+import { unsplash } from "../lib/images";
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+---
+
+<a
+  href={`/blog/${post.id}`}
+  class="group flex flex-col overflow-hidden rounded-lg border border-ink/10 bg-card"
+>
+  <img
+    src={unsplash(post.data.image, 900)}
+    srcset={`${unsplash(post.data.image, 640)} 640w, ${unsplash(post.data.image, 1100)} 1100w`}
+    sizes="(max-width: 640px) 100vw, 33vw"
+    alt={post.data.imageAlt}
+    width="1100"
+    height="720"
+    loading="lazy"
+    decoding="async"
+    class="h-44 w-full object-cover transition duration-300 group-hover:brightness-95"
+  />
+  <div class="flex flex-1 flex-col p-6">
+    <time class="text-xs font-semibold tracking-[0.14em] text-copper uppercase" datetime={post.data.pubDate.toISOString()}>
+      {formatPostDate(post.data.pubDate)}
+    </time>
+    <h3 class="mt-2 text-xl font-semibold group-hover:text-copper">
+      {post.data.title}
+    </h3>
+    <p class="mt-2 flex-1 text-sm leading-relaxed text-steel">
+      {post.data.description}
+    </p>
+    <span class="mt-4 text-sm font-semibold text-ink">Yazıyı oku →</span>
+  </div>
+</a>

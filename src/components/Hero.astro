@@ -1,0 +1,68 @@
+---
+import { PANEL_SIGNUP } from "../lib/links";
+import PanelMock from "./PanelMock.astro";
+
+const proof = [
+  "Kurulum yok, tarayıcıdan çalışır",
+  "Tezgah başında telefondan kullanılır",
+  "Türkçe, KDV'li fatura",
+] as const;
+---
+
+<section class="relative overflow-hidden">
+  <div
+    class="grid-paper pointer-events-none absolute inset-0 opacity-70 [mask-image:radial-gradient(circle_at_60%_20%,black,transparent_70%)]"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div
+    class="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 pb-20 md:grid-cols-[0.95fr_1.05fr] md:py-24 md:pb-28"
+  >
+    <div class="fade-up">
+      <p
+        class="mb-4 inline-flex items-center gap-2 rounded-full border border-ink/12 bg-panel px-3 py-1 text-xs font-semibold tracking-[0.14em] text-copper uppercase"
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-copper"></span>
+        Atölye ve imalathane yazılımı
+      </p>
+      <h1 class="text-4xl leading-[1.12] font-semibold sm:text-5xl lg:text-6xl">
+        Atölyenin aklı, <em class="text-copper italic">tek ekranda.</em>
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-steel">
+        İş emri gir, üretime gönder, sevkiyatı başlat, işi tamamla. Küçük
+        imalathaneler için sade akış.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="btn-primary" href={PANEL_SIGNUP}>Hemen başla</a>
+        <a class="btn-ghost" href="#ozellikler">Ekranlara bak</a>
+      </div>
+
+      <ul class="mt-8 flex flex-col gap-2 text-sm text-steel">
+        {
+          proof.map((item) => (
+            <li class="flex items-start gap-2">
+              <span class="mt-0.5 text-ok" aria-hidden="true">
+                ✓
+              </span>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="relative fade-up" style="animation-delay: 120ms">
+      <PanelMock />
+      <img
+        src="/assets/maskot.png"
+        alt="İmalathanem maskotu"
+        width="674"
+        height="736"
+        loading="eager"
+        class="pointer-events-none absolute -bottom-14 -left-30 hidden w-36 drop-shadow-xl md:block"
+      />
+    </div>
+  </div>
+</section>
