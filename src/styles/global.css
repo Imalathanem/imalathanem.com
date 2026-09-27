@@ -507,6 +507,31 @@
   color: var(--color-copper-dark);
 }
 
+.article-body table {
+  width: 100%;
+  margin: 1.25rem 0;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.article-body th,
+.article-body td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+  text-align: left;
+  vertical-align: top;
+}
+
+.article-body th {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.article-body code {
+  font-size: 0.9em;
+  color: var(--color-ink);
+}
+
 .skip-link {
   position: absolute;
   left: 0.75rem;
