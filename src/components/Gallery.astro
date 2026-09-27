@@ -26,22 +26,28 @@ const shots = [
 ] as const;
 ---
 
-<section class="mx-auto max-w-6xl px-5 py-20">
-  <p class="text-sm font-semibold tracking-[0.18em] text-copper uppercase">
-    Atölyeden
-  </p>
-  <h2 class="mt-3 max-w-xl text-3xl font-semibold sm:text-4xl">
+<section class="mx-auto max-w-6xl px-5 py-24">
+  <p class="eyebrow" data-reveal>Atölyeden</p>
+  <h2
+    class="text-section mt-4 max-w-xl font-semibold"
+    data-reveal
+    data-reveal-delay="80"
+  >
     Tezgahın tozu, ekranın netliği.
   </h2>
-  <p class="mt-3 max-w-lg text-steel">
+  <p class="mt-4 max-w-lg text-steel" data-reveal data-reveal-delay="150">
     Sahada ne oluyorsa ekranda o yazıyor. Hattın durumu, tezgahtan panele aynı
     anda düşer.
   </p>
 
-  <div class="mt-10 grid gap-4 sm:grid-cols-3">
+  <div class="mt-12 grid gap-4 sm:grid-cols-3">
     {
-      shots.map((shot) => (
-        <figure class="frame relative overflow-hidden">
+      shots.map((shot, index) => (
+        <figure
+          class="frame zoom-media group relative"
+          data-reveal="clip"
+          data-reveal-delay={String(index * 140)}
+        >
           <img
             src={unsplash(shot.id, 800)}
             srcset={`${unsplash(shot.id, 480)} 480w, ${unsplash(shot.id, 900)} 900w`}
@@ -53,9 +59,16 @@ const shots = [
             decoding="async"
             class="aspect-[4/5] w-full object-cover"
           />
-          <figcaption class="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-between gap-2 bg-gradient-to-t from-ink/85 to-transparent px-3 pt-8 pb-3">
+          <figcaption class="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-between gap-2 bg-gradient-to-t from-ink/90 via-ink/45 to-transparent px-3 pt-10 pb-3">
             <span class="text-sm font-semibold text-paper">{shot.caption}</span>
-            <span class:list={["chip chip-solid", shot.chip]}>{shot.state}</span>
+            <span
+              class:list={[
+                "chip chip-solid transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-0.5",
+                shot.chip,
+              ]}
+            >
+              {shot.state}
+            </span>
           </figcaption>
         </figure>
       ))

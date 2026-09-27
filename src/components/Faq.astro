@@ -3,20 +3,32 @@ import { FAQS } from "../lib/faq";
 ---
 
 <section id="sss" class="border-y border-ink/10 bg-card/50">
-  <div class="mx-auto max-w-6xl px-5 py-20">
-    <p class="text-sm font-semibold tracking-[0.18em] text-copper uppercase">Sık sorulanlar</p>
-    <h2 class="mt-3 max-w-xl text-3xl font-semibold sm:text-4xl">
+  <div class="mx-auto max-w-6xl px-5 py-24">
+    <p class="eyebrow" data-reveal>Sık sorulanlar</p>
+    <h2
+      class="text-section mt-4 max-w-xl font-semibold"
+      data-reveal
+      data-reveal-delay="80"
+    >
       Atölye yazılımı hakkında.
     </h2>
-    <dl class="mt-10 grid gap-6 md:grid-cols-2">
+
+    <div
+      class="mt-12 flex max-w-3xl flex-col gap-3"
+      data-reveal-group
+      data-reveal-step="80"
+    >
       {
-        FAQS.map((item) => (
-          <div class="rounded-lg border border-ink/10 bg-paper p-6">
-            <dt class="font-display text-xl font-semibold">{item.question}</dt>
-            <dd class="mt-2 text-steel">{item.answer}</dd>
-          </div>
+        FAQS.map((item, index) => (
+          <details class="faq-item" open={index === 0}>
+            <summary>
+              <span>{item.question}</span>
+              <span class="faq-icon" aria-hidden="true" />
+            </summary>
+            <div class="faq-answer">{item.answer}</div>
+          </details>
         ))
       }
-    </dl>
+    </div>
   </div>
 </section>

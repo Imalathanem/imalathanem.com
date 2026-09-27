@@ -14,18 +14,43 @@ const after = [
 ] as const;
 ---
 
-<section class="border-y border-ink/10 bg-card/60">
-  <div class="mx-auto grid max-w-6xl gap-0 px-5 md:grid-cols-2">
-    <div class="border-b border-ink/10 py-12 md:border-r md:border-b-0 md:py-16 md:pr-12">
-      <p class="text-xs font-semibold tracking-[0.2em] text-wait uppercase">Şimdi</p>
-      <h2 class="mt-3 text-2xl font-semibold sm:text-3xl">
+<!-- overflow-x-clip: left/right reveal keyframe'leri ±34px'den basliyor,
+     dar ekranda yatay tasmayi engeller. -->
+<section class="relative overflow-x-clip border-y border-ink/10 bg-card/60">
+  <div class="relative mx-auto grid max-w-6xl gap-0 px-5 md:grid-cols-2">
+    <span
+      class="pointer-events-none absolute top-12 bottom-12 left-1/2 hidden w-px bg-gradient-to-b from-transparent via-ink/20 to-transparent md:block"
+      data-reveal="line-y"
+      aria-hidden="true"></span>
+
+    <div class="border-b border-ink/10 py-12 md:border-b-0 md:py-16 md:pr-12">
+      <p
+        class="text-xs font-semibold tracking-[0.2em] text-wait uppercase"
+        data-reveal="left"
+      >
+        Şimdi
+      </p>
+      <h2
+        class="mt-3 text-2xl font-semibold sm:text-3xl"
+        data-reveal="left"
+        data-reveal-delay="90"
+      >
         İş emri defterde, üretim tezgahda, sevkiyat WhatsApp’ta.
       </h2>
-      <ul class="mt-6 flex flex-col gap-2.5 text-steel">
+      <ul
+        class="mt-6 flex flex-col gap-2.5 text-steel"
+        data-reveal-group
+        data-reveal-variant="left"
+        data-reveal-step="75"
+        data-reveal-delay="180"
+      >
         {
           before.map((item) => (
             <li class="flex items-start gap-2.5">
-              <span class="mt-0.5 text-wait" aria-hidden="true">
+              <span
+                class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-wait/12 text-[0.7rem] font-bold text-wait"
+                aria-hidden="true"
+              >
                 ✕
               </span>
               <span>{item}</span>
@@ -34,18 +59,30 @@ const after = [
         }
       </ul>
     </div>
+
     <div class="py-12 md:py-16 md:pl-12">
-      <p class="text-xs font-semibold tracking-[0.2em] text-copper uppercase">
-        İmalathanem ile
-      </p>
-      <h2 class="mt-3 text-2xl font-semibold sm:text-3xl">
+      <p class="eyebrow" data-reveal="right">İmalathanem ile</p>
+      <h2
+        class="mt-3 text-2xl font-semibold sm:text-3xl"
+        data-reveal="right"
+        data-reveal-delay="90"
+      >
         İş emrinden üretime, sevkiyata ve tamamlamaya tek akışta yürür.
       </h2>
-      <ul class="mt-6 flex flex-col gap-2.5 text-steel">
+      <ul
+        class="mt-6 flex flex-col gap-2.5 text-steel"
+        data-reveal-group
+        data-reveal-variant="right"
+        data-reveal-step="75"
+        data-reveal-delay="180"
+      >
         {
           after.map((item) => (
             <li class="flex items-start gap-2.5">
-              <span class="mt-0.5 font-bold text-ok" aria-hidden="true">
+              <span
+                class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ok/12 text-[0.7rem] font-bold text-ok"
+                aria-hidden="true"
+              >
                 ✓
               </span>
               <span>{item}</span>

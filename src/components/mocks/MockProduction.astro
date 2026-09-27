@@ -14,13 +14,20 @@ const lines = [
   </div>
   <div class="flex flex-col gap-3 p-4">
     {
-      lines.map((line) => (
+      lines.map((line, index) => (
         <div>
           <div class="flex items-baseline justify-between gap-2 text-[0.78rem]">
-            <span class="font-semibold">{line.name}</span>
+            <span class="flex items-center gap-1.5 font-semibold">
+              {line.pct > 0 && line.pct < 100 && <span class="live-dot" />}
+              {line.name}
+            </span>
             <span class="mono text-[0.7rem] text-steel">{line.note}</span>
           </div>
-          <span class="meter mt-1.5 block">
+          <span
+            class="meter mt-1.5 block"
+            data-meter
+            data-meter-delay={String(index * 130)}
+          >
             <span style={`width:${line.pct}%`} />
           </span>
           <p class="mt-1 text-[0.68rem] text-wait">Operatör: {line.op}</p>

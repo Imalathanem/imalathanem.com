@@ -33,6 +33,7 @@ const orders = [
     state: "Üretimde",
     chip: "chip-run",
     pct: 64,
+    live: true,
   },
   {
     no: "İE-2026-0141",
@@ -42,6 +43,7 @@ const orders = [
     state: "Sevkiyatta",
     chip: "chip-ship",
     pct: 92,
+    live: false,
   },
   {
     no: "İE-2026-0140",
@@ -51,6 +53,7 @@ const orders = [
     state: "Bekliyor",
     chip: "chip-wait",
     pct: 8,
+    live: false,
   },
   {
     no: "İE-2026-0139",
@@ -60,6 +63,7 @@ const orders = [
     state: "Tamamlandı",
     chip: "chip-ok",
     pct: 100,
+    live: false,
   },
 ] as const;
 ---
@@ -73,8 +77,12 @@ const orders = [
   </div>
 
   <div class="flex">
-    <aside class="hidden w-36 shrink-0 border-r border-line bg-panel-sub py-3 sm:block">
-      <p class="px-3 pb-2 text-[0.6rem] font-bold tracking-[0.12em] text-wait uppercase">
+    <aside
+      class="hidden w-36 shrink-0 border-r border-line bg-panel-sub py-3 sm:block"
+    >
+      <p
+        class="px-3 pb-2 text-[0.6rem] font-bold tracking-[0.12em] text-wait uppercase"
+      >
         Menü
       </p>
       <ul class="flex flex-col gap-0.5 px-2 text-[0.78rem]">
@@ -82,29 +90,41 @@ const orders = [
           nav.map((item) => (
             <li
               class:list={[
-                "rounded px-2 py-1.5",
+                "relative rounded px-2 py-1.5 transition-colors duration-300",
                 item.active
                   ? "bg-copper/12 font-semibold text-copper"
                   : "text-steel",
               ]}
             >
+              {item.active && (
+                <span class="absolute top-1.5 bottom-1.5 -left-2 w-0.5 rounded-full bg-copper" />
+              )}
               {item.label}
             </li>
           ))
         }
       </ul>
       <div class="mt-4 border-t border-line px-3 pt-3">
-        <p class="text-[0.6rem] font-bold tracking-[0.12em] text-wait uppercase">
+        <p
+          class="text-[0.6rem] font-bold tracking-[0.12em] text-wait uppercase"
+        >
           Hat durumu
         </p>
-        <p class="mono mt-1 text-[0.7rem] text-ok">● 3 hat çalışıyor</p>
+        <p class="mono mt-1.5 flex items-center gap-1.5 text-[0.7rem] text-ok">
+          <span class="live-dot"></span>
+          3 hat çalışıyor
+        </p>
       </div>
     </aside>
 
     <div class="min-w-0 flex-1">
-      <div class="flex items-center justify-between gap-3 border-b border-line px-3 py-2.5 sm:px-4">
+      <div
+        class="flex items-center justify-between gap-3 border-b border-line px-3 py-2.5 sm:px-4"
+      >
         <p class="text-sm font-semibold">İş emirleri</p>
-        <span class="rounded bg-copper px-2.5 py-1 text-[0.7rem] font-semibold text-paper">
+        <span
+          class="rounded bg-copper px-2.5 py-1 text-[0.7rem] font-semibold text-paper shadow-[0_6px_14px_-8px_rgb(214_90_31_/_0.9)]"
+        >
           + Yeni iş emri
         </span>
       </div>
@@ -114,7 +134,7 @@ const orders = [
           stats.map((stat) => (
             <div class="stat-tile">
               <dt>{stat.label}</dt>
-              <dd>{stat.value}</dd>
+              <dd data-count={stat.value}>{stat.value}</dd>
             </div>
           ))
         }
@@ -130,10 +150,10 @@ const orders = [
             <th>Durum</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody data-reveal-group data-reveal-step="90" data-reveal-delay="260">
           {
-            orders.map((order) => (
-              <tr>
+            orders.map((order, index) => (
+              <tr class:list={[order.live && "row-live"]}>
                 <td>
                   <span class="mono block text-[0.72rem] font-semibold whitespace-nowrap">
                     {order.no}
@@ -141,13 +161,21 @@ const orders = [
                   <span class="block text-[0.7rem] text-steel sm:hidden">
                     {order.firm}
                   </span>
-                  <span class="meter mt-1.5 block max-w-24">
+                  <span
+                    class="meter mt-1.5 block max-w-24"
+                    data-meter
+                    data-meter-delay={String(420 + index * 110)}
+                  >
                     <span style={`width:${order.pct}%`} />
                   </span>
                 </td>
-                <td class="hidden whitespace-nowrap text-steel sm:table-cell">{order.firm}</td>
+                <td class="hidden whitespace-nowrap text-steel sm:table-cell">
+                  {order.firm}
+                </td>
                 <td class="mono hidden md:table-cell">{order.qty}</td>
-                <td class="mono hidden text-steel lg:table-cell">{order.term}</td>
+                <td class="mono hidden text-steel lg:table-cell">
+                  {order.term}
+                </td>
                 <td>
                   <span class:list={["chip", order.chip]}>{order.state}</span>
                 </td>

@@ -2,23 +2,41 @@
 import { PANEL_LOGIN, PANEL_SIGNUP } from "../lib/links";
 ---
 
-<footer class="border-t border-ink/10">
-  <div class="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-10 sm:flex-row sm:items-center sm:justify-between">
+<footer class="relative border-t border-ink/10">
+  <span
+    class="pointer-events-none absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-copper/55 to-transparent"
+    aria-hidden="true"></span>
+
+  <div
+    class="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-12 sm:flex-row sm:items-center sm:justify-between"
+    data-reveal
+  >
     <div class="flex items-center gap-3">
-      <img src="/assets/maskot.png" alt="" width="40" height="44" class="h-10 w-auto" />
+      <img
+        src="/assets/maskot.png"
+        alt=""
+        width="40"
+        height="44"
+        class="h-10 w-auto"
+      />
       <div>
         <p class="font-display font-semibold">İmalathanem</p>
-        <p class="text-sm text-steel">Atölye ve imalathane yönetim yazılımı. İş emrinden teslimata.</p>
+        <p class="text-sm text-steel">
+          Atölye ve imalathane yönetim yazılımı. İş emrinden teslimata.
+        </p>
       </div>
     </div>
-    <nav class="flex flex-wrap gap-5 text-sm text-steel" aria-label="Alt menü">
-      <a class="hover:text-ink" href="/#nasil-calisir">Nasıl çalışır</a>
-      <a class="hover:text-ink" href="/#ozellikler">Özellikler</a>
-      <a class="hover:text-ink" href="/#sss">Sık sorulanlar</a>
-      <a class="hover:text-ink" href="/blog">Atölye blogu</a>
-      <a class="hover:text-ink" href="/rss.xml">RSS</a>
-      <a class="hover:text-ink" href={PANEL_LOGIN}>Giriş</a>
-      <a class="hover:text-ink" href={PANEL_SIGNUP}>Hemen başla</a>
+    <nav
+      class="flex flex-wrap gap-x-5 gap-y-2.5 text-sm text-steel"
+      aria-label="Alt menü"
+    >
+      <a class="nav-link" href="/#nasil-calisir">Nasıl çalışır</a>
+      <a class="nav-link" href="/#ozellikler">Özellikler</a>
+      <a class="nav-link" href="/#sss">Sık sorulanlar</a>
+      <a class="nav-link" href="/blog">Atölye blogu</a>
+      <a class="nav-link" href="/rss.xml">RSS</a>
+      <a class="nav-link" href={PANEL_LOGIN}>Giriş</a>
+      <a class="nav-link" href={PANEL_SIGNUP}>Hemen başla</a>
     </nav>
   </div>
   <p class="border-t border-ink/10 py-4 text-center text-xs text-steel">

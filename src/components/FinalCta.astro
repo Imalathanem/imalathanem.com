@@ -2,22 +2,40 @@
 import { PANEL_SIGNUP } from "../lib/links";
 ---
 
-<section class="mx-auto max-w-6xl px-5 py-20">
-  <div class="relative overflow-hidden rounded-lg bg-ink px-8 py-14 text-paper md:px-14">
+<section class="mx-auto max-w-6xl px-5 py-24">
+  <div
+    class="relative overflow-hidden rounded-2xl bg-ink px-8 py-16 text-paper shadow-[0_40px_80px_-40px_rgb(18_20_26_/_0.8)] md:px-14"
+    data-reveal="scale"
+  >
+    <div class="aurora opacity-70" aria-hidden="true">
+      <span class="a1"></span>
+      <span class="a3"></span>
+    </div>
+    <div
+      class="grid-paper pointer-events-none absolute inset-0 opacity-[0.14] [mask-image:radial-gradient(circle_at_20%_10%,black,transparent_65%)]"
+      aria-hidden="true"
+    >
+    </div>
+
     <img
       src="/assets/maskot.png"
       alt=""
       width="674"
       height="736"
-      class="pointer-events-none absolute -right-6 -bottom-10 hidden w-44 opacity-90 sm:block md:w-56"
+      loading="lazy"
+      class="float pointer-events-none absolute -right-6 -bottom-10 hidden w-44 opacity-90 sm:block md:w-56"
     />
-    <p class="text-sm font-semibold tracking-[0.18em] text-copper uppercase">Hazır mısın</p>
-    <h2 class="mt-3 max-w-xl text-3xl font-semibold sm:text-4xl">
-      Atölyenin aklı, tek ekranda.
-    </h2>
-    <p class="mt-4 max-w-lg text-paper/75">
-      Defteri kapat. İş emri gir, üretime gönder, sevkiyatı başlat, işi tamamla.
-    </p>
-    <a class="btn-primary mt-8" href={PANEL_SIGNUP}>Hemen başla</a>
+
+    <div class="relative">
+      <p class="eyebrow">Hazır mısın</p>
+      <h2 class="text-section mt-4 max-w-xl font-semibold">
+        Atölyenin aklı, tek ekranda.
+      </h2>
+      <p class="mt-5 max-w-lg text-paper/75">
+        Defteri kapat. İş emri gir, üretime gönder, sevkiyatı başlat, işi
+        tamamla.
+      </p>
+      <a class="btn-primary sheen mt-9" href={PANEL_SIGNUP}>Hemen başla</a>
+    </div>
   </div>
 </section>

@@ -1,44 +1,84 @@
 ---
 import { PANEL_LOGIN, PANEL_SIGNUP } from "../lib/links";
+
+const nav: { href: string; label: string; match?: string }[] = [
+  { href: "/#ozellikler", label: "Özellikler" },
+  { href: "/#nasil-calisir", label: "Nasıl çalışır" },
+  { href: "/blog", label: "Blog", match: "/blog" },
+  { href: "/#fiyatlar", label: "Fiyatlar" },
+];
 ---
 
-<header class="sticky top-0 z-40 border-b border-ink/10 bg-paper/85 backdrop-blur-md">
-  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-    <a href="/" class="flex items-center gap-2.5" aria-label="İmalathanem ana sayfa">
-      <img
-        src="/assets/maskot.png"
-        alt=""
-        width="40"
-        height="44"
-        class="h-10 w-auto"
-      />
-      <span class="font-display text-lg font-semibold tracking-tight">İmalathanem</span>
+<header
+  id="site-header"
+  class="site-header glass sticky top-0 z-40 border-b border-ink/10"
+  data-stuck="false"
+>
+  <div
+    class="header-inner mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3"
+  >
+    <a
+      href="/"
+      class="group flex items-center gap-2.5"
+      aria-label="İmalathanem ana sayfa"
+    >
+      <span class="relative flex items-center">
+        <span
+          class="absolute -inset-1.5 rounded-full bg-copper/0 blur-md transition-colors duration-500 group-hover:bg-copper/25"
+          aria-hidden="true"></span>
+        <img
+          src="/assets/maskot.png"
+          alt=""
+          width="40"
+          height="44"
+          class="relative h-10 w-auto transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-3 group-hover:scale-105"
+        />
+      </span>
+      <span class="font-display text-lg font-semibold tracking-tight"
+        >İmalathanem</span
+      >
     </a>
 
-    <nav class="hidden items-center gap-7 text-sm font-medium text-steel md:flex" aria-label="Ana menü">
-      <a class="hover:text-ink" href="/#ozellikler">Özellikler</a>
-      <a class="hover:text-ink" href="/#nasil-calisir">Nasıl çalışır</a>
-      <a class="hover:text-ink" href="/blog" aria-current={Astro.url.pathname.startsWith("/blog") ? "page" : undefined}>Blog</a>
-      <a class="hover:text-ink" href="/#fiyatlar">Fiyatlar</a>
+    <nav
+      class="hidden items-center gap-7 text-sm font-medium text-steel md:flex"
+      aria-label="Ana menü"
+    >
+      {
+        nav.map((item) => (
+          <a
+            class="nav-link"
+            href={item.href}
+            aria-current={
+              item.match && Astro.url.pathname.startsWith(item.match)
+                ? "page"
+                : undefined
+            }
+          >
+            {item.label}
+          </a>
+        ))
+      }
     </nav>
 
     <div class="hidden items-center gap-2 md:flex">
       <a class="btn-ghost !px-4 !py-2" href={PANEL_LOGIN}>Giriş</a>
-      <a class="btn-primary !px-4 !py-2" href={PANEL_SIGNUP}>Hemen başla</a>
+      <a class="btn-primary sheen !px-4 !py-2" href={PANEL_SIGNUP}
+        >Hemen başla</a
+      >
     </div>
 
     <button
       id="menu-toggle"
       type="button"
-      class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-ink/15 md:hidden"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-ink/15 bg-panel/60 transition-colors duration-300 hover:border-ink/35 md:hidden"
       aria-expanded="false"
       aria-controls="mobile-menu"
       aria-label="Menüyü aç"
     >
       <span class="flex flex-col gap-1.5">
-        <span class="block h-0.5 w-5 bg-ink"></span>
-        <span class="block h-0.5 w-5 bg-ink"></span>
-        <span class="block h-0.5 w-5 bg-ink"></span>
+        <span class="menu-bar block h-0.5 w-5 bg-ink"></span>
+        <span class="menu-bar block h-0.5 w-5 bg-ink"></span>
+        <span class="menu-bar block h-0.5 w-5 bg-ink"></span>
       </span>
     </button>
   </div>
@@ -67,6 +107,7 @@ import { PANEL_LOGIN, PANEL_SIGNUP } from "../lib/links";
     const open = menu?.classList.toggle("hidden") === false;
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Menüyü kapat" : "Menüyü aç");
+    toggle.classList.toggle("is-open", open);
   });
 
   menu?.querySelectorAll("a").forEach((link) => {
@@ -74,6 +115,28 @@ import { PANEL_LOGIN, PANEL_SIGNUP } from "../lib/links";
       menu.classList.add("hidden");
       toggle?.setAttribute("aria-expanded", "false");
       toggle?.setAttribute("aria-label", "Menüyü aç");
+      toggle?.classList.remove("is-open");
     });
   });
+
+  // Scroll-aware header: hareket tercihi ne olursa olsun calisir (animasyon degil, durum).
+  const header = document.getElementById("site-header");
+
+  if (header) {
+    let ticking = false;
+    const sync = () => {
+      header.dataset.stuck = String(window.scrollY > 24);
+      ticking = false;
+    };
+    sync();
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(sync);
+      },
+      { passive: true },
+    );
+  }
 </script>

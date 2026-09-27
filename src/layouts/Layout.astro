@@ -78,9 +78,24 @@ const pageUrl =
     <meta name="twitter:image:alt" content={ogImageAlt} />
     <link rel="preconnect" href="https://images.unsplash.com" />
     {jsonLd && <script is:inline type="application/ld+json" set:html={jsonLdScript(jsonLd)} />}
+    {/* Motion gating: gizli baslangic durumlari SADECE bu sinif varken gecerli.
+        JS kapaliysa sinif hic eklenmez; modul yuklenemezse failsafe kaldirir. */}
+    <script is:inline>
+      (function () {
+        var r = document.documentElement;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        r.classList.add("motion-ready");
+        window.setTimeout(function () {
+          if (!r.dataset.motionInit) r.classList.remove("motion-ready");
+        }, 2500);
+      })();
+    </script>
   </head>
   <body class="min-h-screen antialiased">
     <a class="skip-link" href="#icerik">İçeriğe geç</a>
     <slot />
+    <script>
+      import "../scripts/motion";
+    </script>
   </body>
 </html>
