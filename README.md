@@ -41,3 +41,19 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+## Vercel yayını
+
+Vercel'e bu Astro deposunu **New Project** ile ekleyin. **Root Directory** olarak
+deponun kökünü kullanın. Vercel Astro yapılandırmasını ve `dist` çıktı klasörünü
+`vercel.json` dosyasından alır. Proje Node.js 22.12 veya üzerini gerektirir.
+
+Üretim derlemesinde site, panel ve API için sırasıyla `https://imalathanem.com`,
+`https://panel.imalathanem.com` ve `https://api.imalathanem.com` kullanılır.
+Farklı adresler için Vercel **Environment Variables** bölümünde
+`.env.example` dosyasındaki `PUBLIC_*` değişkenlerini ilgili ortama ekleyin ve
+yeniden derleyin.
+
+Bu Vercel projesi ana siteyi ve plan özetlerini yayınlar. Panel ve API kendi
+adreslerinde ayrı çalışır. Özel alan adı için Vercel **Domains** bölümünden
+`imalathanem.com` alan adını ekleyip gösterilen DNS kayıtlarını uygulayın.

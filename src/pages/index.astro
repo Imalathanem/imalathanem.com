@@ -11,6 +11,7 @@ import BlogPreview from "../components/BlogPreview.astro";
 import Faq from "../components/Faq.astro";
 import FinalCta from "../components/FinalCta.astro";
 import Footer from "../components/Footer.astro";
+import { plans } from "../lib/plans";
 import { FAQS } from "../lib/faq";
 import {
   DEFAULT_DESCRIPTION,
@@ -18,6 +19,8 @@ import {
   SITE_URL,
   absoluteUrl,
 } from "../lib/site";
+
+const prices = plans.flatMap(({ amount }) => amount === null ? [] : [amount]);
 
 const jsonLd: Record<string, unknown>[] = [
   {
@@ -48,8 +51,8 @@ const jsonLd: Record<string, unknown>[] = [
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "TRY",
-      lowPrice: "1490",
-      highPrice: "6990",
+      lowPrice: String(Math.min(...prices)),
+      highPrice: String(Math.max(...prices)),
     },
   },
   {
@@ -71,13 +74,13 @@ const jsonLd: Record<string, unknown>[] = [
   <Header />
   <main id="icerik">
     <Hero />
-    <Problem />
     <Features />
     <HowItWorks />
+    <Problem />
     <Gallery />
-    <BlogPreview />
-    <Faq />
     <Pricing />
+    <Faq />
+    <BlogPreview />
     <FinalCta />
   </main>
   <Footer />

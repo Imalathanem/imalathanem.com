@@ -4,31 +4,26 @@
 @theme {
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --color-ink: #12141a;
-  --color-paper: #f4f1ea;
-  --color-steel: #5c6570;
-  --color-copper: #d65a1f;
-  --color-copper-dark: #b84a18;
-  --color-card: #ebe6dc;
+  --color-ink: #141e2b;
+  --color-paper: #f5f7fa;
+  --color-steel: #4f5e70;
+  --color-copper: #b84718;
+  --color-copper-dark: #963712;
+  --color-card: #ffffff;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo,
     Consolas, monospace;
-  --color-panel: #fdfcfa;
-  --color-panel-sub: #f2f0ec;
-  --color-line: #dcd6ca;
+  --color-panel: #ffffff;
+  --color-panel-sub: #f0f3f7;
+  --color-line: #d9e0e8;
   --color-ok: #2f7d4f;
   --color-run: #c07c12;
   --color-ship: #35608f;
-  --color-wait: #7a8390;
+  --color-wait: #647286;
 
-  /* Premium katman: yükseklik ölçeği (ink tabanlı, sıcak) */
-  --shadow-soft: 0 1px 2px rgb(18 20 26 / 0.04),
-    0 4px 12px -4px rgb(18 20 26 / 0.1);
-  --shadow-lift: 0 2px 4px rgb(18 20 26 / 0.05),
-    0 14px 30px -12px rgb(18 20 26 / 0.24);
-  --shadow-deep: 0 1px 0 rgb(255 255 255 / 0.9) inset,
-    0 26px 60px -30px rgb(18 20 26 / 0.5), 0 4px 12px -4px rgb(18 20 26 / 0.14);
-  --shadow-glow: 0 0 0 1px rgb(214 90 31 / 0.28),
-    0 20px 46px -22px rgb(214 90 31 / 0.5);
+  --shadow-soft: 0 1px 2px rgb(20 30 43 / 0.06);
+  --shadow-lift: 0 6px 18px rgb(20 30 43 / 0.09);
+  --shadow-deep: 0 12px 30px rgb(20 30 43 / 0.12);
+  --shadow-glow: 0 0 0 1px var(--color-copper);
 
   /* Easing */
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -45,15 +40,6 @@
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    background-image:
-      radial-gradient(circle at 12% 8%, rgb(214 90 31 / 0.07), transparent 28%),
-      radial-gradient(circle at 88% 0%, rgb(18 20 26 / 0.04), transparent 24%),
-      radial-gradient(
-        ellipse 70% 40% at 50% 100%,
-        rgb(53 96 143 / 0.05),
-        transparent 70%
-      );
-    background-attachment: fixed;
   }
 
   h1,
@@ -64,7 +50,7 @@
   }
 
   ::selection {
-    background-color: rgb(214 90 31 / 0.22);
+    background-color: color-mix(in srgb, var(--color-copper) 22%, transparent);
   }
 
   :where(a, button, summary, [tabindex]):focus-visible {
@@ -77,7 +63,7 @@
 /* ---------- Akışkan tipografi ---------- */
 
 .text-display {
-  font-size: clamp(2.5rem, 1.55rem + 3.9vw, 4.25rem);
+  font-size: clamp(2.25rem, 1.65rem + 2.35vw, 3.65rem);
   line-height: 1.06;
   letter-spacing: -0.038em;
 }
@@ -89,138 +75,67 @@
 }
 
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
+  font-weight: 650;
   color: var(--color-copper);
-}
-
-.eyebrow::before {
-  content: "";
-  height: 1px;
-  width: 1.75rem;
-  background: linear-gradient(90deg, rgb(214 90 31 / 0), var(--color-copper));
-}
-
-.text-gradient {
-  background: linear-gradient(
-    100deg,
-    var(--color-copper) 0%,
-    #e2793f 45%,
-    var(--color-copper-dark) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* ---------- Eski fade-up (geriye dönük uyum) ---------- */
-
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.fade-up {
-  animation: fade-up 0.7s ease-out both;
 }
 
 /* ---------- Butonlar ---------- */
 
-.btn-primary {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  isolation: isolate;
-  border-radius: 0.5rem;
-  background-color: var(--color-copper);
-  background-image: linear-gradient(
-    180deg,
-    rgb(255 255 255 / 0.18),
-    rgb(255 255 255 / 0) 62%
-  );
-  padding: 0.8rem 1.35rem;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--color-paper);
-  box-shadow:
-    0 1px 0 rgb(255 255 255 / 0.28) inset,
-    0 8px 20px -10px rgb(214 90 31 / 0.85);
-  transition:
-    background-color 220ms var(--ease-expo),
-    box-shadow 280ms var(--ease-expo),
-    transform 180ms var(--ease-expo);
-}
-
-.btn-primary:hover {
-  background-color: var(--color-copper-dark);
-  box-shadow:
-    0 1px 0 rgb(255 255 255 / 0.28) inset,
-    0 14px 30px -10px rgb(214 90 31 / 0.95);
-  transform: translateY(-1px);
-}
-
-.btn-primary:active {
-  transform: translateY(1px);
-  box-shadow:
-    0 1px 0 rgb(255 255 255 / 0.2) inset,
-    0 4px 10px -6px rgb(214 90 31 / 0.8);
-}
-
+.btn-primary,
 .btn-ghost {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.625rem;
+  border: 1px solid transparent;
   border-radius: 0.5rem;
-  border: 1px solid rgb(18 20 26 / 0.16);
-  background-color: rgb(253 252 250 / 0.55);
-  padding: 0.8rem 1.35rem;
+  padding: 0.65rem 1.05rem;
   font-size: 0.9375rem;
   font-weight: 600;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.btn-primary {
+  color: white;
+  background-color: var(--color-copper);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-copper-dark);
+}
+
+.btn-ghost {
   color: var(--color-ink);
-  backdrop-filter: blur(6px);
-  transition:
-    border-color 220ms var(--ease-expo),
-    background-color 220ms var(--ease-expo),
-    box-shadow 260ms var(--ease-expo),
-    transform 180ms var(--ease-expo);
+  background-color: var(--color-panel);
+  border-color: var(--color-line);
 }
 
 .btn-ghost:hover {
-  border-color: rgb(18 20 26 / 0.4);
-  background-color: rgb(253 252 250 / 0.95);
-  box-shadow: var(--shadow-soft);
-  transform: translateY(-1px);
+  background-color: var(--color-panel-sub);
 }
 
-.btn-ghost:active {
-  transform: translateY(1px);
+.btn-inverse {
+  color: white;
+  background-color: transparent;
+  border-color: rgb(255 255 255 / 0.35);
+}
+
+.btn-inverse:hover {
+  background-color: rgb(255 255 255 / 0.1);
+}
+
+.bg-ink :where(a, button):focus-visible {
+  outline-color: var(--color-orange-300);
 }
 
 /* ---------- Premium yüzeyler ---------- */
 
-.glass {
-  background-color: rgb(244 241 234 / 0.72);
-  backdrop-filter: blur(14px) saturate(1.35);
-  -webkit-backdrop-filter: blur(14px) saturate(1.35);
-}
-
 .surface {
   border-radius: 0.75rem;
-  border: 1px solid rgb(18 20 26 / 0.08);
-  background-color: rgb(253 252 250 / 0.7);
+  border: 1px solid var(--color-line);
+  background-color: var(--color-panel);
   box-shadow: var(--shadow-soft);
 }
 
@@ -269,7 +184,7 @@
 }
 
 .lift:hover {
-  translate: 0 -5px;
+  translate: 0 -2px;
   box-shadow: var(--shadow-lift);
 }
 
@@ -320,84 +235,6 @@
 .zoom-media:hover img {
   transform: scale(1.06);
   filter: saturate(1.08);
-}
-
-/* ---------- Aurora / hareketli zemin ---------- */
-
-.aurora {
-  position: absolute;
-  inset: -25% -10% auto -10%;
-  height: 135%;
-  overflow: hidden;
-  pointer-events: none;
-  contain: paint;
-}
-
-.aurora > span {
-  position: absolute;
-  display: block;
-  border-radius: 9999px;
-  filter: blur(64px);
-  will-change: transform;
-}
-
-.aurora .a1 {
-  width: 36rem;
-  height: 36rem;
-  left: -9rem;
-  top: -10rem;
-  background: radial-gradient(circle, rgb(214 90 31 / 0.34), transparent 66%);
-  animation: drift-a 26s ease-in-out infinite alternate;
-}
-
-.aurora .a2 {
-  width: 32rem;
-  height: 32rem;
-  right: -7rem;
-  top: -6rem;
-  background: radial-gradient(circle, rgb(53 96 143 / 0.24), transparent 66%);
-  animation: drift-b 34s ease-in-out infinite alternate;
-}
-
-.aurora .a3 {
-  width: 28rem;
-  height: 28rem;
-  left: 40%;
-  bottom: -14rem;
-  background: radial-gradient(circle, rgb(192 124 18 / 0.22), transparent 66%);
-  animation: drift-c 40s ease-in-out infinite alternate;
-}
-
-@keyframes drift-a {
-  to {
-    transform: translate3d(6rem, 3rem, 0) scale(1.16);
-  }
-}
-
-@keyframes drift-b {
-  to {
-    transform: translate3d(-5rem, 4rem, 0) scale(1.12);
-  }
-}
-
-@keyframes drift-c {
-  to {
-    transform: translate3d(-7rem, -3rem, 0) scale(1.2);
-  }
-}
-
-.float {
-  animation: float 7s ease-in-out infinite;
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
 }
 
 .live-dot {
@@ -635,38 +472,6 @@
   transform: translateY(-8px) rotate(-45deg);
 }
 
-.header-ruler {
-  height: 14px;
-  border-bottom: 1px solid rgb(18 20 26 / 0.22);
-  box-shadow: inset 0 1px 0 rgb(214 90 31 / 0.55);
-  background-color: #e4ddd0;
-  background-image:
-    repeating-linear-gradient(
-      90deg,
-      rgb(18 20 26 / 0.72) 0 1px,
-      transparent 1px 50px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgb(18 20 26 / 0.42) 0 1px,
-      transparent 1px 10px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgb(18 20 26 / 0.22) 0 1px,
-      transparent 1px 5px
-    );
-  background-size:
-    50px 12px,
-    10px 7px,
-    5px 4px;
-  background-repeat: repeat-x;
-  background-position:
-    0 100%,
-    0 100%,
-    0 100%;
-}
-
 /* ---------- Ürün ekranı (panel) görselleri ---------- */
 
 .panel {
@@ -683,11 +488,6 @@
   gap: 0.5rem;
   border-bottom: 1px solid var(--color-line);
   background-color: var(--color-panel-sub);
-  background-image: linear-gradient(
-    180deg,
-    rgb(255 255 255 / 0.6),
-    rgb(255 255 255 / 0)
-  );
   padding: 0.55rem 0.85rem;
 }
 
@@ -769,7 +569,7 @@
 }
 
 .panel-table td {
-  border-bottom: 1px solid rgb(220 214 202 / 0.7);
+  border-bottom: 1px solid var(--color-line);
   padding: 0.6rem 0.85rem;
   vertical-align: middle;
 }
@@ -835,13 +635,6 @@
   color: var(--color-ink);
 }
 
-.grid-paper {
-  background-image:
-    linear-gradient(rgb(18 20 26 / 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(18 20 26 / 0.05) 1px, transparent 1px);
-  background-size: 26px 26px;
-}
-
 .chip-solid {
   background-color: var(--color-paper);
 }
@@ -851,7 +644,7 @@
 .faq-item {
   border-radius: 0.75rem;
   border: 1px solid rgb(18 20 26 / 0.1);
-  background-color: rgb(253 252 250 / 0.75);
+  background-color: var(--color-panel);
   transition:
     border-color 300ms ease,
     box-shadow 360ms var(--ease-expo),
@@ -971,12 +764,9 @@
     scroll-behavior: auto;
   }
 
-  .fade-up,
-  .float,
   .live-dot,
   .live-dot-copper,
   .row-live,
-  .aurora > span,
   #mobile-menu:not(.hidden) {
     animation: none !important;
   }
@@ -990,8 +780,6 @@
     translate: none;
   }
 
-  .btn-primary:hover,
-  .btn-ghost:hover,
   .zoom-media:hover img {
     transform: none;
   }

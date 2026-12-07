@@ -68,7 +68,7 @@ const orders = [
 ] as const;
 ---
 
-<div class={`panel ${className}`} aria-hidden="true">
+<div class={`panel @container ${className}`} aria-hidden="true">
   <div class="panel-bar">
     <span class="panel-dot"></span>
     <span class="panel-dot"></span>
@@ -78,7 +78,7 @@ const orders = [
 
   <div class="flex">
     <aside
-      class="hidden w-36 shrink-0 border-r border-line bg-panel-sub py-3 sm:block"
+      class="hidden w-36 shrink-0 border-r border-line bg-panel-sub py-3 @xl:block"
     >
       <p
         class="px-3 pb-2 text-[0.6rem] font-bold tracking-[0.12em] text-wait uppercase"
@@ -129,7 +129,7 @@ const orders = [
         </span>
       </div>
 
-      <dl class="grid grid-cols-2 gap-2 px-3 py-3 sm:grid-cols-4 sm:px-4">
+      <dl class="grid grid-cols-2 gap-2 px-3 py-3 @md:grid-cols-4 sm:px-4">
         {
           stats.map((stat) => (
             <div class="stat-tile">
@@ -144,9 +144,9 @@ const orders = [
         <thead>
           <tr>
             <th>İş emri</th>
-            <th class="hidden sm:table-cell">Müşteri</th>
-            <th class="hidden md:table-cell">Adet</th>
-            <th class="hidden lg:table-cell">Termin</th>
+            <th class="hidden @md:table-cell">Müşteri</th>
+            <th class="hidden @lg:table-cell">Adet</th>
+            <th class="hidden @2xl:table-cell">Termin</th>
             <th>Durum</th>
           </tr>
         </thead>
@@ -158,7 +158,7 @@ const orders = [
                   <span class="mono block text-[0.72rem] font-semibold whitespace-nowrap">
                     {order.no}
                   </span>
-                  <span class="block text-[0.7rem] text-steel sm:hidden">
+                  <span class="block text-[0.7rem] text-steel @md:hidden">
                     {order.firm}
                   </span>
                   <span
@@ -169,11 +169,11 @@ const orders = [
                     <span style={`width:${order.pct}%`} />
                   </span>
                 </td>
-                <td class="hidden whitespace-nowrap text-steel sm:table-cell">
+                <td class="hidden whitespace-nowrap text-steel @md:table-cell">
                   {order.firm}
                 </td>
-                <td class="mono hidden md:table-cell">{order.qty}</td>
-                <td class="mono hidden text-steel lg:table-cell">
+                <td class="mono hidden @lg:table-cell">{order.qty}</td>
+                <td class="mono hidden text-steel @2xl:table-cell">
                   {order.term}
                 </td>
                 <td>

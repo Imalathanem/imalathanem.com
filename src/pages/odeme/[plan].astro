@@ -1,0 +1,50 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import Footer from "../../components/Footer.astro";
+import Header from "../../components/Header.astro";
+import Layout from "../../layouts/Layout.astro";
+import { PANEL_SIGNUP } from "../../lib/links";
+import { plans } from "../../lib/plans";
+
+export const getStaticPaths = (() =>
+  plans.flatMap((plan) =>
+    plan.amount === null ? [] : [{ params: { plan: plan.slug }, props: { plan } }],
+  )) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { plan } = Astro.props;
+---
+
+<Layout title={`${plan.name} planı | İmalathanem`} robots="noindex, follow">
+  <Header />
+  <main id="icerik" class="mx-auto max-w-6xl px-5 py-12 sm:py-16">
+    <a href="/#fiyatlar" class="text-sm font-semibold text-copper hover:underline">
+      <span aria-hidden="true">←</span> Fiyatlara dön
+    </a>
+    <h1 class="text-section mt-5 font-bold">Ödeme</h1>
+    <div class="mt-7 grid items-start gap-5 md:grid-cols-2">
+      <section class="surface p-6 sm:p-8" aria-labelledby="plan-ozeti">
+        <h2 id="plan-ozeti" class="text-lg font-semibold">Plan özeti</h2>
+        <p class="mt-4 text-2xl font-semibold">{plan.name}</p>
+        <p class="mt-2">
+          <strong class="text-3xl">₺{plan.amount}</strong>
+          <span class="text-sm text-steel"> / ay · KDV hariç</span>
+        </p>
+        <ul class="mt-5 list-disc space-y-2 border-t border-line pt-5 pl-5 text-sm text-steel">
+          {plan.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+      <section class="surface p-6 sm:p-8" aria-labelledby="odeme-yontemi">
+        <h2 id="odeme-yontemi" class="text-lg font-semibold">PayTR ile kart ödemesi</h2>
+        <div class="mt-4 rounded-lg border border-line bg-panel-sub p-4">
+          <p class="font-semibold">Online ödeme henüz açık değil</p>
+          <p class="mt-1 text-sm leading-relaxed text-steel">
+            PayTR başvurumuz değerlendirme aşamasında. Kartla ödeme, onay ve entegrasyon tamamlandığında açılacak.
+          </p>
+        </div>
+        <a class="btn-primary mt-6" href={PANEL_SIGNUP}>Hesap oluştur</a>
+      </section>
+    </div>
+  </main>
+  <Footer />
+</Layout>

@@ -11,7 +11,7 @@ const nav: { href: string; label: string; match?: string }[] = [
 
 <header
   id="site-header"
-  class="site-header glass sticky top-0 z-40 border-b border-ink/10"
+  class="site-header sticky top-0 z-40 border-b border-line bg-panel"
   data-stuck="false"
 >
   <div
@@ -19,28 +19,17 @@ const nav: { href: string; label: string; match?: string }[] = [
   >
     <a
       href="/"
-      class="group flex items-center gap-2.5"
+      class="flex shrink-0 items-center gap-2.5"
       aria-label="İmalathanem ana sayfa"
     >
-      <span class="relative flex items-center">
-        <span
-          class="absolute -inset-1.5 rounded-full bg-copper/0 blur-md transition-colors duration-500 group-hover:bg-copper/25"
-          aria-hidden="true"></span>
-        <img
-          src="/assets/maskot.png"
-          alt=""
-          width="40"
-          height="44"
-          class="relative h-10 w-auto transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-3 group-hover:scale-105"
-        />
-      </span>
+      <img src="/assets/maskot.png" alt="" width="32" height="35" class="h-8 w-auto" />
       <span class="font-display text-lg font-semibold tracking-tight"
         >İmalathanem</span
       >
     </a>
 
     <nav
-      class="hidden items-center gap-7 text-sm font-medium text-steel md:flex"
+      class="hidden items-center gap-5 text-sm font-medium text-steel md:flex"
       aria-label="Ana menü"
     >
       {
@@ -62,7 +51,7 @@ const nav: { href: string; label: string; match?: string }[] = [
 
     <div class="hidden items-center gap-2 md:flex">
       <a class="btn-ghost !px-4 !py-2" href={PANEL_LOGIN}>Giriş</a>
-      <a class="btn-primary sheen !px-4 !py-2" href={PANEL_SIGNUP}
+      <a class="btn-primary !px-4 !py-2" href={PANEL_SIGNUP}
         >Hemen başla</a
       >
     </div>
@@ -97,7 +86,6 @@ const nav: { href: string; label: string; match?: string }[] = [
     </div>
   </nav>
 </header>
-<div class="header-ruler" aria-hidden="true"></div>
 
 <script>
   const toggle = document.getElementById("menu-toggle");

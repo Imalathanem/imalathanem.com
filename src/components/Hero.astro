@@ -1,113 +1,26 @@
 ---
 import { PANEL_SIGNUP } from "../lib/links";
 import PanelMock from "./PanelMock.astro";
-
-const proof = [
-  "Kurulum yok, tarayıcıdan çalışır",
-  "Tezgah başında telefondan kullanılır",
-  "Türkçe, KDV'li fatura",
-] as const;
 ---
 
-<section class="relative overflow-hidden">
-  <div class="aurora" aria-hidden="true">
-    <span class="a1"></span>
-    <span class="a2"></span>
-    <span class="a3"></span>
-  </div>
-
-  <div
-    class="grid-paper pointer-events-none absolute inset-0 opacity-70 [mask-image:radial-gradient(circle_at_60%_20%,black,transparent_70%)]"
-    aria-hidden="true"
-  >
-  </div>
-
-  <div
-    class="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 pb-20 md:grid-cols-[0.95fr_1.05fr] md:py-24 md:pb-28"
-  >
+<section class="bg-ink text-white">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 sm:py-20 lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] lg:gap-12 lg:py-24">
     <div>
-      <p
-        class="mb-5 inline-flex items-center gap-2 rounded-full border border-ink/12 bg-panel/80 px-3 py-1 text-xs font-semibold tracking-[0.14em] text-copper uppercase shadow-soft backdrop-blur-sm"
-        data-reveal="scale"
-      >
-        <span class="live-dot-copper"></span>
-        Atölye ve imalathane yazılımı
-      </p>
-
-      <h1
-        class="text-display font-semibold"
-        data-reveal-group
-        data-reveal-variant="blur"
-        data-reveal-step="65"
-        data-reveal-delay="90"
-      >
-        <span class="inline-block">Atölyenin</span>{" "}
-        <span class="inline-block">aklı,</span>{" "}
-        <em class="text-gradient inline-block italic">tek</em>{" "}
-        <em class="text-gradient inline-block italic">ekranda.</em>
+      <p class="text-sm font-semibold text-orange-300">Atölye ve imalathane yazılımı</p>
+      <h1 class="text-display mt-4 font-bold">
+        İş emrinden sevkiyata <span class="text-orange-300">tek ekranda.</span>
       </h1>
-
-      <p
-        class="mt-6 max-w-xl text-lg leading-relaxed text-steel"
-        data-reveal
-        data-reveal-delay="380"
-      >
-        İş emri gir, üretime gönder, sevkiyatı başlat, işi tamamla. Küçük
-        imalathaneler için sade akış.
+      <p class="mt-5 max-w-md text-base leading-relaxed text-slate-300 sm:text-lg">
+        Siparişleri iş emrine dönüştür, üretimin hangi aşamada olduğunu gör ve sevkiyatı aynı yerden takip et.
       </p>
-
-      <div
-        class="mt-8 flex flex-wrap gap-3"
-        data-reveal
-        data-reveal-delay="470"
-      >
-        <a class="btn-primary sheen" href={PANEL_SIGNUP}>Hemen başla</a>
-        <a class="btn-ghost" href="#ozellikler">Ekranlara bak</a>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="btn-primary" href={PANEL_SIGNUP}>Hemen başla</a>
+        <a class="btn-ghost btn-inverse" href="#ozellikler">Ekranları incele <span aria-hidden="true">↓</span></a>
       </div>
-
-      <ul
-        class="mt-9 flex flex-col gap-2.5 text-sm text-steel"
-        data-reveal-group
-        data-reveal-step="70"
-        data-reveal-delay="560"
-      >
-        {
-          proof.map((item) => (
-            <li class="flex items-center gap-2.5">
-              <span
-                class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ok/12 text-[0.7rem] font-bold text-ok"
-                aria-hidden="true"
-              >
-                ✓
-              </span>
-              {item}
-            </li>
-          ))
-        }
-      </ul>
     </div>
-
-    <div class="relative" data-reveal="scale" data-reveal-delay="200">
-      <span
-        class="pointer-events-none absolute -inset-8 rounded-[2rem] bg-copper/10 blur-3xl"
-        aria-hidden="true"></span>
-
-      <div data-parallax="22">
-        <div class="[perspective:1400px]">
-          <div data-tilt="5" class="[transform-style:preserve-3d]">
-            <PanelMock />
-          </div>
-        </div>
-      </div>
-
-      <img
-        src="/assets/maskot.png"
-        alt="İmalathanem maskotu"
-        width="674"
-        height="736"
-        loading="eager"
-        class="float pointer-events-none absolute -bottom-14 -left-30 hidden w-36 drop-shadow-xl md:block"
-      />
-    </div>
+    <figure class="min-w-0 rounded-2xl border border-white/15 bg-white/8 p-2.5 sm:p-3">
+      <PanelMock class="text-ink" />
+      <figcaption class="px-2 pt-3 pb-1 text-xs text-slate-300">Örnek iş emri ekranı</figcaption>
+    </figure>
   </div>
 </section>
