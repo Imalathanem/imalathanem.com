@@ -95,6 +95,14 @@ const pageUrl =
   <body class="min-h-screen antialiased">
     <a class="skip-link" href="#icerik">İçeriğe geç</a>
     <slot />
+    {process.env.VERCEL === "1" && (
+      <>
+        <script is:inline>
+          window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        </script>
+        <script is:inline defer src="/_vercel/insights/script.js"></script>
+      </>
+    )}
     <script>
       import "../scripts/motion";
     </script>
