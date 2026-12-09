@@ -2,7 +2,7 @@
 layout: ../layouts/LegalLayout.astro
 title: Kullanım Koşulları
 description: İmalathanem hizmetini kullanırken geçerli kurallar.
-updated: 28 Eylül 2026
+updated: 9 Aralık 2026
 ---
 
 Bu koşullar, **[Şirket unvanı]** ("İmalathanem") tarafından sunulan atölye ve imalathane yönetim yazılımının kullanımını düzenler. Hesap oluşturarak bu koşulları kabul etmiş olursunuz.
@@ -45,6 +45,6 @@ Bu koşullar güncellenebilir. Önemli değişiklikler panel üzerinden veya e-p
 
 ## İletişim
 
-**[Şirket unvanı]**, [adres], [destek@alanadiniz]
+**[Şirket unvanı]**, [adres], [destek@imalathanem.com](mailto:destek@imalathanem.com)
 
 Uyuşmazlıklarda Türkiye Cumhuriyeti hukuku uygulanır; [şehir] mahkemeleri ve icra daireleri yetkilidir.

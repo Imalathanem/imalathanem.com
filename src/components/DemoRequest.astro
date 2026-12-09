@@ -1,0 +1,48 @@
+<section id="demo-talebi" aria-labelledby="demo-baslik" class="mt-8 max-w-xl scroll-mt-24 border-t border-line pt-6">
+  <h3 id="demo-baslik" class="font-display text-lg font-semibold">Demo talep et</h3>
+  <p class="mt-2 text-sm text-steel">
+    Talebinizi <a class="underline" href="mailto:merhaba@imalathanem.com">merhaba@imalathanem.com</a>
+    adresine e-posta ile iletebilirsiniz.
+  </p>
+  <form id="demo-form" class="mt-4" hidden>
+    <fieldset class="grid gap-4">
+      <legend class="sr-only">Demo talebi bilgileri</legend>
+      <label class="grid gap-1 text-sm font-medium">
+        Ad soyad
+        <input name="name" autocomplete="name" required maxlength="100" class="rounded-md border border-line bg-paper px-3 py-2" />
+      </label>
+      <label class="grid gap-1 text-sm font-medium">
+        Atölye veya firma adı
+        <input name="company" autocomplete="organization" required maxlength="120" class="rounded-md border border-line bg-paper px-3 py-2" />
+      </label>
+      <label class="grid gap-1 text-sm font-medium">
+        Notunuz (isteğe bağlı)
+        <textarea name="message" rows="3" maxlength="300" class="rounded-md border border-line bg-paper px-3 py-2"></textarea>
+      </label>
+      <p id="demo-form-aciklama" class="text-sm text-steel">Taslak e-posta uygulamanızda açılır. Talebinizi oradan gönderin.</p>
+      <button type="submit" class="btn-primary justify-self-start" aria-describedby="demo-form-aciklama">
+        E-posta taslağını aç
+      </button>
+    </fieldset>
+  </form>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#demo-form");
+
+  if (form) {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const fields = new FormData(form);
+      const body = [
+        "Merhaba, İmalathanem demosu hakkında bilgi almak istiyorum.",
+        "",
+        `Ad soyad: ${fields.get("name")}`,
+        `Atölye veya firma: ${fields.get("company")}`,
+        String(fields.get("message")).trim(),
+      ].join("\r\n");
+      window.location.href = `mailto:merhaba@imalathanem.com?subject=Demo%20talebi&body=${encodeURIComponent(body)}`;
+    });
+    form.hidden = false;
+  }
+</script>

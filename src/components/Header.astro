@@ -6,6 +6,7 @@ const nav: { href: string; label: string; match?: string }[] = [
   { href: "/#nasil-calisir", label: "Nasıl çalışır" },
   { href: "/blog", label: "Blog", match: "/blog" },
   { href: "/#fiyatlar", label: "Fiyatlar" },
+  { href: "#iletisim", label: "İletişim" },
 ];
 ---
 
@@ -77,10 +78,7 @@ const nav: { href: string; label: string; match?: string }[] = [
     class="hidden border-t border-ink/10 px-5 py-4 md:hidden"
   >
     <div class="flex flex-col gap-3 text-sm font-medium">
-      <a href="/#ozellikler">Özellikler</a>
-      <a href="/#nasil-calisir">Nasıl çalışır</a>
-      <a href="/blog">Blog</a>
-      <a href="/#fiyatlar">Fiyatlar</a>
+      {nav.map(({ href, label }) => <a href={href}>{label}</a>)}
       <a class="btn-ghost mt-2" href={PANEL_LOGIN}>Giriş</a>
       <a class="btn-primary" href={PANEL_SIGNUP}>Hemen başla</a>
     </div>

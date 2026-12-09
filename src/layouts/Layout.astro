@@ -34,6 +34,10 @@ const {
   robots = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
 } = Astro.props;
 
+const plausibleScript = import.meta.env.PUBLIC_PLAUSIBLE_SCRIPT?.trim();
+const analyticsEnabled = import.meta.env.PROD &&
+  /^https:\/\/plausible\.io\/js\/pa-[A-Za-z0-9_-]+\.js$/.test(plausibleScript ?? "");
+
 const pageUrl =
   Astro.url.pathname === "/"
     ? `${SITE_URL}/`
@@ -95,12 +99,18 @@ const pageUrl =
   <body class="min-h-screen antialiased">
     <a class="skip-link" href="#icerik">İçeriğe geç</a>
     <slot />
-    {process.env.VERCEL === "1" && (
+    {analyticsEnabled && (
       <>
+        <script is:inline async src={plausibleScript}></script>
         <script is:inline>
-          window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+          window.plausible = window.plausible || function () {
+            (window.plausible.q = window.plausible.q || []).push(arguments);
+          };
+          window.plausible.init = window.plausible.init || function (options) {
+            window.plausible.o = options || {};
+          };
+          window.plausible.init();
         </script>
-        <script is:inline defer src="/_vercel/insights/script.js"></script>
       </>
     )}
     <script>

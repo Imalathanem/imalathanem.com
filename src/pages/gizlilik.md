@@ -2,14 +2,14 @@
 layout: ../layouts/LegalLayout.astro
 title: Gizlilik ve Çerez Politikası
 description: İmalathanem hangi çerezleri kullanır, verilerinizi nasıl korur.
-updated: 28 Eylül 2026
+updated: 9 Aralık 2026
 ---
 
 Kısaca: verilerinizi yalnızca hizmeti sunmak için kullanırız, reklam veya takip çerezi kullanmayız.
 
 ## Çerezler
 
-**Bu web sitesi (imalathanem.com)** çerez kullanmaz ve ziyaretçi takibi (analitik, reklam pikseli) yapmaz. Sayfalardaki bazı görseller üçüncü taraf görsel sunucusundan (Unsplash) yüklenir; bu sunucu teknik olarak IP adresinizi görebilir.
+**Bu web sitesi (imalathanem.com)** çerez veya reklam pikseli kullanmaz. Ziyaret istatistikleri etkinleştirildiğinde Plausible Analytics ile çerezsiz ve toplu olarak ölçülür. Sayfalardaki bazı görseller üçüncü taraf görsel sunucusundan (Unsplash) yüklenir; bu sunucu teknik olarak IP adresinizi görebilir.
 
 **Panel (panel.imalathanem.com)** yalnızca tek bir zorunlu çerez kullanır:
 
@@ -35,4 +35,4 @@ Hangi verilerin hangi amaçla işlendiği ve haklarınız için [KVKK Aydınlatm
 
 ## İletişim
 
-Sorularınız için: **[destek@alanadiniz]**
+Sorularınız için: **[destek@imalathanem.com](mailto:destek@imalathanem.com)**

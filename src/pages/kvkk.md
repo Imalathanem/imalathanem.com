@@ -2,14 +2,14 @@
 layout: ../layouts/LegalLayout.astro
 title: KVKK Aydınlatma Metni
 description: İmalathanem kişisel verilerinizi hangi amaçla, nasıl işlediğini ve haklarınızı açıklar.
-updated: 28 Eylül 2026
+updated: 9 Aralık 2026
 ---
 
 Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") madde 10 uyarınca, İmalathanem hizmetini kullanırken kişisel verilerinizin nasıl işlendiğini açıklar.
 
 ## Veri sorumlusu
 
-**[Şirket unvanı]**, [adres], MERSİS: [numara], e-posta: [kvkk@alanadiniz]
+**[Şirket unvanı]**, [adres], MERSİS: [numara], e-posta: [destek@imalathanem.com](mailto:destek@imalathanem.com)
 
 ## Hangi verileri işliyoruz
 
@@ -51,4 +51,4 @@ Yasal zorunluluk halinde yetkili kamu kurumlarıyla paylaşılabilir.
 
 KVKK madde 11 uyarınca; verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltilmesini veya silinmesini isteme, aktarıldığı kişileri öğrenme, itiraz etme ve zarar halinde tazminat isteme haklarına sahipsiniz.
 
-Başvurularınızı **[kvkk@alanadiniz]** adresine iletebilirsiniz. En geç 30 gün içinde yanıt verilir.
+Başvurularınızı **[destek@imalathanem.com](mailto:destek@imalathanem.com)** adresine iletebilirsiniz. En geç 30 gün içinde yanıt verilir.
