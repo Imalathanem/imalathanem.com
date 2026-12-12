@@ -1,0 +1,151 @@
+---
+import ToolPage from "../../components/ToolPage.astro";
+
+const faqs = [
+  {
+    question: "Parça başı ücret nasıl hesaplanır?",
+    answer:
+      "Bir parçanın net süresini verimliliğe bölerek gerçek süreyi bulun, bunu saatlik maliyetle çarpın. Üzerine parça başına malzeme ve sarf giderini ekleyin; çıkan sayı parça başı maliyettir. Maliyetin üzerine kâr payını eklediğinizde parça başı fiyat çıkar.",
+  },
+  {
+    question: "Saatlik maliyete neler girmeli?",
+    answer:
+      "İşçinin SGK ve yan hakları dahil maliyeti, tezgâhın amortismanı ve enerjisi, kira, yönetim ve muhasebe gibi genel giderlerin saate düşen payı. Yalnızca işçinin eline geçen saat ücretini yazarsanız fiyat olması gerekenden düşük çıkar.",
+  },
+  {
+    question: "Verimlilik oranını nasıl seçmeliyim?",
+    answer:
+      "Ölçtüğünüz net süre, makinenin ve ustanın kesintisiz çalıştığı süredir. Gerçekte ayar, malzeme bekleme, mola ve hatalı parça da zaman alır. Küçük atölyelerde %70–85 yaygındır. Kendi verinizi bulmak için bir günde kaç parça çıktığını sayıp net süreyle karşılaştırın.",
+  },
+  {
+    question: "Müşteri kendi fiyatını söylerse ne yapmalıyım?",
+    answer:
+      "Önerilen fiyatı hesaplayıcıya girin. Araç, malzemeyi düştükten sonra saatte ne kazandığınızı ve parça başı kâr ya da zararınızı gösterir. Saatlik kazancınız kendi saatlik maliyetinizin altındaysa o iş atölyeye zarar yazar.",
+  },
+];
+---
+
+<ToolPage slug="parca-basi-ucret-hesaplama" faqs={faqs}>
+  <form id="parca-formu" class="grid gap-6 md:grid-cols-2" novalidate>
+    <div class="grid content-start gap-4">
+      <div class="grid grid-cols-2 gap-3">
+        <label class="tool-field">Parça başına süre (dakika)<input name="minutesPerPiece" type="number" min="0" step="any" value="3" class="tool-input" /></label>
+        <label class="tool-field">Verimlilik (%)<input name="efficiencyPercent" type="number" min="1" max="100" step="any" value="80" class="tool-input" /></label>
+        <label class="tool-field">Saatlik maliyet (TL)<input name="hourlyCost" type="number" min="0" step="any" value="300" class="tool-input" /></label>
+        <label class="tool-field">Parça başı malzeme (TL)<input name="materialPerPiece" type="number" min="0" step="any" value="2" class="tool-input" /></label>
+        <label class="tool-field">Kâr payı (%)<input name="markupPercent" type="number" min="0" step="any" value="20" class="tool-input" /></label>
+        <label class="tool-field">Günlük çalışma (saat)<input name="shiftHours" type="number" min="1" max="24" step="any" value="8" class="tool-input" /></label>
+      </div>
+      <label class="tool-field">
+        Müşterinin önerdiği parça başı fiyat (TL, isteğe bağlı)
+        <input name="offeredPrice" type="number" min="0" step="any" placeholder="örn. 18" class="tool-input" />
+      </label>
+      <p class="text-xs text-steel">
+        Saatlik maliyete işçilik ile makine ve genel giderlerin saate düşen payını birlikte yazın.
+        Malzeme fason işte müşteriden geliyorsa 0 girin; sarf ve fason işlemleri yazın.
+      </p>
+    </div>
+
+    <div aria-live="polite">
+      <h2 class="text-lg font-semibold">Sonuç</h2>
+      <dl class="mt-3" data-results>
+        <div class="tool-result"><dt>Gerçek süre (verimlilik dahil)</dt><dd data-out="effectiveMinutes"></dd></div>
+        <div class="tool-result"><dt>Saatte üretilen</dt><dd data-out="piecesPerHour"></dd></div>
+        <div class="tool-result"><dt>Günde üretilen</dt><dd data-out="piecesPerShift"></dd></div>
+        <div class="tool-result"><dt>İşçilik ve genel gider</dt><dd data-out="labor"></dd></div>
+        <div class="tool-result"><dt><strong>Parça başı maliyet</strong></dt><dd data-out="unitCost"></dd></div>
+        <div class="tool-result tool-result-main"><dt>Parça başı fiyat</dt><dd data-out="unitPrice"></dd></div>
+      </dl>
+      <div class="mt-5 hidden rounded-lg border border-line bg-paper p-4" data-offer>
+        <h3 class="font-semibold">Önerilen fiyatla</h3>
+        <dl class="mt-2">
+          <div class="tool-result"><dt>Saatlik kazanç (malzeme düşülmüş)</dt><dd data-out="offeredHourlyEarning"></dd></div>
+          <div class="tool-result"><dt>Parça başı kâr / zarar</dt><dd data-out="offeredProfitPerPiece"></dd></div>
+        </dl>
+        <p class="mt-2 text-sm text-steel" data-offer-note></p>
+      </div>
+      <p class="mt-3 hidden text-sm font-medium text-copper" data-error></p>
+    </div>
+  </form>
+
+  <Fragment slot="aciklama">
+    <h2>Fason işte fiyat neden aşağı çekilir?</h2>
+    <p>
+      Parça başı fiyat verirken en sık yapılan hata, parçanın kâğıt üstündeki süresini yazıp
+      ayar, bekleme ve hatayı unutmaktır. Süre 3 dakika diye ölçüldüğü hâlde ustanın saatte 16
+      değil 12 parça çıkarması bundandır. Verimlilik alanı bu kaybı fiyata yansıtır.
+    </p>
+    <h2>Formül</h2>
+    <ul>
+      <li><strong>Gerçek süre</strong> = net süre ÷ verimlilik</li>
+      <li><strong>Parça başı maliyet</strong> = gerçek süre ÷ 60 × saatlik maliyet + malzeme</li>
+      <li><strong>Parça başı fiyat</strong> = maliyet × (1 + kâr payı %)</li>
+      <li><strong>Saatlik kazanç</strong> = (önerilen fiyat − malzeme) × saatte üretilen parça</li>
+    </ul>
+    <p>
+      Fiyatı KDV hariç yazın. Fason iş yapıyorsanız faturada{" "}
+      <a href="/araclar/kdv-tevkifat-hesaplama">KDV tevkifatı</a> uygulanabilir. Birden çok
+      kalemli ve malzemeli işlerde{" "}
+      <a href="/araclar/teklif-maliyet-hesaplama">teklif ve birim maliyet hesaplayıcısını</a>{" "}
+      kullanın.
+    </p>
+  </Fragment>
+</ToolPage>
+
+<script>
+  import { calculatePieceRate, type PieceRateInput } from "../../lib/calculators/piecerate";
+  import { formatNumber, formatTL, readNumber, writeOutputs } from "../../lib/calculators/format";
+
+  const form = document.getElementById("parca-formu") as HTMLFormElement;
+  const error = form.querySelector<HTMLElement>("[data-error]")!;
+  const results = form.querySelector<HTMLElement>("[data-results]")!;
+  const offer = form.querySelector<HTMLElement>("[data-offer]")!;
+  const offerNote = form.querySelector<HTMLElement>("[data-offer-note]")!;
+  const fields: (keyof PieceRateInput)[] = [
+    "minutesPerPiece", "efficiencyPercent", "hourlyCost", "materialPerPiece",
+    "markupPercent", "shiftHours", "offeredPrice",
+  ];
+
+  function update() {
+    try {
+      const input = Object.fromEntries(fields.map((name) => [name, readNumber(form, name)])) as unknown as PieceRateInput;
+      const r = calculatePieceRate(input);
+
+      writeOutputs(form, {
+        effectiveMinutes: `${formatNumber(r.effectiveMinutes)} dk`,
+        piecesPerHour: `${formatNumber(r.piecesPerHour, 1)} adet`,
+        piecesPerShift: `${formatNumber(r.piecesPerShift, 0)} adet`,
+        labor: formatTL(r.labor),
+        unitCost: formatTL(r.unitCost),
+        unitPrice: formatTL(r.unitPrice),
+      });
+
+      if (r.offeredHourlyEarning !== null && r.offeredProfitPerPiece !== null) {
+        writeOutputs(form, {
+          offeredHourlyEarning: formatTL(r.offeredHourlyEarning),
+          offeredProfitPerPiece: formatTL(r.offeredProfitPerPiece),
+        });
+        offerNote.textContent =
+          r.offeredProfitPerPiece < 0
+            ? "Bu fiyat maliyetin altında: her parçada zarar edersiniz."
+            : r.offeredHourlyEarning < input.hourlyCost
+              ? "Saatlik kazancınız saatlik maliyetinizin altında kalıyor."
+              : "Bu fiyat maliyetin üzerinde.";
+        offer.classList.remove("hidden");
+      } else {
+        offer.classList.add("hidden");
+      }
+      results.classList.remove("opacity-40");
+      error.classList.add("hidden");
+    } catch (err) {
+      results.classList.add("opacity-40");
+      offer.classList.add("hidden");
+      error.textContent = err instanceof Error ? err.message : "Girişleri kontrol edin.";
+      error.classList.remove("hidden");
+    }
+  }
+
+  form.addEventListener("input", update);
+  form.addEventListener("submit", (event) => event.preventDefault());
+  update();
+</script>

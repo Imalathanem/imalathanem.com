@@ -790,3 +790,64 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Araç formları ---------- */
+
+.tool-field {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+
+.tool-input {
+  width: 100%;
+  min-height: 2.625rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.5rem;
+  background-color: var(--color-paper);
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+
+.tool-input:focus-visible {
+  outline: 2px solid var(--color-copper);
+  outline-offset: 1px;
+}
+
+select.tool-input {
+  font-family: var(--font-sans);
+}
+
+.tool-result {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--color-line);
+  padding: 0.55rem 0;
+  font-size: 0.9375rem;
+}
+
+.tool-result dt {
+  color: var(--color-steel);
+}
+
+.tool-result dd {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.tool-result-main dd {
+  color: var(--color-copper);
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+
+/* Katmansız .tool-* kuralları Tailwind'in katmanlı `hidden` sınıfını ezer; gizleme için açık kural. */
+.tool-field.hidden,
+.tool-result.hidden {
+  display: none;
+}

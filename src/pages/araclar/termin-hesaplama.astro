@@ -1,0 +1,170 @@
+---
+import ToolPage from "../../components/ToolPage.astro";
+import { HOLIDAY_YEARS, HOLIDAYS_CHECKED } from "../../lib/calculators/deadline";
+
+const years = `${HOLIDAY_YEARS[0]}–${HOLIDAY_YEARS[HOLIDAY_YEARS.length - 1]}`;
+
+const faqs = [
+  {
+    question: "Termin hesabında başlangıç günü sayılır mı?",
+    answer:
+      "Hayır. İş emri gün içinde verildiği için sayım ertesi günden başlar. Pazartesi başlayan 5 iş günlük bir iş, hafta sonu tatilse bir sonraki pazartesi teslim edilir.",
+  },
+  {
+    question: "Hangi tatiller hesaba katılıyor?",
+    answer: `${years} yılları için 1 Ocak, 23 Nisan, 1 Mayıs, 19 Mayıs, 15 Temmuz, 30 Ağustos ve 29 Ekim ile Ramazan ve Kurban Bayramı günleri atlanır. Bayram tarihleri Diyanet takviminden alınmıştır, son kontrol ${HOLIDAYS_CHECKED}.`,
+  },
+  {
+    question: "Arife günleri ve 28 Ekim neden iş günü sayılıyor?",
+    answer:
+      "Bu günler öğleden sonra tatil başlayan yarım günlerdir. Yarım günü bölmek yerine çalışılan gün olarak saydık. Atölyeniz o günleri tamamen kapatıyorsa Ek tatil alanına yazabilirsiniz.",
+  },
+  {
+    question: "Hükümetin ilan ettiği idari izin ve köprü günleri hesaba katılır mı?",
+    answer:
+      "Hayır. Kamu için her yıl ayrıca duyurulan idari izin günleri özel sektör için zorunlu değildir ve kanunda yer almaz. Atölyeniz bu günlerde çalışmıyorsa Ek tatil alanına ekleyin.",
+  },
+];
+---
+
+<ToolPage slug="termin-hesaplama" faqs={faqs}>
+  <form id="termin-formu" class="grid gap-6 md:grid-cols-2" novalidate>
+    <div class="grid content-start gap-4">
+      <label class="tool-field">
+        Ne hesaplayalım?
+        <select name="mode" class="tool-input">
+          <option value="add">Teslim tarihini bul (başlangıç + iş günü)</option>
+          <option value="count">İki tarih arasında kaç iş günü var</option>
+        </select>
+      </label>
+      <label class="tool-field">
+        Başlangıç tarihi
+        <input name="start" type="date" class="tool-input" />
+      </label>
+      <label class="tool-field" data-mode="add">
+        İş günü sayısı
+        <input name="workDays" type="number" min="1" max="366" step="1" value="10" class="tool-input" />
+      </label>
+      <label class="tool-field hidden" data-mode="count">
+        Bitiş tarihi
+        <input name="end" type="date" class="tool-input" />
+      </label>
+      <label class="flex items-center gap-2 text-sm font-medium">
+        <input name="workSaturday" type="checkbox" class="h-4 w-4" />
+        Cumartesi de çalışıyoruz
+      </label>
+      <label class="tool-field">
+        Ek tatil günleri (isteğe bağlı)
+        <textarea name="extra" rows="2" placeholder="Her satıra bir tarih: 2026-12-31" class="tool-input"></textarea>
+      </label>
+      <p class="text-xs text-steel">
+        Pazar her zaman tatildir. Tatil listesi {years} yıllarını kapsar.
+      </p>
+    </div>
+
+    <div aria-live="polite">
+      <h2 class="text-lg font-semibold">Sonuç</h2>
+      <dl class="mt-3" data-results>
+        <div class="tool-result tool-result-main" data-mode="add"><dt>Teslim tarihi</dt><dd data-out="deadline"></dd></div>
+        <div class="tool-result" data-mode="add"><dt>Takvim günü</dt><dd data-out="calendarDaysAdd"></dd></div>
+        <div class="tool-result tool-result-main hidden" data-mode="count"><dt>İş günü</dt><dd data-out="workDaysCount"></dd></div>
+        <div class="tool-result hidden" data-mode="count"><dt>Takvim günü</dt><dd data-out="calendarDaysCount"></dd></div>
+      </dl>
+      <p class="mt-3 hidden text-sm font-medium text-copper" data-error></p>
+    </div>
+  </form>
+
+  <Fragment slot="aciklama">
+    <h2>Termin neden hep kayar?</h2>
+    <p>
+      Müşteriye "on iş günü" denince çoğu kişi takvimde on gün sayar. Hafta sonu ve bayram
+      araya girdiğinde iş sessizce iki hafta uzar. Bu hesaplayıcı pazar, isteğe bağlı cumartesi,
+      resmî tatiller ve bayramları atlar; verdiğiniz sözü takvimle birlikte kontrol edersiniz.
+    </p>
+    <h2>Nasıl sayıyoruz?</h2>
+    <ul>
+      <li>Başlangıç günü sayılmaz, sayım ertesi gün başlar.</li>
+      <li>Pazar ve resmî tatiller çalışılmaz. Cumartesi, seçerseniz çalışılır.</li>
+      <li>Yarım gün tatiller (28 Ekim, bayram arifeleri) çalışılan gün sayılır.</li>
+      <li>Kurban Bayramı'nın son günü bir resmî tatille çakışırsa gün bir kez sayılır.</li>
+    </ul>
+    <p>
+      Termin verirken işin süresi kadar atölyenin yükü de önemlidir; bunun için{" "}
+      <a href="/sozluk/kapasite-planlama">kapasite planlama</a> yazısına ve{" "}
+      <a href="/sozluk/termin">termin</a> tanımına bakın.
+    </p>
+  </Fragment>
+</ToolPage>
+
+<script>
+  import { addWorkDays, countWorkDays, parseDate } from "../../lib/calculators/deadline";
+  import { formatNumber, readNumber, writeOutputs } from "../../lib/calculators/format";
+
+  const form = document.getElementById("termin-formu") as HTMLFormElement;
+  const error = form.querySelector<HTMLElement>("[data-error]")!;
+  const results = form.querySelector<HTMLElement>("[data-results]")!;
+  const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+
+  const dateFormat = new Intl.DateTimeFormat("tr-TR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    weekday: "long",
+    timeZone: "UTC",
+  });
+  const DAY_MS = 24 * 60 * 60 * 1000;
+
+  // Bugünün yerel tarihi; toISOString UTC verdiği için gece yarısına yakın gün kayabilir.
+  const now = new Date();
+  const pad = (n: number) => String(n).padStart(2, "0");
+  field("start").value = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+
+  function parseExtra(text: string): string[] {
+    return text.split(/[\s,;]+/).filter(Boolean);
+  }
+
+  function update() {
+    try {
+      const mode = (form.elements.namedItem("mode") as HTMLSelectElement).value;
+      form.querySelectorAll<HTMLElement>("[data-mode]").forEach((el) =>
+        el.classList.toggle("hidden", el.dataset.mode !== mode),
+      );
+      if (!field("start").value) throw new RangeError("Başlangıç tarihini seçin.");
+      const calendar = {
+        workSaturday: field("workSaturday").checked,
+        extraHolidays: parseExtra((form.elements.namedItem("extra") as HTMLTextAreaElement).value),
+      };
+      const start = field("start").value;
+
+      if (mode === "add") {
+        const workDays = readNumber(form, "workDays");
+        const deadline = addWorkDays(start, workDays, calendar);
+        const days = Math.round((parseDate(deadline).getTime() - parseDate(start).getTime()) / DAY_MS);
+        writeOutputs(form, {
+          deadline: dateFormat.format(parseDate(deadline)),
+          calendarDaysAdd: `${formatNumber(days, 0)} gün`,
+        });
+      } else {
+        if (!field("end").value) throw new RangeError("Bitiş tarihini seçin.");
+        const end = field("end").value;
+        const workDays = countWorkDays(start, end, calendar);
+        const days = Math.round((parseDate(end).getTime() - parseDate(start).getTime()) / DAY_MS);
+        writeOutputs(form, {
+          workDaysCount: `${formatNumber(workDays, 0)} iş günü`,
+          calendarDaysCount: `${formatNumber(days, 0)} gün`,
+        });
+      }
+      results.classList.remove("opacity-40");
+      error.classList.add("hidden");
+    } catch (err) {
+      results.classList.add("opacity-40");
+      error.textContent = err instanceof Error ? err.message : "Girişleri kontrol edin.";
+      error.classList.remove("hidden");
+    }
+  }
+
+  form.addEventListener("input", update);
+  form.addEventListener("change", update);
+  form.addEventListener("submit", (event) => event.preventDefault());
+  update();
+</script>

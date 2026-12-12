@@ -1,0 +1,32 @@
+---
+import { COMPETITORS, PRICES_CHECKED } from "../lib/competitors";
+const nf = new Intl.NumberFormat("tr-TR");
+const rows = [...COMPETITORS].sort((a, b) => a.from - b.from);
+const checked = new Date(PRICES_CHECKED).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
+---
+
+<div class="mt-8 overflow-x-auto">
+  <table class="w-full min-w-[40rem] border-collapse text-left text-sm">
+    <caption class="pb-2 text-left text-steel">Başlangıç paketi, aylık fiyat (TL). Kontrol tarihi: {checked}.</caption>
+    <thead>
+      <tr class="border-b border-line">
+        <th class="py-2 pr-3 font-semibold">Ürün</th>
+        <th class="py-2 pr-3 font-semibold">Fiyat</th>
+        <th class="py-2 pr-3 font-semibold">Not</th>
+        <th class="py-2 font-semibold">Kaynak</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr class="border-b border-line align-top">
+            <td class="py-3 pr-3"><strong>{row.name}</strong><br /><span class="text-steel">{row.segment}</span></td>
+            <td class="py-3 pr-3 whitespace-nowrap">{nf.format(row.from)} TL + {row.vat === "hariç" ? "KDV" : "(KDV dahil)"}</td>
+            <td class="py-3 pr-3 text-steel">{row.note}</td>
+            <td class="py-3"><a class="underline" href={row.source} rel="noopener">Sayfa</a></td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

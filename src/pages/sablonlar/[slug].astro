@@ -1,0 +1,211 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { getTerms, termPath } from "../../lib/glossary";
+import { PANEL_SIGNUP } from "../../lib/links";
+import { SITE_NAME, SITE_URL } from "../../lib/site";
+import { TEMPLATES, templateFile, templatePath, type Template } from "../../lib/templates";
+import { getTool, toolPath } from "../../lib/tools";
+
+export function getStaticPaths() {
+  return TEMPLATES.map((template) => ({ params: { slug: template.slug }, props: { template } }));
+}
+
+const { template } = Astro.props as { template: Template };
+const pageUrl = `${SITE_URL}${templatePath(template.slug)}`;
+const terms = (await getTerms()).filter((term) => template.terms.includes(term.id));
+const tools = template.tools.map(getTool);
+const others = TEMPLATES.filter((item) => item.slug !== template.slug);
+const files = [
+  { ext: "xlsx" as const, label: "Excel (.xlsx)", mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" },
+  { ext: "pdf" as const, label: "PDF, yazdırmaya hazır", mime: "application/pdf" },
+];
+
+const jsonLd: Record<string, unknown>[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Ana sayfa", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Şablonlar", item: `${SITE_URL}/sablonlar` },
+      { "@type": "ListItem", position: 3, name: template.title, item: pageUrl },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "DigitalDocument",
+    name: template.title,
+    description: template.description,
+    url: pageUrl,
+    inLanguage: "tr",
+    isAccessibleForFree: true,
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    encoding: files.map((file) => ({
+      "@type": "MediaObject",
+      contentUrl: `${SITE_URL}${templateFile(template.slug, file.ext)}`,
+      encodingFormat: file.mime,
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: template.faqs.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  },
+];
+---
+
+<Layout title={`${template.title} | ${SITE_NAME}`} description={template.description} jsonLd={jsonLd}>
+  <Header />
+  <main id="icerik" class="mx-auto max-w-4xl px-5 py-14">
+    <nav class="text-sm text-steel" aria-label="Sayfa yolu">
+      <a class="hover:text-ink" href="/">Ana sayfa</a>
+      <span aria-hidden="true"> / </span>
+      <a class="hover:text-ink" href="/sablonlar">Şablonlar</a>
+      <span aria-hidden="true"> / </span>
+      <span class="text-ink">{template.shortTitle}</span>
+    </nav>
+    <h1 class="mt-5 text-3xl font-semibold sm:text-5xl">{template.title}</h1>
+    <p class="mt-4 max-w-2xl text-lg text-steel">{template.description}</p>
+
+    <div class="mt-6 flex flex-wrap gap-3">
+      {
+        files.map((file, index) => (
+          <a
+            class={index === 0 ? "btn-primary" : "btn-ghost"}
+            href={templateFile(template.slug, file.ext)}
+            download
+            data-template={template.slug}
+            data-format={file.ext}
+          >
+            {file.label} indir
+          </a>
+        ))
+      }
+    </div>
+    <p class="mt-3 text-sm text-steel">Kayıt ya da e-posta gerekmez. Dosyaları kendi işinize göre değiştirebilirsiniz.</p>
+
+    <section class="mt-10" aria-labelledby="onizleme-baslik">
+      <h2 id="onizleme-baslik" class="text-2xl font-semibold">Doldurulmuş örnek</h2>
+      <p class="mt-2 text-steel">İndirdiğiniz dosya boştur. Aşağıdaki satırlar yalnızca nasıl doldurulacağını gösterir.</p>
+      {
+        template.fields.length > 0 && (
+          <dl class="mt-4 grid gap-x-6 sm:grid-cols-2">
+            {template.fields.map((field) => (
+              <div class="flex gap-2 border-b border-line py-2 text-sm">
+                <dt class="font-semibold">{field}</dt>
+                <dd class="text-steel" />
+              </div>
+            ))}
+          </dl>
+        )
+      }
+      <div class="mt-4 overflow-x-auto border border-line" tabindex="0" role="region" aria-label="Örnek tablo">
+        <table class="w-full min-w-[40rem] border-collapse text-left text-sm">
+          <thead class="bg-ink text-white">
+            <tr>
+              {template.columns.map((column) => <th class="px-3 py-2 font-semibold">{column.label}</th>)}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            {
+              template.example.map((row) => (
+                <tr>
+                  {row.map((cell) => (
+                    <td class="px-3 py-2">{cell}</td>
+                  ))}
+                </tr>
+              ))
+            }
+            <tr aria-hidden="true">
+              {template.columns.map(() => <td class="px-3 py-3 text-steel">…</td>)}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-12" aria-labelledby="adim-baslik">
+      <h2 id="adim-baslik" class="text-2xl font-semibold">Nasıl doldurulur?</h2>
+      <ol class="mt-4 list-decimal space-y-2 pl-6 text-steel">
+        {template.steps.map((step) => <li>{step}</li>)}
+      </ol>
+    </section>
+
+    <div class="article-body mt-12">
+      <h2>{template.guide.heading}</h2>
+      {template.guide.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+
+    <section class="mt-12" aria-labelledby="sss-baslik">
+      <h2 id="sss-baslik" class="text-2xl font-semibold">Sık sorulanlar</h2>
+      <div class="mt-5 divide-y divide-line border-y border-line">
+        {
+          template.faqs.map((item) => (
+            <details class="group py-4">
+              <summary class="cursor-pointer font-medium">{item.question}</summary>
+              <p class="mt-2 text-steel">{item.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    {
+      (terms.length > 0 || tools.length > 0) && (
+        <section class="mt-12" aria-labelledby="ilgili-baslik">
+          <h2 id="ilgili-baslik" class="text-2xl font-semibold">İlgili terimler ve araçlar</h2>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            {terms.map((term) => (
+              <li>
+                <a class="btn-ghost !min-h-0 !py-1.5 text-sm" href={termPath(term.id)}>
+                  {term.data.title}
+                </a>
+              </li>
+            ))}
+            {tools.map((tool) => (
+              <li>
+                <a class="btn-ghost !min-h-0 !py-1.5 text-sm" href={toolPath(tool.slug)}>
+                  {tool.shortTitle}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <section class="surface mt-12 p-6 sm:p-8">
+      <h2 class="text-2xl font-semibold">Formu her gün güncellemek zorunda kalmayın.</h2>
+      <p class="mt-3 max-w-2xl text-steel">
+        İmalathanem'de iş emrini bir kez girersiniz; üretim, sevkiyat ve teslim durumu aynı
+        kayıtta ilerler. Excel dosyası ve WhatsApp mesajları arasında iş kaybolmaz.
+      </p>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a class="btn-primary" href={PANEL_SIGNUP}>Hemen başla</a>
+        <a class="btn-ghost" href="/#nasil-calisir">Nasıl çalışır</a>
+      </div>
+    </section>
+
+    <section class="mt-12" aria-labelledby="diger-baslik">
+      <h2 id="diger-baslik" class="text-2xl font-semibold">Diğer şablonlar</h2>
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+        {
+          others.map((item) => (
+            <li>
+              <a class="surface lift block p-4" href={templatePath(item.slug)}>
+                <span class="font-semibold">{item.shortTitle}</span>
+                <span class="mt-1 block text-sm text-steel">{item.description}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </main>
+  <Footer />
+</Layout>

@@ -1,0 +1,195 @@
+---
+import ToolPage from "../../components/ToolPage.astro";
+import { MATERIALS } from "../../lib/calculators/weight";
+
+const faqs = [
+  {
+    question: "Sac ağırlığı nasıl hesaplanır?",
+    answer:
+      "En (mm) × boy (mm) × kalınlık (mm) × yoğunluk (g/cm³) ÷ 1.000.000 = kg. Örneğin 1000×2000×2 mm çelik sac: 1000 × 2000 × 2 × 7,85 ÷ 1.000.000 = 31,4 kg.",
+  },
+  {
+    question: "Çeliğin yoğunluğu kaç alınır?",
+    answer:
+      "Siyah, DKP ve galvaniz çelik için genellikle 7,85 g/cm³ kullanılır. 304 paslanmaz için 7,93, alüminyum için 2,70 g/cm³ yaygın değerlerdir.",
+  },
+  {
+    question: "Hesaplanan ağırlık üretici tablosundan neden biraz farklı?",
+    answer:
+      "Kutu profilde köşeler yuvarlatılmıştır ve haddehane toleransları vardır. Bu araç köşe radyüsünü hesaba katmaz; sonuç genellikle tablodan %2–4 yüksek çıkar. Satın alma ve nakliye tahmini için yeterlidir, kesin değer için tedarikçi tablosunu kullanın.",
+  },
+  {
+    question: "Boru ağırlığında hangi çap kullanılır?",
+    answer:
+      "Dış çap kullanılır. Örneğin 2 inç boru için dış çap 60,3 mm'dir. Et kalınlığı dış çapın yarısından küçük olmalıdır.",
+  },
+];
+---
+
+<ToolPage slug="sac-profil-agirlik-hesaplama" faqs={faqs}>
+  <form id="agirlik-formu" class="grid gap-6 md:grid-cols-2" novalidate>
+    <div class="grid content-start gap-4">
+      <label class="tool-field">
+        Malzeme
+        <select name="material" class="tool-input">
+          {
+            Object.entries(MATERIALS).map(([key, item]) => (
+              <option value={key}>
+                {item.label} — {item.density.toLocaleString("tr-TR")} g/cm³
+              </option>
+            ))
+          }
+        </select>
+      </label>
+      <label class="tool-field">
+        Şekil
+        <select name="shape" class="tool-input">
+          <option value="sac">Sac / levha</option>
+          <option value="boru">Yuvarlak boru</option>
+          <option value="kutu">Kutu / dikdörtgen profil</option>
+          <option value="lama">Lama</option>
+          <option value="mil">Dolu yuvarlak (mil)</option>
+        </select>
+      </label>
+
+      <fieldset data-shape="sac" class="grid grid-cols-3 gap-3">
+        <legend class="sr-only">Sac ölçüleri</legend>
+        <label class="tool-field">En (mm)<input name="sac-width" type="number" min="0" step="any" value="1000" class="tool-input" /></label>
+        <label class="tool-field">Boy (mm)<input name="sac-length" type="number" min="0" step="any" value="2000" class="tool-input" /></label>
+        <label class="tool-field">Kalınlık (mm)<input name="sac-thickness" type="number" min="0" step="any" value="2" class="tool-input" /></label>
+      </fieldset>
+      <fieldset data-shape="boru" class="grid grid-cols-3 gap-3" hidden>
+        <legend class="sr-only">Boru ölçüleri</legend>
+        <label class="tool-field">Dış çap (mm)<input name="boru-outerDiameter" type="number" min="0" step="any" value="60.3" class="tool-input" /></label>
+        <label class="tool-field">Et (mm)<input name="boru-wall" type="number" min="0" step="any" value="2" class="tool-input" /></label>
+        <label class="tool-field">Boy (mm)<input name="boru-length" type="number" min="0" step="any" value="6000" class="tool-input" /></label>
+      </fieldset>
+      <fieldset data-shape="kutu" class="grid grid-cols-2 gap-3 sm:grid-cols-4" hidden>
+        <legend class="sr-only">Profil ölçüleri</legend>
+        <label class="tool-field">A (mm)<input name="kutu-sideA" type="number" min="0" step="any" value="40" class="tool-input" /></label>
+        <label class="tool-field">B (mm)<input name="kutu-sideB" type="number" min="0" step="any" value="40" class="tool-input" /></label>
+        <label class="tool-field">Et (mm)<input name="kutu-wall" type="number" min="0" step="any" value="2" class="tool-input" /></label>
+        <label class="tool-field">Boy (mm)<input name="kutu-length" type="number" min="0" step="any" value="6000" class="tool-input" /></label>
+      </fieldset>
+      <fieldset data-shape="lama" class="grid grid-cols-3 gap-3" hidden>
+        <legend class="sr-only">Lama ölçüleri</legend>
+        <label class="tool-field">Genişlik (mm)<input name="lama-width" type="number" min="0" step="any" value="40" class="tool-input" /></label>
+        <label class="tool-field">Kalınlık (mm)<input name="lama-thickness" type="number" min="0" step="any" value="5" class="tool-input" /></label>
+        <label class="tool-field">Boy (mm)<input name="lama-length" type="number" min="0" step="any" value="6000" class="tool-input" /></label>
+      </fieldset>
+      <fieldset data-shape="mil" class="grid grid-cols-2 gap-3" hidden>
+        <legend class="sr-only">Mil ölçüleri</legend>
+        <label class="tool-field">Çap (mm)<input name="mil-diameter" type="number" min="0" step="any" value="20" class="tool-input" /></label>
+        <label class="tool-field">Boy (mm)<input name="mil-length" type="number" min="0" step="any" value="6000" class="tool-input" /></label>
+      </fieldset>
+
+      <label class="tool-field">
+        Adet
+        <input name="quantity" type="number" min="1" step="1" value="1" class="tool-input" />
+      </label>
+    </div>
+
+    <div aria-live="polite">
+      <h2 class="text-lg font-semibold">Sonuç</h2>
+      <dl class="mt-3" data-results>
+        <div class="tool-result"><dt>Parça ağırlığı</dt><dd data-out="piece"></dd></div>
+        <div class="tool-result"><dt data-out="unitLabel">Metre ağırlığı</dt><dd data-out="unit"></dd></div>
+        <div class="tool-result tool-result-main"><dt>Toplam ağırlık</dt><dd data-out="total"></dd></div>
+      </dl>
+      <p class="mt-3 hidden text-sm font-medium text-copper" data-error></p>
+      <p class="mt-4 text-xs text-steel">
+        Köşe radyüsü ve haddehane toleransı hesaba katılmaz. Profillerde sonuç tablolardan
+        %2–4 yüksek çıkabilir.
+      </p>
+    </div>
+  </form>
+
+  <Fragment slot="aciklama">
+    <h2>Metal ağırlığı nasıl hesaplanır?</h2>
+    <p>
+      Ağırlık, malzemenin hacmi ile yoğunluğunun çarpımıdır. Ölçüleri milimetre, yoğunluğu
+      g/cm³ girdiğinizde formül şöyledir: <strong>hacim (mm³) × yoğunluk ÷ 1.000.000 = kg</strong>.
+    </p>
+    <table>
+      <thead><tr><th>Şekil</th><th>Hacim (mm³)</th></tr></thead>
+      <tbody>
+        <tr><td>Sac, lama</td><td>en × boy × kalınlık</td></tr>
+        <tr><td>Boru</td><td>π ÷ 4 × (dış çap² − iç çap²) × boy</td></tr>
+        <tr><td>Kutu profil</td><td>(A × B − iç A × iç B) × boy</td></tr>
+        <tr><td>Dolu mil</td><td>π ÷ 4 × çap² × boy</td></tr>
+      </tbody>
+    </table>
+    <h2>Ağırlık neden önemli?</h2>
+    <p>
+      Malzeme çoğu zaman kilo ile alınır, iş ise adet ile satılır. Teklif verirken parça
+      ağırlığını bilmek, malzeme maliyetini ve fireyi doğru hesaplamanın ilk adımıdır. Ağırlığı
+      bulduktan sonra <a href="/araclar/teklif-maliyet-hesaplama">teklif ve birim maliyet
+      hesaplayıcısı</a> ile işçilik ve makine saatini ekleyerek fiyatınızı çıkarabilirsiniz.
+    </p>
+  </Fragment>
+</ToolPage>
+
+<script>
+  import { pieceWeightKg, type MaterialKey, type Shape } from "../../lib/calculators/weight";
+  import { formatNumber, readNumber, writeOutputs } from "../../lib/calculators/format";
+
+  const form = document.getElementById("agirlik-formu") as HTMLFormElement;
+  const error = form.querySelector<HTMLElement>("[data-error]")!;
+  const results = form.querySelector<HTMLElement>("[data-results]")!;
+
+  function readShape(kind: Shape["kind"]): Shape {
+    const n = (field: string) => readNumber(form, `${kind}-${field}`);
+    switch (kind) {
+      case "sac":
+        return { kind, width: n("width"), length: n("length"), thickness: n("thickness") };
+      case "boru":
+        return { kind, outerDiameter: n("outerDiameter"), wall: n("wall"), length: n("length") };
+      case "kutu":
+        return { kind, sideA: n("sideA"), sideB: n("sideB"), wall: n("wall"), length: n("length") };
+      case "lama":
+        return { kind, width: n("width"), thickness: n("thickness"), length: n("length") };
+      case "mil":
+        return { kind, diameter: n("diameter"), length: n("length") };
+    }
+  }
+
+  function update() {
+    const kind = (form.elements.namedItem("shape") as HTMLSelectElement).value as Shape["kind"];
+    const material = (form.elements.namedItem("material") as HTMLSelectElement)
+      .value as MaterialKey;
+
+    form.querySelectorAll<HTMLFieldSetElement>("fieldset[data-shape]").forEach((set) => {
+      set.hidden = set.dataset.shape !== kind;
+    });
+
+    try {
+      const quantity = readNumber(form, "quantity");
+      if (!Number.isInteger(quantity) || quantity < 1) {
+        throw new RangeError("Adet 1 veya daha büyük bir tam sayı olmalı.");
+      }
+      const shape = readShape(kind);
+      const piece = pieceWeightKg(shape, material);
+      const isSheet = shape.kind === "sac";
+      const unit = isSheet
+        ? piece / ((shape.width * shape.length) / 1_000_000)
+        : piece / (shape.length / 1000);
+
+      writeOutputs(form, {
+        piece: `${formatNumber(piece, 3)} kg`,
+        unitLabel: isSheet ? "Metrekare ağırlığı" : "Metre ağırlığı",
+        unit: `${formatNumber(unit, 3)} ${isSheet ? "kg/m²" : "kg/m"}`,
+        total: `${formatNumber(piece * quantity, 2)} kg`,
+      });
+      results.classList.remove("opacity-40");
+      error.classList.add("hidden");
+    } catch (err) {
+      results.classList.add("opacity-40");
+      error.textContent = err instanceof Error ? err.message : "Girişleri kontrol edin.";
+      error.classList.remove("hidden");
+    }
+  }
+
+  form.addEventListener("input", update);
+  form.addEventListener("submit", (event) => event.preventDefault());
+  update();
+</script>

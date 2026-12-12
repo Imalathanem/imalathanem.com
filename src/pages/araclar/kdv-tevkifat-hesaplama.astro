@@ -1,0 +1,189 @@
+---
+import ToolPage from "../../components/ToolPage.astro";
+import { formatNumber } from "../../lib/calculators/format";
+import {
+  WITHHOLDING_CHECKED,
+  WITHHOLDING_LIMIT_TL,
+  WITHHOLDING_TYPES,
+} from "../../lib/calculators/withholding";
+
+const limit = `${formatNumber(WITHHOLDING_LIMIT_TL, 0)} TL`;
+
+const faqs = [
+  {
+    question: "KDV tevkifatı nedir?",
+    answer:
+      "Bazı mal ve hizmetlerde KDV'nin bir kısmını satıcı yerine alıcı vergi dairesine beyan eder ve öder. Satıcı faturada KDV'nin tamamını gösterir, ancak tevkif edilen kısmı tahsil etmez.",
+  },
+  {
+    question: "Fason tekstil işinde tevkifat oranı kaçtır?",
+    answer:
+      "Fason olarak yaptırılan tekstil ve konfeksiyon işlerinde kısmi tevkifat oranı 7/10'dur. Yani KDV'nin 7/10'unu alıcı, 3/10'unu satıcı beyan eder.",
+  },
+  {
+    question: "Tevkifat hangi tutarın altında uygulanmaz?",
+    answer: `${WITHHOLDING_CHECKED} itibarıyla, kısmi tevkifata tabi işlemlerde KDV dahil bedel ${limit} tutarını aşmıyorsa tevkifat uygulanmaz. İşlemi bilerek parçalara bölmek bu sınırı aşmanın yolu değildir.`,
+  },
+  {
+    question: "Tevkif edilen KDV'yi kim beyan eder?",
+    answer:
+      "Alıcı, tevkif ettiği KDV'yi 2 numaralı KDV beyannamesi ile beyan eder. Satıcı ise yalnızca tahsil ettiği kısmı kendi KDV beyannamesinde gösterir.",
+  },
+];
+---
+
+<ToolPage slug="kdv-tevkifat-hesaplama" faqs={faqs}>
+  <form id="tevkifat-formu" class="grid gap-6 md:grid-cols-2" novalidate>
+    <div class="grid content-start gap-4">
+      <label class="tool-field">
+        Tutar (TL)
+        <input name="amount" type="number" min="0" step="any" value="100000" class="tool-input" />
+      </label>
+      <fieldset class="flex flex-wrap gap-4 text-sm">
+        <legend class="sr-only">Tutar KDV dahil mi?</legend>
+        <label class="flex items-center gap-2">
+          <input type="radio" name="includesVat" value="no" checked /> KDV hariç
+        </label>
+        <label class="flex items-center gap-2">
+          <input type="radio" name="includesVat" value="yes" /> KDV dahil
+        </label>
+      </fieldset>
+      <label class="tool-field">
+        KDV oranı
+        <select name="vatPercent" class="tool-input">
+          <option value="20">%20</option>
+          <option value="10">%10</option>
+          <option value="1">%1</option>
+        </select>
+      </label>
+      <label class="tool-field">
+        İşlem türü
+        <select name="type" class="tool-input">
+          {
+            WITHHOLDING_TYPES.map((item) => (
+              <option value={item.id} data-tenths={item.tenths}>
+                {item.label} ({item.tenths}/10)
+              </option>
+            ))
+          }
+          <option value="diger">Diğer, oranı kendim seçeceğim</option>
+        </select>
+      </label>
+      <label class="tool-field">
+        Tevkifat oranı
+        <select name="tenths" class="tool-input">
+          {
+            Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
+              <option value={n} selected={n === WITHHOLDING_TYPES[0].tenths}>
+                {n}/10
+              </option>
+            ))
+          }
+        </select>
+      </label>
+    </div>
+
+    <div aria-live="polite">
+      <h2 class="text-lg font-semibold">Sonuç</h2>
+      <dl class="mt-3" data-results>
+        <div class="tool-result"><dt>Matrah (KDV hariç)</dt><dd data-out="base"></dd></div>
+        <div class="tool-result"><dt>Hesaplanan KDV</dt><dd data-out="vat"></dd></div>
+        <div class="tool-result"><dt>Tevkif edilen KDV (alıcı öder)</dt><dd data-out="withheld"></dd></div>
+        <div class="tool-result"><dt>Satıcının tahsil edeceği KDV</dt><dd data-out="sellerVat"></dd></div>
+        <div class="tool-result"><dt>Fatura toplamı (KDV dahil)</dt><dd data-out="totalIncVat"></dd></div>
+        <div class="tool-result tool-result-main"><dt>Alıcının satıcıya ödeyeceği</dt><dd data-out="payable"></dd></div>
+      </dl>
+      <p class="mt-3 hidden rounded-md bg-panel-sub p-3 text-sm" data-limit>
+        KDV dahil tutar {limit} sınırını aşmadığı için tevkifat uygulanmaz.
+      </p>
+      <p class="mt-3 hidden text-sm font-medium text-copper" data-error></p>
+      <p class="mt-4 text-xs text-steel">
+        Oranlar ve {limit} sınırı {WITHHOLDING_CHECKED} itibarıyla KDV Genel Uygulama Tebliği'ne
+        göredir. Bazı hizmetlerde tevkifatı yalnızca belirlenmiş alıcılar yapar. Fatura kesmeden
+        önce mali müşavirinizle teyit edin.
+      </p>
+    </div>
+  </form>
+
+  <Fragment slot="aciklama">
+    <h2>Tevkifatlı fatura nasıl hesaplanır?</h2>
+    <p>
+      Örnek: Bir konfeksiyon atölyesi, fason diktiği ürünler için 100.000 TL + %20 KDV fatura
+      kesiyor. Tevkifat oranı 7/10.
+    </p>
+    <table>
+      <tbody>
+        <tr><td>Hesaplanan KDV</td><td>100.000 × %20 = 20.000 TL</td></tr>
+        <tr><td>Tevkif edilen KDV</td><td>20.000 × 7/10 = 14.000 TL</td></tr>
+        <tr><td>Satıcının tahsil ettiği KDV</td><td>20.000 − 14.000 = 6.000 TL</td></tr>
+        <tr><td>Alıcının ödeyeceği</td><td>100.000 + 6.000 = 106.000 TL</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Fason çalışan atölye için bunun anlamı şudur: faturada 120.000 TL yazsa da hesabınıza
+      106.000 TL girer. Nakit akışını ve teklifinizi buna göre planlayın. Teklif hazırlarken{" "}
+      <a href="/araclar/teklif-maliyet-hesaplama">teklif ve birim maliyet hesaplayıcısını</a>{" "}
+      kullanabilirsiniz.
+    </p>
+  </Fragment>
+</ToolPage>
+
+<script>
+  import { calculateWithholding } from "../../lib/calculators/withholding";
+  import { formatTL, readNumber, writeOutputs } from "../../lib/calculators/format";
+
+  const form = document.getElementById("tevkifat-formu") as HTMLFormElement;
+  const error = form.querySelector<HTMLElement>("[data-error]")!;
+  const limitNote = form.querySelector<HTMLElement>("[data-limit]")!;
+  const results = form.querySelector<HTMLElement>("[data-results]")!;
+  const typeSelect = form.elements.namedItem("type") as HTMLSelectElement;
+  const tenthsSelect = form.elements.namedItem("tenths") as HTMLSelectElement;
+
+  // İşlem türü oranı belirler; oran elle değişirse tür "Diğer" olur.
+  typeSelect.addEventListener("change", () => {
+    const tenths = typeSelect.selectedOptions[0]?.dataset.tenths;
+    if (tenths) tenthsSelect.value = tenths;
+  });
+  tenthsSelect.addEventListener("change", () => {
+    if (typeSelect.selectedOptions[0]?.dataset.tenths !== tenthsSelect.value) {
+      typeSelect.value = "diger";
+    }
+  });
+
+  function update() {
+    try {
+      const includesVat =
+        (form.querySelector<HTMLInputElement>('input[name="includesVat"]:checked')?.value ??
+          "no") === "yes";
+      const r = calculateWithholding({
+        amount: readNumber(form, "amount"),
+        includesVat,
+        vatPercent: Number((form.elements.namedItem("vatPercent") as HTMLSelectElement).value),
+        tenths: Number(tenthsSelect.value),
+      });
+
+      writeOutputs(form, {
+        base: formatTL(r.base),
+        vat: formatTL(r.vat),
+        withheld: formatTL(r.withheld),
+        sellerVat: formatTL(r.sellerVat),
+        totalIncVat: formatTL(r.totalIncVat),
+        payable: formatTL(r.payable),
+      });
+      limitNote.classList.toggle("hidden", !r.belowLimit);
+      results.classList.remove("opacity-40");
+      error.classList.add("hidden");
+    } catch (err) {
+      limitNote.classList.add("hidden");
+      results.classList.add("opacity-40");
+      error.textContent = err instanceof Error ? err.message : "Girişleri kontrol edin.";
+      error.classList.remove("hidden");
+    }
+  }
+
+  // Tür/oran senkronu "change" ile, hesap "input" ile çalışır; select iki olayı da tetikler.
+  form.addEventListener("change", update);
+  form.addEventListener("input", update);
+  form.addEventListener("submit", (event) => event.preventDefault());
+  update();
+</script>

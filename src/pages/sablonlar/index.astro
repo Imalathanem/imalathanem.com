@@ -1,0 +1,68 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { SITE_NAME, SITE_URL } from "../../lib/site";
+import { TEMPLATES, templateFile, templatePath } from "../../lib/templates";
+
+const description =
+  "İş emri formu, üretim takip çizelgesi, teklif formu ve sevkiyat takip listesi. Atölyeler için ücretsiz Excel ve PDF şablonları; kayıt istemeden indirilir.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Ücretsiz Atölye Şablonları",
+    description,
+    url: `${SITE_URL}/sablonlar`,
+    inLanguage: "tr",
+    isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: TEMPLATES.map((template, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: template.title,
+        url: `${SITE_URL}${templatePath(template.slug)}`,
+      })),
+    },
+  },
+];
+---
+
+<Layout title={`Ücretsiz Atölye Şablonları: Excel ve PDF | ${SITE_NAME}`} description={description} jsonLd={jsonLd}>
+  <Header />
+  <main id="icerik" class="mx-auto max-w-5xl px-5 py-14">
+    <p class="eyebrow">Şablonlar</p>
+    <h1 class="mt-4 text-3xl font-semibold sm:text-5xl">Atölye şablonları</h1>
+    <p class="mt-4 max-w-2xl text-lg text-steel">
+      Her şablon Excel ve PDF olarak iner. Kayıt ya da e-posta istemiyoruz.
+    </p>
+    <ul class="mt-10 grid gap-5 md:grid-cols-2">
+      {
+        TEMPLATES.map((template) => (
+          <li class="surface flex flex-col p-6">
+            <h2 class="text-xl font-semibold">
+              <a class="hover:text-copper" href={templatePath(template.slug)}>
+                {template.shortTitle}
+              </a>
+            </h2>
+            <p class="mt-2 flex-1 text-steel">{template.description}</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <a class="btn-primary !min-h-0 !py-2 text-sm" href={templateFile(template.slug, "xlsx")} download>
+                Excel
+              </a>
+              <a class="btn-ghost !min-h-0 !py-2 text-sm" href={templateFile(template.slug, "pdf")} download>
+                PDF
+              </a>
+              <a class="btn-ghost !min-h-0 !py-2 text-sm" href={templatePath(template.slug)}>
+                Nasıl doldurulur
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+  <Footer />
+</Layout>

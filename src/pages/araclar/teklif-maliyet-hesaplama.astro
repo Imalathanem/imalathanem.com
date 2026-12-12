@@ -1,0 +1,153 @@
+---
+import ToolPage from "../../components/ToolPage.astro";
+
+const faqs = [
+  {
+    question: "Atölyede teklif fiyatı nasıl hesaplanır?",
+    answer:
+      "Malzeme maliyetine fireyi ekleyin, işçilik saati × saat ücreti ve makine saati × makine saat ücretini ekleyin, nakliye ve sarf gibi diğer giderleri koyun. Bu toplam maliyettir. Maliyetin üzerine kâr payını ekleyince KDV hariç teklif fiyatı çıkar.",
+  },
+  {
+    question: "Kâr payı ile kâr marjı arasındaki fark nedir?",
+    answer:
+      "Kâr payı maliyet üzerinden, kâr marjı satış fiyatı üzerinden hesaplanır. 100 TL maliyete %25 kâr payı eklerseniz fiyat 125 TL olur; bu fiyatta kâr marjı %20'dir. İkisini karıştırmak teklifleri olduğundan düşük çıkarır.",
+  },
+  {
+    question: "Makine saat ücretini nasıl belirlerim?",
+    answer:
+      "Makinenin yıllık amortismanı, bakım, enerji ve yer giderlerini toplayıp yıllık fiili çalışma saatine bölün. Ölçemiyorsanız bölgenizdeki fason saat ücretini başlangıç değeri olarak kullanabilirsiniz.",
+  },
+  {
+    question: "Fire oranı kaç alınmalı?",
+    answer:
+      "İşe ve malzemeye göre değişir. Sac kesimde yerleşime bağlı olarak %5–15, talaşlı imalatta daha yüksek olabilir. En doğrusu geçmiş işlerden kendi fire oranınızı çıkarmaktır.",
+  },
+];
+---
+
+<ToolPage slug="teklif-maliyet-hesaplama" faqs={faqs}>
+  <form id="teklif-formu" class="grid gap-6 md:grid-cols-2" novalidate>
+    <div class="grid content-start gap-4">
+      <label class="tool-field">
+        Sipariş adedi
+        <input name="quantity" type="number" min="1" step="1" value="50" class="tool-input" />
+      </label>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="tool-field">Malzeme maliyeti (TL)<input name="materialCost" type="number" min="0" step="any" value="12000" class="tool-input" /></label>
+        <label class="tool-field">Fire (%)<input name="scrapPercent" type="number" min="0" step="any" value="8" class="tool-input" /></label>
+        <label class="tool-field">İşçilik (saat)<input name="laborHours" type="number" min="0" step="any" value="16" class="tool-input" /></label>
+        <label class="tool-field">İşçilik saat ücreti (TL)<input name="laborRate" type="number" min="0" step="any" value="250" class="tool-input" /></label>
+        <label class="tool-field">Makine (saat)<input name="machineHours" type="number" min="0" step="any" value="6" class="tool-input" /></label>
+        <label class="tool-field">Makine saat ücreti (TL)<input name="machineRate" type="number" min="0" step="any" value="600" class="tool-input" /></label>
+        <label class="tool-field">Diğer giderler (TL)<input name="otherCost" type="number" min="0" step="any" value="1500" class="tool-input" /></label>
+        <label class="tool-field">Kâr payı (%)<input name="markupPercent" type="number" min="0" step="any" value="25" class="tool-input" /></label>
+      </div>
+      <label class="tool-field">
+        KDV oranı
+        <select name="vatPercent" class="tool-input">
+          <option value="20">%20</option>
+          <option value="10">%10</option>
+          <option value="1">%1</option>
+          <option value="0">KDV yok / istisna</option>
+        </select>
+      </label>
+      <p class="text-xs text-steel">
+        Tutarları siparişin tamamı için girin. Diğer giderler: nakliye, boya, kaplama, sarf
+        malzemesi, fason işlemler.
+      </p>
+    </div>
+
+    <div aria-live="polite">
+      <h2 class="text-lg font-semibold">Sonuç</h2>
+      <dl class="mt-3" data-results>
+        <div class="tool-result"><dt>Malzeme (fire dahil)</dt><dd data-out="material"></dd></div>
+        <div class="tool-result"><dt>İşçilik</dt><dd data-out="labor"></dd></div>
+        <div class="tool-result"><dt>Makine</dt><dd data-out="machine"></dd></div>
+        <div class="tool-result"><dt>Diğer</dt><dd data-out="other"></dd></div>
+        <div class="tool-result"><dt><strong>Toplam maliyet</strong></dt><dd data-out="totalCost"></dd></div>
+        <div class="tool-result"><dt>Birim maliyet</dt><dd data-out="unitCost"></dd></div>
+        <div class="tool-result"><dt>Kâr</dt><dd data-out="profit"></dd></div>
+        <div class="tool-result tool-result-main"><dt>Birim fiyat (KDV hariç)</dt><dd data-out="unitPriceExVat"></dd></div>
+        <div class="tool-result"><dt>Teklif toplamı (KDV hariç)</dt><dd data-out="priceExVat"></dd></div>
+        <div class="tool-result"><dt>KDV</dt><dd data-out="vat"></dd></div>
+        <div class="tool-result"><dt><strong>Teklif toplamı (KDV dahil)</strong></dt><dd data-out="priceIncVat"></dd></div>
+      </dl>
+      <p class="mt-3 text-sm text-steel">
+        Satış fiyatı içindeki kâr marjı: <span class="mono" data-out="marginPercent"></span>
+      </p>
+      <p class="mt-3 hidden text-sm font-medium text-copper" data-error></p>
+    </div>
+  </form>
+
+  <Fragment slot="aciklama">
+    <h2>Teklif fiyatı neden tutmaz?</h2>
+    <p>
+      Küçük atölyelerde teklif çoğu zaman malzeme fiyatına göz kararı bir pay eklenerek verilir.
+      İş bitince hesap yapıldığında ise fire, makine başında geçen süre ve nakliye gibi kalemlerin
+      kârı yediği görülür. Bu hesaplayıcı her kalemi ayrı yazmanızı ister; böylece hangi kalemin
+      fiyatı sürüklediğini görürsünüz.
+    </p>
+    <h2>Formül</h2>
+    <ul>
+      <li><strong>Malzeme</strong> = malzeme maliyeti × (1 + fire %)</li>
+      <li><strong>Toplam maliyet</strong> = malzeme + işçilik saat × ücret + makine saat × ücret + diğer</li>
+      <li><strong>Teklif (KDV hariç)</strong> = toplam maliyet × (1 + kâr payı %)</li>
+      <li><strong>Birim fiyat</strong> = teklif ÷ adet</li>
+    </ul>
+    <p>
+      Malzeme maliyetini kilo ile alıyorsanız önce{" "}
+      <a href="/araclar/sac-profil-agirlik-hesaplama">sac ve profil ağırlığını hesaplayın</a>.
+      Fason iş yapıyorsanız faturadaki{" "}
+      <a href="/araclar/kdv-tevkifat-hesaplama">KDV tevkifatını</a> da hesaba katın; tahsil
+      edeceğiniz KDV azalır.
+    </p>
+  </Fragment>
+</ToolPage>
+
+<script>
+  import { calculateQuote, type QuoteInput } from "../../lib/calculators/quote";
+  import { formatNumber, formatTL, readNumber, writeOutputs } from "../../lib/calculators/format";
+
+  const form = document.getElementById("teklif-formu") as HTMLFormElement;
+  const error = form.querySelector<HTMLElement>("[data-error]")!;
+  const results = form.querySelector<HTMLElement>("[data-results]")!;
+  const fields: (keyof QuoteInput)[] = [
+    "quantity", "materialCost", "scrapPercent", "laborHours", "laborRate",
+    "machineHours", "machineRate", "otherCost", "markupPercent",
+  ];
+
+  function update() {
+    try {
+      const input = Object.fromEntries(fields.map((name) => [name, readNumber(form, name)])) as
+        Omit<QuoteInput, "vatPercent">;
+      const vatPercent = Number((form.elements.namedItem("vatPercent") as HTMLSelectElement).value);
+      if (!Number.isInteger(input.quantity)) throw new RangeError("Adet tam sayı olmalı.");
+      const r = calculateQuote({ ...input, vatPercent });
+
+      writeOutputs(form, {
+        material: formatTL(r.material),
+        labor: formatTL(r.labor),
+        machine: formatTL(r.machine),
+        other: formatTL(r.other),
+        totalCost: formatTL(r.totalCost),
+        unitCost: formatTL(r.unitCost),
+        profit: formatTL(r.profit),
+        unitPriceExVat: formatTL(r.unitPriceExVat),
+        priceExVat: formatTL(r.priceExVat),
+        vat: formatTL(r.vat),
+        priceIncVat: formatTL(r.priceIncVat),
+        marginPercent: `%${formatNumber(r.marginPercent, 1)}`,
+      });
+      results.classList.remove("opacity-40");
+      error.classList.add("hidden");
+    } catch (err) {
+      results.classList.add("opacity-40");
+      error.textContent = err instanceof Error ? err.message : "Girişleri kontrol edin.";
+      error.classList.remove("hidden");
+    }
+  }
+
+  form.addEventListener("input", update);
+  form.addEventListener("submit", (event) => event.preventDefault());
+  update();
+</script>

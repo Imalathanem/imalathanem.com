@@ -1,0 +1,52 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { SITE_NAME, SITE_URL } from "../../lib/site";
+import { TOOLS, toolPath } from "../../lib/tools";
+
+const description =
+  "Atölye ve imalathaneler için ücretsiz hesaplama araçları: metal ağırlık, teklif ve birim maliyet, KDV tevkifatı.";
+
+const jsonLd: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: `Atölye Hesaplama Araçları | ${SITE_NAME}`,
+  description,
+  url: `${SITE_URL}/araclar`,
+  inLanguage: "tr",
+  hasPart: TOOLS.map((tool) => ({
+    "@type": "WebApplication",
+    name: tool.title,
+    url: `${SITE_URL}${toolPath(tool.slug)}`,
+  })),
+};
+---
+
+<Layout title={`Ücretsiz Atölye Hesaplama Araçları | ${SITE_NAME}`} description={description} jsonLd={jsonLd}>
+  <Header />
+  <main id="icerik" class="mx-auto max-w-6xl px-5 py-16">
+    <p class="text-sm font-semibold tracking-[0.18em] text-copper uppercase">Araçlar</p>
+    <h1 class="mt-3 text-4xl font-semibold sm:text-5xl">Atölye hesapları, tek tıkla.</h1>
+    <p class="mt-4 max-w-xl text-lg text-steel">
+      Kayıt gerekmez, ücretsizdir. Teklif vermeden önce ağırlığı, maliyeti ve vergiyi hesaplayın.
+    </p>
+    <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        TOOLS.map((tool) => (
+          <li>
+            <a class="surface lift hairline block h-full p-6" href={toolPath(tool.slug)}>
+              <h2 class="text-xl font-semibold">{tool.title}</h2>
+              <p class="mt-2 text-steel">{tool.description}</p>
+              <span class="mt-4 inline-block font-medium text-copper">Hesapla →</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-12 text-steel">
+      Terimlerden emin değil misiniz? <a class="text-copper underline" href="/sozluk">İmalat sözlüğüne</a> bakın.
+    </p>
+  </main>
+  <Footer />
+</Layout>

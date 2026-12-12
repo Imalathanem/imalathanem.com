@@ -1,0 +1,25 @@
+---
+import { TOOLS, toolPath } from "../lib/tools";
+---
+
+<section id="araclar" class="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+  <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
+    <div>
+      <p class="eyebrow">Ücretsiz araçlar</p>
+      <h2 class="text-section mt-4 max-w-xl font-semibold">Teklif vermeden önce hesaplayın.</h2>
+    </div>
+    <a class="btn-ghost" href="/araclar">Tüm araçlar</a>
+  </div>
+  <ul class="mt-12 grid gap-5 md:grid-cols-3" data-reveal>
+    {
+      TOOLS.map((tool) => (
+        <li>
+          <a class="surface lift hairline block h-full p-6" href={toolPath(tool.slug)}>
+            <h3 class="text-lg font-semibold">{tool.shortTitle}</h3>
+            <p class="mt-2 text-steel">{tool.description}</p>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

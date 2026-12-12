@@ -1,0 +1,125 @@
+---
+import { render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { getTerms, termPath, type Term } from "../../lib/glossary";
+import { PANEL_SIGNUP } from "../../lib/links";
+import { SITE_NAME, SITE_URL } from "../../lib/site";
+import { getTool, toolPath } from "../../lib/tools";
+
+export async function getStaticPaths() {
+  const terms = await getTerms();
+  const byId = new Map(terms.map((term) => [term.id, term]));
+  return terms.map((term) => {
+    const related = term.data.related.map((id) => {
+      const match = byId.get(id);
+      if (!match) throw new Error(`${term.id}: bilinmeyen ilgili terim "${id}"`);
+      return match;
+    });
+    return { params: { slug: term.id }, props: { term, related } };
+  });
+}
+
+interface Props {
+  term: Term;
+  related: Term[];
+}
+
+const { term, related } = Astro.props;
+const { Content } = await render(term);
+const tools = term.data.tools.map(getTool);
+const pageUrl = `${SITE_URL}${termPath(term.id)}`;
+
+const jsonLd: Record<string, unknown>[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Ana sayfa", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Sözlük", item: `${SITE_URL}/sozluk` },
+      { "@type": "ListItem", position: 3, name: term.data.title, item: pageUrl },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "DefinedTerm",
+    name: term.data.title,
+    description: term.data.description,
+    url: pageUrl,
+    inLanguage: "tr",
+    inDefinedTermSet: { "@type": "DefinedTermSet", name: "İmalat Sözlüğü", url: `${SITE_URL}/sozluk` },
+  },
+];
+---
+
+<Layout
+  title={`${term.data.title} nedir? | ${SITE_NAME} Sözlük`}
+  description={term.data.description}
+  jsonLd={jsonLd}
+>
+  <Header />
+  <main id="icerik">
+    <article class="mx-auto max-w-3xl px-5 py-14">
+      <nav class="text-sm text-steel" aria-label="Sayfa yolu">
+        <a class="hover:text-ink" href="/">Ana sayfa</a>
+        <span aria-hidden="true"> / </span>
+        <a class="hover:text-ink" href="/sozluk">Sözlük</a>
+        <span aria-hidden="true"> / </span>
+        <span class="text-ink">{term.data.title}</span>
+      </nav>
+      <h1 class="mt-5 text-3xl font-semibold sm:text-5xl">{term.data.title} nedir?</h1>
+      <p class="mt-5 text-xl text-ink">{term.data.description}</p>
+      <div class="article-body mt-8">
+        <Content />
+      </div>
+      <p class="mt-8 text-sm text-steel">
+        Son güncelleme:
+        <time datetime={term.data.updated.toISOString()}>
+          {term.data.updated.toLocaleDateString("tr-TR", { month: "long", year: "numeric" })}
+        </time>
+      </p>
+
+      {
+        tools.length > 0 && (
+          <section class="mt-10">
+            <h2 class="text-xl font-semibold">Hesaplayın</h2>
+            <ul class="mt-3 grid gap-3">
+              {tools.map((tool) => (
+                <li>
+                  <a class="surface lift block p-4" href={toolPath(tool.slug)}>
+                    <span class="font-semibold">{tool.title}</span>
+                    <span class="mt-1 block text-sm text-steel">{tool.description}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        related.length > 0 && (
+          <section class="mt-10">
+            <h2 class="text-xl font-semibold">İlgili terimler</h2>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              {related.map((item) => (
+                <li>
+                  <a class="btn-ghost !min-h-0 !py-1.5 text-sm" href={termPath(item.id)}>
+                    {item.data.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      <div class="mt-12 border-t border-ink/10 pt-8">
+        <a class="btn-ghost" href="/sozluk">← Tüm terimler</a>
+        <a class="btn-primary ml-3" href={PANEL_SIGNUP}>Hemen başla</a>
+      </div>
+    </article>
+  </main>
+  <Footer />
+</Layout>
