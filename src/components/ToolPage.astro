@@ -5,7 +5,7 @@ import Footer from "./Footer.astro";
 import type { FaqItem } from "../lib/faq";
 import { getTerms, termPath } from "../lib/glossary";
 import { PANEL_SIGNUP } from "../lib/links";
-import { SITE_NAME, SITE_URL } from "../lib/site";
+import { SITE_NAME, SITE_URL, ORGANIZATION_REF } from "../lib/site";
 import { TOOLS, getTool, toolPath } from "../lib/tools";
 
 interface Props {
@@ -40,7 +40,7 @@ const jsonLd: Record<string, unknown>[] = [
     inLanguage: "tr",
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "TRY" },
-    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    publisher: ORGANIZATION_REF,
   },
   {
     "@context": "https://schema.org",

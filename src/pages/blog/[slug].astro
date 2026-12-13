@@ -8,7 +8,7 @@ import BlogCard from "../../components/BlogCard.astro";
 import { formatPostDate, getRelatedPosts } from "../../lib/blog";
 import { unsplash } from "../../lib/images";
 import { PANEL_SIGNUP } from "../../lib/links";
-import { SITE_NAME, SITE_URL, absoluteUrl, unsplashOg } from "../../lib/site";
+import { SITE_NAME, SITE_URL, absoluteUrl, unsplashOg, ORGANIZATION_REF } from "../../lib/site";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
@@ -49,13 +49,8 @@ const jsonLd: Record<string, unknown>[] = [
     dateModified: post.data.pubDate.toISOString(),
     inLanguage: "tr",
     mainEntityOfPage: pageUrl,
-    author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
-    publisher: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      url: SITE_URL,
-      logo: { "@type": "ImageObject", url: absoluteUrl("/assets/maskot.png") },
-    },
+    author: ORGANIZATION_REF,
+    publisher: ORGANIZATION_REF,
   },
 ];
 ---

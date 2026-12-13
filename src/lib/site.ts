@@ -24,8 +24,20 @@ export function unsplashOg(photoId: string): string {
   return `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=1200&h=630&q=80`;
 }
 
-export const DEFAULT_OG_IMAGE = unsplashOg("photo-1504328345606-18bbc8c9d7d1");
-export const DEFAULT_OG_ALT = "Atölye tezgahı ve üretim aletleri";
+export const DEFAULT_OG_IMAGE = absoluteUrl("/og.png");
+export const DEFAULT_OG_ALT = "İmalathanem logosu: atölye ve imalathane yönetim yazılımı";
+
+export const SITE_LOGO = absoluteUrl("/icon-512.png");
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+
+/** Tüm sayfalarda aynı kurumu işaret eden yayıncı/yazar düğümü. */
+export const ORGANIZATION_REF = {
+  "@type": "Organization",
+  "@id": ORGANIZATION_ID,
+  name: SITE_NAME,
+  url: SITE_URL,
+  logo: { "@type": "ImageObject", url: SITE_LOGO, width: 512, height: 512 },
+};
 
 export function jsonLdScript(
   data: Record<string, unknown> | Record<string, unknown>[],

@@ -4,7 +4,7 @@ import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import { getTerms, termPath } from "../../lib/glossary";
 import { PANEL_SIGNUP } from "../../lib/links";
-import { SITE_NAME, SITE_URL } from "../../lib/site";
+import { SITE_NAME, SITE_URL, ORGANIZATION_REF } from "../../lib/site";
 import { TEMPLATES, templateFile, templatePath, type Template } from "../../lib/templates";
 import { getTool, toolPath } from "../../lib/tools";
 
@@ -40,7 +40,7 @@ const jsonLd: Record<string, unknown>[] = [
     url: pageUrl,
     inLanguage: "tr",
     isAccessibleForFree: true,
-    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    publisher: ORGANIZATION_REF,
     encoding: files.map((file) => ({
       "@type": "MediaObject",
       contentUrl: `${SITE_URL}${templateFile(template.slug, file.ext)}`,
