@@ -1,19 +1,19 @@
 ---
 title: "Üretim takip programı fiyatları 2026: yayımlanan fiyatlar"
-description: Türkiye'de atölye ve küçük imalathanelere yönelik üretim takip programlarının, satıcıların kendi sitelerinde yayımladığı başlangıç fiyatları.
+description: Atölye ve küçük imalathaneler için üretim takip programı fiyatlarını okurken nelere bakılmalı, İmalathanem fiyatı ve satın almadan önce sorulacak sorular.
 pubDate: 2026-12-12
 image: photo-1504328345606-18bbc8c9d7d1
 imageAlt: "Atölye tezgahı ve el aletleri"
 ---
 
-Yukarıdaki tablo, satıcıların kendi fiyat sayfalarında **12 Aralık 2026** tarihinde gördüğümüz başlangıç paketi fiyatlarını gösterir. Fiyatlar çoğu zaman karşılaştırılabilir biçimde yazılmaz: kimi KDV dahil, kimi yıllık ödemeye göre, kimi kampanyalı gösterilir. Bu sayfayı yazan İmalathanem de bu pazarda bir üründür; kendi fiyatımız aşağıda ayrıca belirtilmiştir.
+Üretim takip programlarının fiyatları çoğu zaman karşılaştırılabilir biçimde yazılmaz: kimi KDV dahil, kimi yıllık ödemeye göre, kimi kampanyalı gösterilir. Bu sayfa, fiyat karşılaştırırken nelere bakmanız gerektiğini ve İmalathanem'in fiyatını bir arada verir.
 
-## Tabloyu okurken dikkat edilecekler
+## Fiyatları okurken dikkat edilecekler
 
-- Fiyatlar aylıktır ve kaynak sayfada görünen şekliyle yazılmıştır. Yıllık ödemeye bağlı indirimler ve kampanyalar süreli olabilir.
+- Fiyatın aylık mı yıllık mı, KDV dahil mi hariç mi olduğuna bakın. Yıllık ödemeye bağlı indirimler ve kampanyalar süreli olabilir.
 - Paketlerin kapsamı farklıdır: kullanıcı, makine ve sipariş sınırları ile özellikler eşit değildir. Yalnızca fiyata bakmak yanıltır.
 - Bazı ürünler üretim takibinden çok ön muhasebe ya da ERP odaklıdır. Aynı kategoride sayılmaları gerekmez.
-- Fiyatlar değişebilir. Karar vermeden önce satıcının güncel sayfasına bakın; her satırda kaynak bağlantısı var.
+- Fiyatlar değişebilir. Karar vermeden önce satıcının güncel fiyat sayfasına bakın.
 
 ## İmalathanem fiyatı
 
@@ -28,4 +28,4 @@ Yukarıdaki tablo, satıcıların kendi fiyat sayfalarında **12 Aralık 2026** 
 
 Ücretsiz [iş emri formu](/sablonlar/is-emri-formu) ve [üretim takip çizelgesiyle](/sablonlar/uretim-takip-cizelgesi) önce Excel'de başlayıp ihtiyacınızı netleştirebilirsiniz.
 
-*Bu liste, kendi araştırmamıza dayanır ve düzenli olarak yeniden kontrol edilir. Bir fiyat eskimişse [bize yazın](mailto:merhaba@imalathanem.com).*
+*Bir bilgi eskimişse [bize yazın](mailto:merhaba@imalathanem.com).*
