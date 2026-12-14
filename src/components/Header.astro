@@ -22,17 +22,14 @@ const nav: { href: string; label: string; match?: string }[] = [
   >
     <a
       href="/"
-      class="flex shrink-0 items-center gap-2.5"
+      class="shrink-0"
       aria-label="İmalathanem ana sayfa"
     >
-      <img src="/assets/maskot.png" alt="" width="32" height="35" class="h-8 w-auto" />
-      <span class="font-display text-lg font-semibold tracking-tight"
-        >İmalathanem</span
-      >
+      <img src="/logo/imalathanem-logo-renkli.svg" alt="İmalathanem" width="173" height="32" class="h-8 w-auto" />
     </a>
 
     <nav
-      class="hidden items-center gap-5 text-sm font-medium text-steel md:flex"
+      class="hidden items-center gap-5 text-sm font-medium text-steel lg:flex"
       aria-label="Ana menü"
     >
       {
@@ -52,7 +49,7 @@ const nav: { href: string; label: string; match?: string }[] = [
       }
     </nav>
 
-    <div class="hidden items-center gap-2 md:flex">
+    <div class="hidden items-center gap-2 lg:flex">
       <a class="btn-ghost !px-4 !py-2" href={PANEL_LOGIN}>Giriş</a>
       <a class="btn-primary !px-4 !py-2" href={PANEL_SIGNUP}
         >Hemen başla</a
@@ -62,7 +59,7 @@ const nav: { href: string; label: string; match?: string }[] = [
     <button
       id="menu-toggle"
       type="button"
-      class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-ink/15 bg-panel/60 transition-colors duration-300 hover:border-ink/35 md:hidden"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-ink/15 bg-panel/60 transition-colors duration-300 hover:border-ink/35 lg:hidden"
       aria-expanded="false"
       aria-controls="mobile-menu"
       aria-label="Menüyü aç"
@@ -77,7 +74,7 @@ const nav: { href: string; label: string; match?: string }[] = [
 
   <nav
     id="mobile-menu"
-    class="hidden border-t border-ink/10 px-5 py-4 md:hidden"
+    class="hidden border-t border-ink/10 px-5 py-4 lg:hidden"
   >
     <div class="flex flex-col gap-3 text-sm font-medium">
       {nav.map(({ href, label }) => <a href={href}>{label}</a>)}
