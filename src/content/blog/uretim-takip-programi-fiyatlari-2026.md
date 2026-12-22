@@ -17,7 +17,7 @@ imageAlt: "Atölye tezgahı ve el aletleri"
 
 ## İmalathanem fiyatı
 
-İmalathanem'in Başlangıç paketi (1–3 kişi) aylık 299 TL + KDV'dir. Güncel paketler ve içerikleri ana sayfadaki [fiyatlar bölümünde](/#fiyatlar) yer alır.
+İmalathanem'in Başlangıç paketi (1 kullanıcı) aylık 299 TL + KDV'dir. Güncel paketler ve içerikleri ana sayfadaki [fiyatlar bölümünde](/#fiyatlar) yer alır.
 
 ## Fiyattan önce sorulacak sorular
 

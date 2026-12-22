@@ -1,10 +1,15 @@
+---
+import { API_URL } from "../lib/links";
+---
+
 <section id="demo-talebi" aria-labelledby="demo-baslik" class="mt-8 max-w-xl scroll-mt-24 border-t border-line pt-6">
   <h3 id="demo-baslik" class="font-display text-lg font-semibold">Demo talep et</h3>
   <p class="mt-2 text-sm text-steel">
-    Talebinizi <a class="underline" href="mailto:merhaba@imalathanem.com">merhaba@imalathanem.com</a>{" "}
-    adresine e-posta ile iletebilirsiniz.
+    Numaranızı bırakın, sizi arayıp programı ekran paylaşarak gösterelim. İsterseniz{" "}
+    <a class="underline" href="mailto:merhaba@imalathanem.com">merhaba@imalathanem.com</a>{" "}
+    adresine yazın.
   </p>
-  <form id="demo-form" class="mt-4" hidden>
+  <form id="demo-form" class="mt-4" data-endpoint={`${API_URL}/demo-requests`} hidden>
     <fieldset class="grid gap-4">
       <legend class="sr-only">Demo talebi bilgileri</legend>
       <label class="grid gap-1 text-sm font-medium">
@@ -16,32 +21,61 @@
         <input name="company" autocomplete="organization" required maxlength="120" class="rounded-md border border-line bg-paper px-3 py-2" />
       </label>
       <label class="grid gap-1 text-sm font-medium">
+        Telefon
+        <input name="phone" type="tel" autocomplete="tel" required maxlength="20" placeholder="05xx xxx xx xx" class="rounded-md border border-line bg-paper px-3 py-2" />
+      </label>
+      <label class="grid gap-1 text-sm font-medium">
         Notunuz (isteğe bağlı)
         <textarea name="message" rows="3" maxlength="300" class="rounded-md border border-line bg-paper px-3 py-2"></textarea>
       </label>
-      <p id="demo-form-aciklama" class="text-sm text-steel">Taslak e-posta uygulamanızda açılır. Talebinizi oradan gönderin.</p>
-      <button type="submit" class="btn-primary justify-self-start" aria-describedby="demo-form-aciklama">
-        E-posta taslağını aç
-      </button>
+      <div hidden>
+        <label>Web sitesi <input name="website" tabindex="-1" autocomplete="off" /></label>
+      </div>
+      <p class="text-sm text-steel">
+        Bilgileriniz yalnızca talebinizi yanıtlamak için kullanılır.{" "}
+        <a class="underline" href="/kvkk">KVKK Aydınlatma Metni</a>
+      </p>
+      <button type="submit" class="btn-primary justify-self-start">Beni arayın</button>
     </fieldset>
   </form>
+  <p id="demo-durum" role="status" class="mt-4 text-sm font-medium"></p>
 </section>
 
 <script>
   const form = document.querySelector<HTMLFormElement>("#demo-form");
+  const status = document.querySelector<HTMLElement>("#demo-durum");
+  const button = form?.querySelector<HTMLButtonElement>("button[type=submit]");
 
-  if (form) {
-    form.addEventListener("submit", (event) => {
+  if (form && status && button) {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      const fields = new FormData(form);
-      const body = [
-        "Merhaba, İmalathanem demosu hakkında bilgi almak istiyorum.",
-        "",
-        `Ad soyad: ${fields.get("name")}`,
-        `Atölye veya firma: ${fields.get("company")}`,
-        String(fields.get("message")).trim(),
-      ].join("\r\n");
-      window.location.href = `mailto:merhaba@imalathanem.com?subject=Demo%20talebi&body=${encodeURIComponent(body)}`;
+      const fields = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      // Boşluk, parantez ve tire yazılabilir; API yalnızca rakamları kabul eder.
+      const phone = fields.phone.replace(/[\s()-]/g, "");
+      if (!/^(\+90|0)?[1-9]\d{9}$/.test(phone)) {
+        status.textContent = "Telefon numarasını 05xx xxx xx xx biçiminde yazın.";
+        form.querySelector<HTMLInputElement>("[name=phone]")?.focus();
+        return;
+      }
+
+      button.disabled = true;
+      status.textContent = "Gönderiliyor…";
+      try {
+        const response = await fetch(form.dataset.endpoint!, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...fields, phone }),
+          signal: AbortSignal.timeout(20_000),
+        });
+        if (!response.ok) throw new Error(String(response.status));
+        form.hidden = true;
+        status.textContent = "Talebiniz bize ulaştı. Sizi arayacağız.";
+      } catch {
+        status.textContent =
+          "Talebiniz gönderilemedi. Lütfen merhaba@imalathanem.com adresine yazın.";
+      } finally {
+        button.disabled = false;
+      }
     });
     form.hidden = false;
   }

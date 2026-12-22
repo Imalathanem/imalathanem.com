@@ -23,7 +23,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes("rss.xml"),
+      filter: (page) => !page.includes("rss.xml") && !page.includes("/odeme/"),
       serialize(item) {
         const url = item.url.replace(/\/$/, "");
         if (url === siteUrl) {

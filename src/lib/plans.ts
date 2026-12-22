@@ -3,7 +3,7 @@ export const plans = [
     slug: "baslangic",
     name: "Başlangıç",
     amount: 299,
-    who: "1–3 kişi",
+    who: "tek kullanıcılı küçük atölye",
     featured: false,
     items: ["1 kullanıcı", "İş emri gir", "Üretime gönder", "Sevkiyatı başlat"],
   },

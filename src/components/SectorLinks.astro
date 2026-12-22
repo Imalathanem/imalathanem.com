@@ -1,0 +1,24 @@
+---
+import { getGuides, guidePath } from "../lib/guides";
+
+const sectors = await getGuides("sektor");
+---
+
+<section id="sektorler" class="mx-auto max-w-6xl px-5 pt-16 sm:pt-20">
+  <p class="eyebrow" data-reveal>Sektörler</p>
+  <h2 class="text-section mt-4 max-w-xl font-semibold" data-reveal>
+    Atölyenin işine göre başla.
+  </h2>
+  <ul class="mt-12 grid gap-5 md:grid-cols-3" data-reveal>
+    {
+      sectors.map((sector) => (
+        <li>
+          <a class="surface lift hairline block h-full p-6" href={guidePath(sector.collection, sector.id)}>
+            <h3 class="text-lg font-semibold">{sector.data.title}</h3>
+            <p class="mt-2 text-steel">{sector.data.description}</p>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

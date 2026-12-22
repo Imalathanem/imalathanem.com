@@ -2,7 +2,7 @@
 layout: ../layouts/LegalLayout.astro
 title: KVKK Aydınlatma Metni
 description: İmalathanem kişisel verilerinizi hangi amaçla, nasıl işlediğini ve haklarınızı açıklar.
-updated: 9 Aralık 2026
+updated: 22 Aralık 2026
 ---
 
 Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") madde 10 uyarınca, İmalathanem hizmetini kullanırken kişisel verilerinizin nasıl işlendiğini açıklar.
@@ -15,6 +15,8 @@ Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") madde 10 u
 
 **Hesap bilgileri.** Ad soyad, e-posta, telefon, firma adı ve şifrenizin geri çevrilemez özeti (şifrenizin kendisi saklanmaz).
 
+**Demo talebi bilgileri.** Demo formuna yazdığınız ad soyad, firma adı, telefon ve not.
+
 **Güvenlik kayıtları.** Oturum açtığınız cihazın tarayıcı bilgisi, IP adresi, giriş zamanları ve hatalı giriş denemeleri. Bunlar hesabınızı yetkisiz erişime karşı korumak içindir.
 
 **İşlem kayıtları.** Panelde kimin hangi kaydı ne zaman oluşturduğu veya değiştirdiği (denetim kaydı).
@@ -24,6 +26,7 @@ Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") madde 10 u
 ## Hangi amaçla ve hangi hukuki sebeple
 
 - Hesabınızı açmak ve hizmeti sunmak: sözleşmenin kurulması ve ifası (KVKK md. 5/2-c)
+- Demo talebinizi yanıtlamak ve sizi aramak: sözleşmenin kurulması (md. 5/2-c)
 - Hesap güvenliği, kötüye kullanımın önlenmesi: meşru menfaat (md. 5/2-f)
 - Yasal yükümlülükler (ör. fatura, resmi taleplere yanıt): hukuki yükümlülük (md. 5/2-ç)
 
@@ -34,6 +37,7 @@ Verileriniz reklam, profil çıkarma veya satış amacıyla kullanılmaz; üçü
 Hizmeti çalıştırmak için yalnızca altyapı sağlayıcılarıyla paylaşılır:
 
 - **Veritabanı barındırma:** [sağlayıcı ve bölge, ör. MongoDB Atlas — Frankfurt]
+- **E-posta gönderimi:** Resend
 - **Dosya depolama:** [sağlayıcı ve bölge, ör. Cloudflare R2]
 - **Sunucu barındırma:** [sağlayıcı ve bölge]
 

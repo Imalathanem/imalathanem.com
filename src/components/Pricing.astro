@@ -1,10 +1,9 @@
 ---
 import { PANEL_SIGNUP } from "../lib/links";
-
 import { plans } from "../lib/plans";
 ---
 
-<section id="fiyatlar" class="border-y border-line bg-card/40">
+<section id="fiyatlar" class="scroll-mt-24 border-y border-line bg-card/40">
   <div class="mx-auto max-w-6xl px-5 py-16 sm:py-20">
     <p class="eyebrow" data-reveal>Fiyatlar</p>
     <h2
@@ -15,7 +14,7 @@ import { plans } from "../lib/plans";
       Atölyenin ölçeğine göre.
     </h2>
     <p class="mt-4 text-steel" data-reveal data-reveal-delay="150">
-      Sabit fiyatlar aylık ve KDV hariçtir.
+      Önce 15 gün ücretsiz, kart gerekmez. Fiyatlar aylık ve KDV hariçtir.
     </p>
 
     <div
@@ -36,7 +35,7 @@ import { plans } from "../lib/plans";
             {plan.featured && (
               <p class="mb-3 flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-copper uppercase">
                 <span class="live-dot-copper" />
-                En çok tercih edilen
+                Önerilen
               </p>
             )}
             <h3 class="font-display text-2xl font-semibold">{plan.name}</h3>
@@ -68,9 +67,9 @@ import { plans } from "../lib/plans";
                 "mt-8 w-full",
                 plan.featured ? "btn-primary" : "btn-ghost",
               ]}
-              href={plan.amount === null ? PANEL_SIGNUP : `/odeme/${plan.slug}`}
+              href={plan.amount === null ? "#demo-talebi" : PANEL_SIGNUP}
             >
-              {plan.amount === null ? "Hemen başla" : "Planı seç"}
+              {plan.amount === null ? "Teklif iste" : "15 gün ücretsiz dene"}
             </a>
           </article>
         ))

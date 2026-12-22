@@ -17,7 +17,12 @@ export const FAQS: FaqItem[] = [
   {
     question: "Kimler için uygun?",
     answer:
-      "1–3 kişilik atölyelerden çok hatlı imalathanelere kadar. Başlangıç, Atölye ve İmalathane paketleri ölçeğe göre ayrılır.",
+      "Tek kullanıcılı küçük atölyelerden çok hatlı imalathanelere kadar. Başlangıç, Atölye ve İmalathane paketleri ölçeğe göre ayrılır.",
+  },
+  {
+    question: "Ücretsiz deneyebilir miyim?",
+    answer:
+      "Evet. Kayıttan sonra 15 gün boyunca tüm modüller açıktır ve kart bilgisi istenmez. Süre bitince puantaj ücretsiz kalır, diğer modüller için paket gerekir.",
   },
   {
     question: "Kurulum ve giriş nereden?",

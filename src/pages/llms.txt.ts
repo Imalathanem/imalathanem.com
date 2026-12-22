@@ -31,6 +31,8 @@ export const GET: APIRoute = async () => {
     "",
     ...planLines,
     "",
+    "Kayıttan sonra 15 gün ücretsiz deneme vardır, kart bilgisi istenmez.",
+    "",
     "## Sık sorulanlar",
     "",
     ...FAQS.flatMap((item) => [`### ${item.question}`, "", item.answer, ""]),
