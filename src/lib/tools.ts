@@ -16,6 +16,13 @@ export const TOOLS: Tool[] = [
       "Sac, boru, kutu profil, lama ve dolu mil ağırlığını ölçü ve malzemeye göre kilogram olarak hesaplayın. Çelik, paslanmaz, alüminyum, bakır, pirinç.",
   },
   {
+    slug: "mermer-tezgah-metrekare-hesaplama",
+    title: "Mermer Tezgâh Metrekare ve Fire Hesaplama",
+    shortTitle: "Tezgâh m² hesabı",
+    description:
+      "Mermer ve granit tezgâhın metrekaresini süpürgelik, ön alın ve fireyle birlikte hesaplayın. Taşın metrekare fiyatını girerek tutarı da görün.",
+  },
+  {
     slug: "teklif-maliyet-hesaplama",
     title: "Teklif ve Birim Maliyet Hesaplama",
     shortTitle: "Teklif fiyatı hesabı",

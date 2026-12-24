@@ -3,7 +3,7 @@ title: Fire oranı
 description: Fire oranı, üretimde kullanılan malzemenin ürüne dönüşmeden kaybolan kısmının yüzdesidir.
 updated: 2026-12-12
 related: [recete, birim-maliyet]
-tools: [teklif-maliyet-hesaplama, sac-profil-agirlik-hesaplama]
+tools: [teklif-maliyet-hesaplama, mermer-tezgah-metrekare-hesaplama, sac-profil-agirlik-hesaplama]
 ---
 
 Bir sac levhadan parça kesildiğinde artan kenarlar, kumaş serilirken boşa giden parçalar, hatalı üretilip atılan ürünler fireye girer.

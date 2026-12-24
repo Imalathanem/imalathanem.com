@@ -1,0 +1,124 @@
+---
+import ToolPage from "../../components/ToolPage.astro";
+
+const faqs = [
+  {
+    question: "Eviye ve ocak boşluğu metrekareden düşülür mü?",
+    answer:
+      "Bu hesapta düşülmez. Kesilen parça çoğu işte başka yerde kullanılamadığı için fireye gider. Parçayı değerlendirebiliyorsanız fire oranını düşürebilirsiniz.",
+  },
+  {
+    question: "L tezgâhın metrekaresi nasıl hesaplanır?",
+    answer:
+      "İki kolu ayrı ayrı hesaplayıp toplayın. Köşeyi yalnızca bir kola dahil edin: ikinci kolun boyundan tezgâh derinliğini çıkarın.",
+  },
+  {
+    question: "Mermer tezgâhta fire oranı kaç alınır?",
+    answer:
+      "Tek bir doğru oran yoktur. Plaka boyu, damar yönü ve parça ölçüleri fireyi değiştirir. Buradaki %15 örnektir; geçmiş işlerinizdeki oranı kullanın.",
+  },
+];
+---
+
+<ToolPage slug="mermer-tezgah-metrekare-hesaplama" faqs={faqs}>
+  <form id="tezgah-formu" class="grid gap-6 md:grid-cols-2" novalidate>
+    <div class="grid content-start gap-4">
+      <div class="grid grid-cols-2 gap-3">
+        <label class="tool-field">Boy (cm)<input name="length" type="number" inputmode="decimal" min="0" step="any" value="320" class="tool-input" /></label>
+        <label class="tool-field">Derinlik (cm)<input name="depth" type="number" inputmode="decimal" min="0" step="any" value="60" class="tool-input" /></label>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="tool-field">Süpürgelik (cm)<input name="backsplashHeight" type="number" inputmode="decimal" min="0" step="any" value="10" class="tool-input" /></label>
+        <label class="tool-field">Ön alın (cm)<input name="frontHeight" type="number" inputmode="decimal" min="0" step="any" value="4" class="tool-input" /></label>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="tool-field">Adet<input name="quantity" type="number" inputmode="numeric" min="1" step="1" value="1" class="tool-input" /></label>
+        <label class="tool-field">Fire (%)<input name="scrapPercent" type="number" inputmode="decimal" min="0" step="any" value="15" class="tool-input" /></label>
+      </div>
+      <label class="tool-field">Taşın m² fiyatı (TL, isteğe bağlı)<input name="pricePerM2" type="number" inputmode="decimal" min="0" step="any" class="tool-input" /></label>
+    </div>
+
+    <div aria-live="polite">
+      <h2 class="text-lg font-semibold">Sonuç</h2>
+      <dl class="mt-3" data-results>
+        <div class="tool-result"><dt>Tezgâh</dt><dd data-out="top"></dd></div>
+        <div class="tool-result"><dt>Süpürgelik</dt><dd data-out="backsplash"></dd></div>
+        <div class="tool-result"><dt>Ön alın</dt><dd data-out="front"></dd></div>
+        <div class="tool-result"><dt>Net toplam</dt><dd data-out="net"></dd></div>
+        <div class="tool-result tool-result-main"><dt>Fireyle toplam</dt><dd data-out="gross"></dd></div>
+        <div class="tool-result"><dt>Taş tutarı</dt><dd data-out="stoneCost"></dd></div>
+      </dl>
+      <p class="mt-3 text-sm text-steel">
+        Süpürgelik ve ön alın tezgâh boyunca hesaplanır, yan kenarlar dahil değildir. İşçilik ve montaj tutara eklenmez.
+      </p>
+      <p class="mt-3 hidden text-sm font-medium text-copper" data-error></p>
+    </div>
+  </form>
+
+  <Fragment slot="aciklama">
+    <h2>Mermer tezgâh metrekaresi nasıl hesaplanır?</h2>
+    <p>
+      Her parçanın enini boyuyla çarpın, parçaları toplayın ve fireyi ekleyin. Ölçüler santimetre
+      ise çarpımı 10.000'e bölerek metrekareyi bulursunuz.
+    </p>
+    <table>
+      <thead><tr><th>Parça</th><th>Hesap (m²)</th></tr></thead>
+      <tbody>
+        <tr><td>Tezgâh</td><td>boy × derinlik ÷ 10.000</td></tr>
+        <tr><td>Süpürgelik</td><td>boy × süpürgelik yüksekliği ÷ 10.000</td></tr>
+        <tr><td>Ön alın</td><td>boy × alın yüksekliği ÷ 10.000</td></tr>
+        <tr><td>Fireyle toplam</td><td>net toplam × (1 + fire ÷ 100)</td></tr>
+      </tbody>
+    </table>
+    <h2>Metrekareden teklife</h2>
+    <p>
+      Taş tutarını bulduktan sonra <a href="/araclar/teklif-maliyet-hesaplama">teklif ve birim
+      maliyet hesaplayıcısında</a> işçilik, makine ve kâr payını ekleyin. Fire bu tutarda zaten
+      var; orada fire oranını 0 bırakın. Ölçüden montaja bütün akış için{" "}
+      <a href="/sektor/mermer-granit">mermer yönetim uygulaması</a> sayfasına bakabilirsiniz.
+    </p>
+  </Fragment>
+</ToolPage>
+
+<script>
+  import { calculateCountertop } from "../../lib/calculators/countertop";
+  import { formatNumber, formatTL, readNumber, writeOutputs } from "../../lib/calculators/format";
+
+  const form = document.getElementById("tezgah-formu") as HTMLFormElement;
+  const error = form.querySelector<HTMLElement>("[data-error]")!;
+  const results = form.querySelector<HTMLElement>("[data-results]")!;
+  const m2 = (value: number) => `${formatNumber(value)} m²`;
+
+  function update() {
+    try {
+      const pricePerM2 = readNumber(form, "pricePerM2");
+      const r = calculateCountertop({
+        length: readNumber(form, "length"),
+        depth: readNumber(form, "depth"),
+        backsplashHeight: readNumber(form, "backsplashHeight"),
+        frontHeight: readNumber(form, "frontHeight"),
+        quantity: readNumber(form, "quantity"),
+        scrapPercent: readNumber(form, "scrapPercent"),
+        pricePerM2,
+      });
+      writeOutputs(form, {
+        top: m2(r.top),
+        backsplash: m2(r.backsplash),
+        front: m2(r.front),
+        net: m2(r.net),
+        gross: m2(r.gross),
+        stoneCost: pricePerM2 > 0 ? formatTL(r.stoneCost) : "Fiyat girin",
+      });
+      results.classList.remove("opacity-40");
+      error.classList.add("hidden");
+    } catch (err) {
+      results.classList.add("opacity-40");
+      error.textContent = err instanceof Error ? err.message : "Girişleri kontrol edin.";
+      error.classList.remove("hidden");
+    }
+  }
+
+  form.addEventListener("input", update);
+  form.addEventListener("submit", (event) => event.preventDefault());
+  update();
+</script>

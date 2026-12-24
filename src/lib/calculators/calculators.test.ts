@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { pieceWeightKg } from "./weight.ts";
+import { calculateCountertop } from "./countertop.ts";
 import { calculateQuote } from "./quote.ts";
 import { calculateWithholding } from "./withholding.ts";
 import { calculatePieceRate } from "./piecerate.ts";
@@ -40,6 +41,36 @@ test("ağırlık: geçersiz ölçüler reddedilir", () => {
   assert.throws(() =>
     pieceWeightKg({ kind: "kutu", sideA: 40, sideB: 20, wall: 10, length: 1000 }, "celik"),
   );
+});
+
+const countertop = {
+  length: 320, depth: 60, backsplashHeight: 10, frontHeight: 4,
+  quantity: 1, scrapPercent: 15, pricePerM2: 5000,
+};
+
+test("tezgâh: 320×60 cm, süpürgelik, ön alın ve %15 fire → 2,72 m²", () => {
+  const r = calculateCountertop(countertop);
+  close(r.top, 1.92, 1e-9);
+  close(r.backsplash, 0.32, 1e-9);
+  close(r.front, 0.128, 1e-9);
+  close(r.net, 2.368, 1e-9);
+  close(r.gross, 2.7232, 1e-9);
+  close(r.stoneCost, 13_616);
+});
+
+test("tezgâh: adet çarpılır, isteğe bağlı alanlar 0 olabilir", () => {
+  const r = calculateCountertop({
+    ...countertop, quantity: 2, backsplashHeight: 0, frontHeight: 0, scrapPercent: 0, pricePerM2: 0,
+  });
+  close(r.gross, 3.84, 1e-9);
+  assert.equal(r.stoneCost, 0);
+});
+
+test("tezgâh: geçersiz girdiler reddedilir", () => {
+  assert.throws(() => calculateCountertop({ ...countertop, length: 0 }));
+  assert.throws(() => calculateCountertop({ ...countertop, depth: NaN }));
+  assert.throws(() => calculateCountertop({ ...countertop, quantity: 1.5 }));
+  assert.throws(() => calculateCountertop({ ...countertop, scrapPercent: -1 }));
 });
 
 test("teklif: fire, işçilik, makine ve kâr payı", () => {
