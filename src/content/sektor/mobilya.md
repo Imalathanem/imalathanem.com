@@ -49,5 +49,5 @@ Renk adını değil renk kodunu yazın. "Açık meşe" iki üreticide iki ayrı 
 ## Nereden başlanır?
 
 1. Her siparişe tek bir [iş emri formu](/sablonlar/is-emri-formu) açın; ölçü, kaplama ve montaj notları orada dursun.
-2. Teklifi verirken [fire ve işçilikle birlikte maliyeti](/araclar/teklif-maliyet-hesaplama) hesaplayın.
+2. Teklifi verirken [fire ve işçilikle birlikte maliyeti](/araclar/teklif-maliyet-hesaplama) hesaplayın. Müşteri onaylayınca [mobilya sözleşmesini](/sozlesmeler/mobilya-mutfak-dolabi-sozlesmesi) imzalatın.
 3. Teslim tarihini söylemeden önce [iş günü hesabını](/araclar/termin-hesaplama) yapın.

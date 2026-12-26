@@ -24,6 +24,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
+    "docx": "^9.21.0",
     "exceljs": "^4.4.0",
     "typescript": "^6.0.3"
   }

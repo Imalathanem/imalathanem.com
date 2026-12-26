@@ -1,5 +1,6 @@
-// İndirilebilir şablon dosyalarını üretir: public/sablonlar/dosya/<slug>.xlsx ve .pdf
-// Kaynak: src/lib/templates.ts. Çalıştırma: `npm run sablonlar`
+// İndirilebilir dosyaları üretir. Çalıştırma: `npm run sablonlar`
+// Şablonlar: src/lib/templates.ts → public/sablonlar/dosya/<slug>.xlsx ve .pdf
+// Sözleşmeler: src/lib/contracts.ts → public/sozlesmeler/dosya/<slug>.docx ve .pdf
 // PDF için yerel Chrome gerekir; yolu CHROME_PATH ile değiştirilebilir.
 
 import { execFileSync } from "node:child_process";
@@ -8,10 +9,13 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import ExcelJS from "exceljs";
+import { CONTRACTS } from "../src/lib/contracts.ts";
 import { TEMPLATES, type Template } from "../src/lib/templates.ts";
+import { buildContractHtml, buildDocx, esc } from "./sozlesme.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_DIR = join(ROOT, "public/sablonlar/dosya");
+const CONTRACT_DIR = join(ROOT, "public/sozlesmeler/dosya");
 const CHROME =
   process.env.CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
@@ -184,9 +188,6 @@ async function buildXlsx(t: Template, file: string): Promise<void> {
   await wb.xlsx.writeFile(file);
 }
 
-const esc = (text: string) =>
-  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-
 function buildHtml(t: Template): string {
   const total = t.columns.reduce((sum, c) => sum + c.width, 0);
   const rows = t.layout === "list" ? LIST_PRINT_ROWS : t.rows;
@@ -241,9 +242,9 @@ ${totals}${signatures}
 </body></html>`;
 }
 
-function buildPdf(t: Template, file: string, work: string): void {
-  const html = join(work, `${t.slug}.html`);
-  writeFileSync(html, buildHtml(t));
+function buildPdf(slug: string, content: string, file: string, work: string): void {
+  const html = join(work, `${slug}.html`);
+  writeFileSync(html, content);
   execFileSync(
     CHROME,
     [
@@ -259,12 +260,18 @@ function buildPdf(t: Template, file: string, work: string): void {
 }
 
 mkdirSync(OUT_DIR, { recursive: true });
+mkdirSync(CONTRACT_DIR, { recursive: true });
 const work = mkdtempSync(join(tmpdir(), "sablonlar-"));
 try {
   for (const t of TEMPLATES) {
     await buildXlsx(t, join(OUT_DIR, `${t.slug}.xlsx`));
-    buildPdf(t, join(OUT_DIR, `${t.slug}.pdf`), work);
+    buildPdf(t.slug, buildHtml(t), join(OUT_DIR, `${t.slug}.pdf`), work);
     console.log(`✓ ${t.slug}`);
+  }
+  for (const c of CONTRACTS) {
+    await buildDocx(c, join(CONTRACT_DIR, `${c.slug}.docx`));
+    buildPdf(c.slug, buildContractHtml(c), join(CONTRACT_DIR, `${c.slug}.pdf`), work);
+    console.log(`✓ ${c.slug}`);
   }
 } finally {
   rmSync(work, { recursive: true, force: true });

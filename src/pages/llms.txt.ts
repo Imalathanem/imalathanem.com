@@ -5,6 +5,7 @@ import { plans } from "../lib/plans";
 import { DEFAULT_DESCRIPTION, SITE_NAME, absoluteUrl } from "../lib/site";
 import { getTerms, termPath } from "../lib/glossary";
 import { getGuides, guidePath } from "../lib/guides";
+import { CONTRACTS, contractPath } from "../lib/contracts";
 import { TEMPLATES, templatePath } from "../lib/templates";
 import { TOOLS, toolPath } from "../lib/tools";
 
@@ -50,6 +51,10 @@ export const GET: APIRoute = async () => {
     "",
     ...TEMPLATES.map((template) => `- [${template.title}](${absoluteUrl(templatePath(template.slug))}): ${template.description}`),
     "",
+    "## Ücretsiz sözleşme örnekleri (Word ve PDF)",
+    "",
+    ...CONTRACTS.map((contract) => `- [${contract.title}](${absoluteUrl(contractPath(contract.slug))}): ${contract.description}`),
+    "",
     "## Rehberler ve sektör sayfaları",
     "",
     ...guides.map((guide) => `- [${guide.data.title}](${absoluteUrl(guidePath(guide.collection, guide.id))}): ${guide.data.description}`),
@@ -65,6 +70,7 @@ export const GET: APIRoute = async () => {
     `- [Araçlar](${absoluteUrl("/araclar")})`,
     `- [Sözlük](${absoluteUrl("/sozluk")})`,
     `- [Şablonlar](${absoluteUrl("/sablonlar")})`,
+    `- [Sözleşme örnekleri](${absoluteUrl("/sozlesmeler")})`,
     `- [RSS](${absoluteUrl("/rss.xml")})`,
     "",
   ].join("\n");

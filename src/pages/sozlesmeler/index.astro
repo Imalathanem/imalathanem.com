@@ -1,0 +1,73 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { CONTRACTS, CONTRACT_NOTICE, contractFile, contractPath } from "../../lib/contracts";
+import { SITE_NAME, SITE_URL } from "../../lib/site";
+
+const description =
+  "Mermer tezgâh, merdiven kaplama, mobilya, fason üretim ve montaj işleri için ücretsiz sözleşme örnekleri. Word ve PDF olarak, kayıt istemeden indirilir.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Atölyeler İçin Sözleşme Örnekleri",
+    description,
+    url: `${SITE_URL}/sozlesmeler`,
+    inLanguage: "tr",
+    isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: CONTRACTS.map((contract, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: contract.title,
+        url: `${SITE_URL}${contractPath(contract.slug)}`,
+      })),
+    },
+  },
+];
+---
+
+<Layout title={`Atölye Sözleşme Örnekleri: Word ve PDF | ${SITE_NAME}`} description={description} jsonLd={jsonLd}>
+  <Header />
+  <main id="icerik" class="mx-auto max-w-5xl px-5 py-14">
+    <p class="eyebrow">Sözleşmeler</p>
+    <h1 class="mt-4 text-3xl sm:text-5xl">Atölyeler için sözleşme örnekleri</h1>
+    <p class="mt-4 max-w-2xl text-lg text-steel">
+      Her sözleşme Word ve PDF olarak iner. Kayıt ya da e-posta istemiyoruz.
+    </p>
+    <ul class="mt-10 grid gap-5 md:grid-cols-2">
+      {
+        CONTRACTS.map((contract) => (
+          <li class="surface flex flex-col p-6">
+            <h2 class="text-xl">
+              <a class="hover:text-copper" href={contractPath(contract.slug)}>
+                {contract.shortTitle}
+              </a>
+            </h2>
+            <p class="mt-2 flex-1 text-steel">{contract.description}</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <a class="btn-primary !min-h-0 !py-2 text-sm" href={contractFile(contract.slug, "docx")} download aria-label={`${contract.shortTitle}: Word indir`}>
+                Word
+              </a>
+              <a class="btn-ghost !min-h-0 !py-2 text-sm" href={contractFile(contract.slug, "pdf")} download aria-label={`${contract.shortTitle}: PDF indir`}>
+                PDF
+              </a>
+              <a class="btn-ghost !min-h-0 !py-2 text-sm" href={contractPath(contract.slug)} aria-label={`${contract.shortTitle}: metni oku`}>
+                Metni oku
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-10 max-w-3xl text-sm text-steel">{CONTRACT_NOTICE}</p>
+    <p class="mt-4 text-steel">
+      Teklif, iş emri ve sevkiyat için{" "}
+      <a class="font-semibold text-ink underline hover:text-copper" href="/sablonlar">ücretsiz atölye şablonlarına</a> da bakın.
+    </p>
+  </main>
+  <Footer />
+</Layout>

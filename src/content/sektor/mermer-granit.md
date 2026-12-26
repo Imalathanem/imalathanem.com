@@ -40,7 +40,7 @@ Tezgâhın derinliği 60 cm, süpürgeliği 10 cm, ön alnı 4 cm olsun. Fire or
 | Net toplam | | 2,37 m² |
 | %15 fireyle | 2,368 × 1,15 | 2,72 m² |
 
-Yalnızca 1,92 m² yazan atölye 0,80 m² taşı hesaba katmamış olur. Bu örnekte fark yaklaşık 4.000 TL eder. Kendi ölçünüzü [mermer tezgâh metrekare hesaplayıcısına](/araclar/mermer-tezgah-metrekare-hesaplama) girebilirsiniz.
+Yalnızca 1,92 m² yazan atölye 0,80 m² taşı hesaba katmamış olur. Bu örnekte fark yaklaşık 4.000 TL eder. Kendi ölçünüzü [mermer tezgâh metrekare hesaplayıcısına](/araclar/mermer-tezgah-metrekare-hesaplama) girebilirsiniz. Anlaştığınız iş için [mermer tezgâh sözleşmesi](/sozlesmeler/mermer-tezgah-sozlesmesi) ve [merdiven kaplama sözleşmesi](/sozlesmeler/mermer-merdiven-kaplama-sozlesmesi) örneklerini indirebilirsiniz.
 
 ## İş emrinde neler yazmalı?
 

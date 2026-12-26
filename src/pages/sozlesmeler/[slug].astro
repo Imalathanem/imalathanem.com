@@ -1,0 +1,215 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import {
+  CONSUMER_NOTICE,
+  CONTRACTS,
+  CONTRACT_NOTICE,
+  contractFile,
+  contractPath,
+  type Contract,
+} from "../../lib/contracts";
+import { PANEL_SIGNUP } from "../../lib/links";
+import { SITE_NAME, SITE_URL, ORGANIZATION_REF } from "../../lib/site";
+import { getTemplate, templatePath } from "../../lib/templates";
+import { getTool, toolPath } from "../../lib/tools";
+
+export function getStaticPaths() {
+  return CONTRACTS.map((contract) => ({ params: { slug: contract.slug }, props: { contract } }));
+}
+
+const { contract } = Astro.props as { contract: Contract };
+const pageUrl = `${SITE_URL}${contractPath(contract.slug)}`;
+const related = [
+  ...contract.templates.map(getTemplate).map((item) => ({ href: templatePath(item.slug), label: item.shortTitle })),
+  ...contract.tools.map(getTool).map((item) => ({ href: toolPath(item.slug), label: item.shortTitle })),
+];
+const others = CONTRACTS.filter((item) => item.slug !== contract.slug);
+const files = [
+  { ext: "docx" as const, label: "Word (.docx)", mime: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" },
+  { ext: "pdf" as const, label: "PDF, yazdırmaya hazır", mime: "application/pdf" },
+];
+
+const jsonLd: Record<string, unknown>[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Ana sayfa", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Sözleşmeler", item: `${SITE_URL}/sozlesmeler` },
+      { "@type": "ListItem", position: 3, name: contract.title, item: pageUrl },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "DigitalDocument",
+    name: contract.title,
+    description: contract.description,
+    url: pageUrl,
+    inLanguage: "tr",
+    isAccessibleForFree: true,
+    publisher: ORGANIZATION_REF,
+    encoding: files.map((file) => ({
+      "@type": "MediaObject",
+      contentUrl: `${SITE_URL}${contractFile(contract.slug, file.ext)}`,
+      encodingFormat: file.mime,
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: contract.faqs.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  },
+];
+---
+
+<Layout title={`${contract.title} | ${SITE_NAME}`} description={contract.description} jsonLd={jsonLd}>
+  <Header />
+  <main id="icerik" class="mx-auto max-w-4xl px-5 py-14">
+    <nav class="text-sm text-steel" aria-label="Sayfa yolu">
+      <a class="hover:text-ink" href="/">Ana sayfa</a>
+      <span aria-hidden="true"> / </span>
+      <a class="hover:text-ink" href="/sozlesmeler">Sözleşmeler</a>
+      <span aria-hidden="true"> / </span>
+      <span class="text-ink">{contract.shortTitle}</span>
+    </nav>
+    <h1 class="mt-5 text-3xl sm:text-5xl">{contract.title}</h1>
+    <p class="mt-4 max-w-2xl text-lg text-steel">{contract.description}</p>
+
+    <div class="mt-6 flex flex-wrap gap-3">
+      {
+        files.map((file, index) => (
+          <a
+            class={index === 0 ? "btn-primary" : "btn-ghost"}
+            href={contractFile(contract.slug, file.ext)}
+            download
+            data-template={contract.slug}
+            data-format={file.ext}
+          >
+            {file.label} indir
+          </a>
+        ))
+      }
+    </div>
+    <p class="mt-3 text-sm text-steel">Kayıt ya da e-posta gerekmez. Word dosyasını kendi işinize göre değiştirebilirsiniz.</p>
+
+    <aside class="surface mt-8 space-y-3 p-5 text-sm" aria-label="Kullanmadan önce">
+      <p>{CONTRACT_NOTICE}</p>
+      {contract.consumer && <p>{CONSUMER_NOTICE}</p>}
+    </aside>
+
+    <section class="mt-12" aria-labelledby="adim-baslik">
+      <h2 id="adim-baslik" class="text-2xl">Nasıl doldurulur?</h2>
+      <ol class="mt-4 list-decimal space-y-2 pl-6 text-steel">
+        {contract.steps.map((step) => <li>{step}</li>)}
+      </ol>
+    </section>
+
+    <section class="mt-12" aria-labelledby="metin-baslik">
+      <h2 id="metin-baslik" class="text-2xl">Sözleşme metni</h2>
+      <div class="mt-4 rounded-xl border border-line bg-panel p-5 sm:p-8">
+        <h3 class="text-lg font-semibold">1. Taraflar</h3>
+        <div class="mt-3 grid gap-6 sm:grid-cols-2">
+          {
+            contract.parties.map((party) => (
+              <div>
+                <p class="font-semibold">{party.name}</p>
+                <ul class="mt-1 text-sm text-steel">
+                  {party.fields.map((field) => (
+                    <li class="border-b border-line py-2">{field}:</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+        {
+          contract.clauses.map((clause, i) => (
+            <>
+              <h3 class="mt-7 text-lg font-semibold">
+                {i + 2}. {clause.heading}
+              </h3>
+              {clause.items.map((item, j) => (
+                <p class="mt-2 flex gap-3 text-steel">
+                  <span class="shrink-0 tabular-nums">
+                    {i + 2}.{j + 1}.
+                  </span>
+                  <span class="min-w-0 break-words">{item}</span>
+                </p>
+              ))}
+              {clause.table && (
+                <p class="mt-2 text-sm text-steel">
+                  Dosyadaki tablo sütunları: {clause.table.columns.map((column) => column.label).join(", ")}.
+                </p>
+              )}
+            </>
+          ))
+        }
+      </div>
+    </section>
+
+    <div class="article-body mt-12">
+      <h2>{contract.guide.heading}</h2>
+      {contract.guide.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+
+    <section class="mt-12" aria-labelledby="sss-baslik">
+      <h2 id="sss-baslik" class="text-2xl">Sık sorulanlar</h2>
+      <div class="mt-5 divide-y divide-line border-y border-line">
+        {
+          contract.faqs.map((item) => (
+            <details class="group py-4">
+              <summary class="cursor-pointer font-medium">{item.question}</summary>
+              <p class="mt-2 text-steel">{item.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="mt-12" aria-labelledby="ilgili-baslik">
+      <h2 id="ilgili-baslik" class="text-2xl">İlgili şablonlar ve araçlar</h2>
+      <ul class="mt-4 flex flex-wrap gap-2">
+        {related.map((item) => (
+          <li>
+            <a class="btn-ghost !min-h-0 !py-1.5 text-sm" href={item.href}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="surface mt-12 p-6 sm:p-8">
+      <h2 class="text-2xl">Sözleşme imzalandı, sıra işi takip etmekte.</h2>
+      <p class="mt-3 max-w-2xl text-steel">
+        İmalathanem'de işi bir kez girersiniz; üretim, sevkiyat ve teslim durumu aynı kayıtta
+        ilerler. Söz verdiğiniz teslim tarihi defterde kaybolmaz.
+      </p>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a class="btn-primary" href={PANEL_SIGNUP}>Hemen başla</a>
+        <a class="btn-ghost" href="/#nasil-calisir">Nasıl çalışır</a>
+      </div>
+    </section>
+
+    <section class="mt-12" aria-labelledby="diger-baslik">
+      <h2 id="diger-baslik" class="text-2xl">Diğer sözleşmeler</h2>
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+        {
+          others.map((item) => (
+            <li>
+              <a class="surface block p-4" href={contractPath(item.slug)}>
+                <span class="font-semibold">{item.shortTitle}</span>
+                <span class="mt-1 block text-sm text-steel">{item.description}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </main>
+  <Footer />
+</Layout>
