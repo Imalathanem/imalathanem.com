@@ -1,9 +1,9 @@
 ---
 import { Image } from "astro:assets";
-import ofis from "../assets/foto/ofis.jpg";
+import tezgah from "../assets/foto/tezgah.jpg";
 
 const rows = [
-  ["İş emri defterde, sayfası yırtılıyor.", "İş emri kayıtta, numarası var."],
+  ["Ölçü kâğıtta, süpürgelik teklife yazılmamış.", "Her parça ayrı satır, metrekaresi hesaplı."],
   ["Termin tarihi kimin aklındaysa o.", "Termin ekranda, geciken iş hemen görünüyor."],
   ["Sevkiyat WhatsApp grubunda kayboluyor.", "Sevkiyat irsaliyeye bağlı, plakası belli."],
   ["Ay sonunda kaç iş bitti, kimse bilmiyor.", "Rapor hazır: açık, üretimde, tamamlanan."],
@@ -13,14 +13,14 @@ const rows = [
 <section class="bg-panel-sub">
   <div class="mx-auto grid max-w-[82rem] items-center gap-10 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
     <Image
-      src={ofis}
-      alt="Tezgâhta ahşap rendeleyen usta"
+      src={tezgah}
+      alt="Mermer tezgâhlı ada ve mutfak"
       widths={[600, 1000, 1500]}
       sizes="(max-width: 1024px) 100vw, 900px"
-      class="aspect-[4/3] w-full rounded-3xl object-cover object-[62%_50%] lg:aspect-[4/5]"
+      class="aspect-[4/3] w-full rounded-3xl object-cover object-[50%_70%] lg:aspect-[4/5]"
     />
     <div>
-      <h2 class="text-section">İş emri defterde, üretim tezgâhta, sevkiyat WhatsApp’ta kalmasın.</h2>
+      <h2 class="text-section">Ölçü kâğıtta, teklif telefonda, montaj günü WhatsApp’ta kalmasın.</h2>
       <dl class="mt-10">
         {
           rows.map(([before, after]) => (

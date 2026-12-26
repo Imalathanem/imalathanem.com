@@ -1,0 +1,241 @@
+---
+import { Image } from "astro:assets";
+import { getEntry, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import Pricing from "../../components/Pricing.astro";
+import RelatedLinks from "../../components/RelatedLinks.astro";
+import Telefon from "../../components/Telefon.astro";
+import { getGuides, guidePath } from "../../lib/guides";
+import { PANEL_SIGNUP } from "../../lib/links";
+import { ORGANIZATION_ID, SITE_NAME, SITE_URL, absoluteUrl } from "../../lib/site";
+import { plans } from "../../lib/plans";
+import mutfak from "../../assets/foto/mutfak.jpg";
+import olcu from "../../assets/ekran/olcu-adimi.webp";
+import teklif from "../../assets/ekran/teklif-adimi.webp";
+import pano from "../../assets/ekran/pano-masaustu.webp";
+import is from "../../assets/ekran/is-telefon.webp";
+
+const page = (await getEntry("sektor", "mermer-granit"))!;
+const { Content } = await render(page);
+const { title, description } = page.data;
+const guides = (await getGuides("rehber")).filter((guide) => guide.data.sector === page.id);
+const pageUrl = `${SITE_URL}/sektor/${page.id}`;
+const prices = plans.flatMap(({ amount }) => amount === null ? [] : [amount]);
+
+const problems = [
+  ["Ölçü kâğıtta, teklif başka bir mesajda.", "Ölçü, teklif ve fotoğraf aynı işin içinde."],
+  ["Süpürgelik ve ön alın teklife yazılmıyor.", "Her parça ayrı satır, metrekaresi hesaplı."],
+  ["Eviye gelmeden boşluk kesiliyor.", "“Eviye bekleniyor” notu işin üstünde."],
+  ["Müşteri arıyor, cevap için ustaya soruluyor.", "İşin hangi adımda olduğu ekranda."],
+];
+
+const example = [
+  ["Tezgâh", "3,20 × 0,60", "1,92 m²"],
+  ["Süpürgelik", "3,20 × 0,10", "0,32 m²"],
+  ["Ön alın", "3,20 × 0,04", "0,13 m²"],
+  ["Net toplam", "", "2,37 m²"],
+  ["%15 fire eklenince", "2,368 × 1,15", "2,72 m²"],
+];
+
+const roles = [
+  ["Ölçüyü alan", "Parçaları en ve boyla girer, fotoğraf ve not ekler."],
+  ["Teklifi veren", "Fiyatı yazar, müşteri kabul edince işi onaylar."],
+  ["Usta", "İşi, ölçüsünü ve üretim notunu telefondan görür."],
+  ["Şoför ve montajcı", "Sevkiyat ve montaj notunu görür, yaptığı adımı kaydeder."],
+];
+
+const jsonLd: Record<string, unknown>[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Ana sayfa", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Sektörler", item: `${SITE_URL}/sektor` },
+      { "@type": "ListItem", position: 3, name: "Mermer ve granit", item: pageUrl },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: SITE_NAME,
+    image: absoluteUrl("/og.png"),
+    publisher: { "@id": ORGANIZATION_ID },
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    url: pageUrl,
+    inLanguage: "tr",
+    description,
+    audience: { "@type": "BusinessAudience", name: "Mermer ve granit atölyeleri" },
+    offers: {
+      "@type": "AggregateOffer",
+      priceCurrency: "TRY",
+      lowPrice: String(Math.min(...prices)),
+      highPrice: String(Math.max(...prices)),
+    },
+  },
+];
+---
+
+<Layout title={`${title} | ${SITE_NAME}`} description={description} jsonLd={jsonLd}>
+  <Header />
+  <main id="icerik">
+    <section class="mx-auto grid max-w-[82rem] items-center gap-12 px-5 pb-20 pt-10 sm:px-8 lg:grid-cols-2">
+      <div>
+        <p class="font-semibold text-copper">Mermer ve granit atölyeleri için</p>
+        <h1 class="mt-3 text-display">Mermerci programı: ölçüden montaja tek iş.</h1>
+        <p class="mt-6 max-w-[33rem] text-lg leading-relaxed text-steel sm:text-xl sm:leading-relaxed">
+          Tezgâh, merdiven, eşik ve denizlik işlerinizi tek yerden yürütün. Ölçüyü girin, metrekare
+          hesaplansın, teklif aynı ölçüden çıksın.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a class="btn-primary" href={PANEL_SIGNUP}>15 gün ücretsiz dene</a>
+          <a class="btn-ghost" href="#demo-talebi">Demo talep et</a>
+        </div>
+        <p class="mt-4 text-sm text-steel">Kart bilgisi gerekmez. Paketler aylık {Math.min(...prices)} TL'den başlar, KDV hariç.</p>
+      </div>
+      <div class="relative pb-10 pr-[8%]">
+        <Image
+          src={mutfak}
+          alt="Montajı bitmiş mermer mutfak tezgâhı ve alttan takılmış eviye"
+          widths={[700, 1100, 1600]}
+          sizes="(max-width: 1024px) 100vw, 640px"
+          loading="eager"
+          fetchpriority="high"
+          class="aspect-[4/3] w-full rounded-3xl object-cover"
+        />
+        <Telefon
+          src={is}
+          alt="Telefonda bir mutfak tezgâhı işi: ölçü ve teklif tamam, üretim sürüyor"
+          class="absolute bottom-0 right-0 w-[32%] max-w-[13rem] max-sm:!rounded-[1.4rem] max-sm:!border-4"
+          loading="eager"
+        />
+      </div>
+    </section>
+
+    <section class="bg-panel-sub">
+      <div class="mx-auto max-w-[82rem] px-5 py-20 sm:px-8">
+        <h2 class="text-section max-w-3xl">Tanıdık geliyor mu?</h2>
+        <dl class="mt-10">
+          {problems.map(([before, after]) => (
+            <div class="border-t border-ink/15 py-5 sm:grid sm:grid-cols-2 sm:gap-8">
+              <dt class="text-steel">{before}</dt>
+              <dd class="mt-1 text-lg font-semibold leading-snug sm:mt-0">{after}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-[82rem] px-5 py-20 sm:px-8 sm:py-28">
+      <h2 class="text-section max-w-3xl">Ölçüyü bir kez yazın.</h2>
+      <div class="mt-12 grid items-center gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-14">
+        <div>
+          <h3 class="text-3xl">1. Parçaları girin</h3>
+          <p class="mt-4 text-lg text-steel">
+            Tezgâh, süpürgelik ve ön alın ayrı satır olur. En ile boyu yazınca metrekare hesaplanır,
+            birim fiyat stok kartından gelir.
+          </p>
+        </div>
+        <div class="ekran">
+          <Image src={olcu} alt="Ölçü adımı: 0,6 × 3,2 metre granit tezgâh, 1,92 m² ve satır tutarı" widths={[700, 1200, 1800]} sizes="(max-width: 1024px) 100vw, 760px" />
+        </div>
+      </div>
+      <div class="mt-16 grid items-center gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-14">
+        <div>
+          <h3 class="text-3xl">2. Teklifi ölçüden hazırlayın</h3>
+          <p class="mt-4 text-lg text-steel">
+            Kalemler ölçüden gelir. Teklifi yazdırın ya da PDF olarak gönderin. Müşteri kabul edince
+            onaylayın, iş üretime geçsin.
+          </p>
+        </div>
+        <div class="ekran">
+          <Image src={teklif} alt="Teklif adımı: teklif hazırlama düğmesi ve müşteri onayı" widths={[700, 1200, 1800]} sizes="(max-width: 1024px) 100vw, 760px" />
+        </div>
+      </div>
+      <div class="mt-16 grid items-center gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-14">
+        <div>
+          <h3 class="text-3xl">3. Montaja kadar izleyin</h3>
+          <p class="mt-4 text-lg text-steel">
+            Bekleyen, üretimdeki, yola çıkan ve biten işler yan yana durur. Müşteri aradığında tek
+            bakışta cevap verirsiniz.
+          </p>
+        </div>
+        <div class="ekran">
+          <Image src={pano} alt="İş panosu: tezgâh, basamak, denizlik ve eşik işleri durumlarına göre sıralı" widths={[700, 1200, 2200]} sizes="(max-width: 1024px) 100vw, 760px" />
+        </div>
+      </div>
+      <p class="mt-8 text-sm text-steel">Ekranlardaki kayıtlar örnektir.</p>
+    </section>
+
+    <section class="bg-ink text-white">
+      <div class="mx-auto grid max-w-[82rem] gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2 lg:gap-20">
+        <div>
+          <h2 class="text-section">3,20 metre tezgâhta unutulan 0,80 m².</h2>
+          <p class="mt-6 text-lg text-white/80">
+            Yalnızca tezgâhın üstünü yazan teklif süpürgeliği, ön alnı ve fireyi unutur. Metrekaresi
+            5.000 TL olan bir taşta fark yaklaşık 4.000 TL eder. Fiyat ve fire örnektir.
+          </p>
+          <a class="btn-primary mt-8 !bg-white !text-ink hover:!bg-seftali" href="/araclar/mermer-tezgah-metrekare-hesaplama">Kendi tezgâhınızı hesaplayın</a>
+        </div>
+        <table class="w-full self-center text-left">
+          <caption class="sr-only">3,20 metre tezgâhın metrekare hesabı</caption>
+          <thead class="text-sm text-white/70">
+            <tr><th class="py-3 font-medium">Kalem</th><th class="py-3 font-medium">Hesap (m)</th><th class="py-3 text-right font-medium">Sonuç</th></tr>
+          </thead>
+          <tbody>
+            {example.map(([item, formula, result], index) => (
+              <tr class:list={["border-t border-white/20", index > 2 && "font-semibold"]}>
+                <th scope="row" class="py-3 pr-3 font-[inherit]">{item}</th>
+                <td class="py-3 pr-3 text-white/80">{formula}</td>
+                <td class="whitespace-nowrap py-3 text-right">{result}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-[82rem] px-5 py-20 sm:px-8 sm:py-28">
+      <h2 class="text-section max-w-3xl">Kimin ne yapacağı belli.</h2>
+      <dl class="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {roles.map(([role, body]) => (
+          <div class="border-t border-ink/15 pt-5">
+            <dt class="text-xl font-semibold">{role}</dt>
+            <dd class="mt-2 text-steel">{body}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="mt-10 max-w-2xl text-lg text-steel">
+        Hazır usta ve şoför rolleri cari hesapları, tahsilatı ve faturaları görmez.
+      </p>
+    </section>
+
+    <Pricing />
+
+    <section class="mx-auto max-w-[82rem] px-5 py-20 sm:px-8 sm:py-28">
+      <h2 class="text-section max-w-3xl">Mermerciler için rehberler.</h2>
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {guides.map((guide) => (
+          <li>
+            <a class="surface block h-full p-6" href={guidePath(guide.collection, guide.id)}>
+              <h3 class="text-xl">{guide.data.title}</h3>
+              <p class="mt-2 text-[0.95rem] text-steel">{guide.data.description}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <div class="mx-auto max-w-3xl px-5 pb-20">
+      <div class="article-body"><Content /></div>
+      <RelatedLinks tools={page.data.tools} templates={page.data.templates} terms={page.data.terms} />
+      <div class="mt-12 flex flex-wrap gap-3 border-t border-ink/10 pt-8">
+        <a class="btn-primary" href={PANEL_SIGNUP}>15 gün ücretsiz dene</a>
+        <a class="btn-ghost" href="#demo-talebi">Demo talep et</a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>

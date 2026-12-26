@@ -9,18 +9,25 @@ export interface Tool {
 
 export const TOOLS: Tool[] = [
   {
+    slug: "mermer-tezgah-metrekare-hesaplama",
+    title: "Mermer Tezgâh Metrekare ve Fire Hesaplama",
+    shortTitle: "Tezgâh m² hesabı",
+    description:
+      "Düz, L ve U tezgâhın metrekaresini süpürgelik, ön alın ve fireyle hesaplayın. Sonucu müşteriye WhatsApp'tan gönderin.",
+  },
+  {
+    slug: "mermer-merdiven-hesaplama",
+    title: "Mermer Merdiven Metrekare Hesaplama",
+    shortTitle: "Merdiven m² hesabı",
+    description:
+      "Basamak, rıht ve sahanlık ölçülerinden mermer merdivenin net ve fireyle metrekaresini, isterseniz taş tutarını hesaplayın.",
+  },
+  {
     slug: "sac-profil-agirlik-hesaplama",
     title: "Sac, Boru ve Profil Ağırlık Hesaplama",
     shortTitle: "Metal ağırlık hesabı",
     description:
       "Sac, boru, kutu profil, lama ve dolu mil ağırlığını ölçü ve malzemeye göre kilogram olarak hesaplayın. Çelik, paslanmaz, alüminyum, bakır, pirinç.",
-  },
-  {
-    slug: "mermer-tezgah-metrekare-hesaplama",
-    title: "Mermer Tezgâh Metrekare ve Fire Hesaplama",
-    shortTitle: "Tezgâh m² hesabı",
-    description:
-      "Mermer ve granit tezgâhın metrekaresini süpürgelik, ön alın ve fireyle birlikte hesaplayın. Taşın metrekare fiyatını girerek tutarı da görün.",
   },
   {
     slug: "teklif-maliyet-hesaplama",

@@ -25,7 +25,7 @@ export const GET: APIRoute = async () => {
     "",
     `> ${DEFAULT_DESCRIPTION}`,
     "",
-    `${SITE_NAME}, Türkiye'deki küçük ve orta ölçekli atölye ve imalathaneler için geliştirilmiş Türkçe bulut tabanlı üretim yönetim yazılımıdır. İş emri girişi, üretime gönderme, sevkiyat ve iş tamamlama adımlarını tek panelde, web ve mobil uygulamadan takip etmeyi sağlar.`,
+    `${SITE_NAME}, Türkiye'deki mermer ve granit atölyeleri başta olmak üzere küçük ve orta ölçekli imalathaneler için geliştirilmiş Türkçe bulut tabanlı iş takip programıdır. Mobilya, metal ve fason tekstil atölyelerine de uygundur. Ölçü, teklif, üretim, sevkiyat ve montaj adımlarını tek panelde, web ve mobil uygulamadan takip etmeyi sağlar.`,
     "",
     "## Paketler",
     "",

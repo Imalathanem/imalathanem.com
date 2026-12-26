@@ -7,7 +7,7 @@ export const FAQS: FaqItem[] = [
   {
     question: "İmalathanem nedir?",
     answer:
-      "İmalathanem, küçük atölye ve imalathaneler için iş emri, üretim, sevkiyat ve iş tamamlama adımlarını tek panelde yürüten bir yönetim yazılımıdır.",
+      "İmalathanem, mermer ve granit atölyeleri başta olmak üzere küçük imalathaneler için iş takip programıdır. Ölçü, teklif, üretim, sevkiyat ve montaj tek iş emrinde yürür.",
   },
   {
     question: "İş emri nasıl yürür?",
@@ -17,7 +17,7 @@ export const FAQS: FaqItem[] = [
   {
     question: "Kimler için uygun?",
     answer:
-      "Tek kullanıcılı küçük atölyelerden çok hatlı imalathanelere kadar. Başlangıç, Atölye ve İmalathane paketleri ölçeğe göre ayrılır.",
+      "Önce mermer ve granit atölyeleri için geliştiriyoruz. Mobilya, metal ve fason tekstil atölyeleri de kullanabilir. Tek kullanıcılı küçük atölyelerden çok hatlı imalathanelere kadar. Başlangıç, Atölye ve İmalathane paketleri ölçeğe göre ayrılır.",
   },
   {
     question: "Ücretsiz deneyebilir miyim?",

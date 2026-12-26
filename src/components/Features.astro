@@ -11,15 +11,15 @@ import is from "../assets/ekran/is-telefon.webp";
 import stok from "../assets/ekran/stok-telefon.webp";
 
 const steps = [
-  { title: "İş emri girin", body: "Siparişi iş emrine çevirin. Kim neyi, ne zaman üretecek belli olsun.", image: mermer, alt: "Taş bloğu kesen usta", position: "object-right" },
-  { title: "Üretime gönderin", body: "İşin hangi aşamada, hangi ustada olduğunu görün.", image: tasla, alt: "Taşlama makinesinde çalışan usta", position: "object-[35%_50%]" },
-  { title: "Sevkiyatı başlatın", body: "Ne yola çıktı, ne depoda kaldı karışmasın.", image: depo, alt: "Atölyede sevkiyatı bekleyen plakalar", position: "object-center" },
-  { title: "İşi tamamlayın", body: "Teslimi kapatın. Atölyede yarım iş kalmasın.", image: mutfak, alt: "Montajı bitmiş mermer mutfak tezgâhı", position: "object-[35%_50%]" },
+  { title: "Ölçüyü girin", body: "Tezgâhı, süpürgeliği, ön alnı ayrı yazın. Metrekare hesaplansın, teklif ölçüden çıksın.", image: mermer, alt: "Taş bloğu kesen usta", position: "object-right" },
+  { title: "Üretime gönderin", body: "Eviye notu, kenar biçimi ve işin ustası iş emrinde dursun.", image: tasla, alt: "Taşlama makinesinde çalışan usta", position: "object-[35%_50%]" },
+  { title: "Sevkiyatı başlatın", body: "Hangi parça yola çıktı, hangisi atölyede kaldı karışmasın.", image: depo, alt: "Atölyede sevkiyatı bekleyen plakalar", position: "object-center" },
+  { title: "Montajı bitirin", body: "Montajı yapanı yazın, işi kapatın. Yarım iş kalmasın.", image: mutfak, alt: "Montajı bitmiş mermer mutfak tezgâhı", position: "object-[35%_50%]" },
 ];
 ---
 
 <section id="nasil-calisir" class="mx-auto max-w-[82rem] px-5 py-20 sm:px-8 sm:py-28">
-  <h2 class="text-section max-w-3xl">Sipariş geldiği an başlar, teslim edilince biter.</h2>
+  <h2 class="text-section max-w-3xl">Ölçüyle başlar, montaj bitince kapanır.</h2>
   <ol class="mt-12 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
     {
       steps.map((step, index) => (
