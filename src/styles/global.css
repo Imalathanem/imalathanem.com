@@ -172,6 +172,18 @@
   list-style: disc;
 }
 
+.article-body ol {
+  margin: 0 0 1.1rem 1.4rem;
+  list-style: decimal;
+}
+
+.article-body h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.4rem;
+  color: var(--color-ink);
+  font-size: 1.25rem;
+}
+
 .article-body li {
   margin-bottom: 0.35rem;
 }

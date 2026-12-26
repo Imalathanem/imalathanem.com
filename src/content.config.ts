@@ -41,6 +41,8 @@ const guideSchema = z.object({
   tools: z.array(z.enum(toolSlugs)).default([]),
   templates: z.array(z.enum(templateSlugs)).default([]),
   terms: z.array(z.string()).default([]),
+  /** Rehberin ait olduğu sektör sayfası: son düğme oraya gider, sektör sayfası da rehberi listeler. */
+  sector: z.string().optional(),
 });
 
 const rehber = defineCollection({

@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import { PANEL_SIGNUP } from "../lib/links";
 import Telefon from "./Telefon.astro";
-import usta from "../assets/foto/usta.jpg";
+import mermer from "../assets/foto/mermer.jpg";
 import isler from "../assets/ekran/isler-masaustu.webp";
 import ozet from "../assets/ekran/ozet-telefon.webp";
 ---
@@ -11,25 +11,27 @@ import ozet from "../assets/ekran/ozet-telefon.webp";
   <div class="self-center lg:pb-20">
     <h1 class="text-display">Ustalık sizde, takibi bizde.</h1>
     <p class="mt-6 max-w-[31rem] text-lg leading-relaxed text-steel sm:text-xl sm:leading-relaxed">
-      İmalathanem, atölyeler için iş takip programı. Kim yapıyor, ne zaman bitiyor, ne kadar alacak kaldı;
-      iş emrinden sevkiyata hepsi tek ekranda.
+      Mermer ve granit atölyeleri için iş takip programı. Ölçü, teklif, üretim, sevkiyat ve montaj;
+      tezgâhın hangi adımda olduğu tek ekranda.
     </p>
     <div class="mt-9 flex flex-wrap gap-3">
       <a class="btn-primary" href={PANEL_SIGNUP}>15 gün ücretsiz dene</a>
       <a class="btn-ghost" href="#demo-talebi">Demo talep et</a>
     </div>
-    <p class="mt-4 text-sm text-steel">Kart bilgisi gerekmez.</p>
+    <p class="mt-4 text-sm text-steel">
+      Kart bilgisi gerekmez. Mobilya, metal ve tekstil atölyeleri de <a class="underline underline-offset-4" href="/sektor">kullanabilir</a>.
+    </p>
   </div>
   <div class="relative ml-auto w-full max-w-[46rem] pl-[12%] pr-[4%] lg:pl-[20%]">
     <div class="kemer aspect-[4/5] lg:aspect-[5/6.6]">
       <Image
-        src={usta}
-        alt="Atölyede iş başında bir usta"
+        src={mermer}
+        alt="Mermer bloğu kesen usta"
         widths={[700, 1100, 1800]}
         sizes="(max-width: 1024px) 130vw, 1000px"
         loading="eager"
         fetchpriority="high"
-        class="h-full w-full object-cover object-[27%_50%]"
+        class="h-full w-full object-cover object-right"
       />
     </div>
     <div class="ekran absolute bottom-[8%] left-0 w-[70%]">

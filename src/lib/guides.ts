@@ -13,5 +13,7 @@ export const guidePath = (section: GuideSection, id: string) => `/${section}/${i
 
 export async function getGuides(section: GuideSection): Promise<Guide[]> {
   const guides: Guide[] = await getCollection(section);
-  return guides.sort((a, b) => a.data.title.localeCompare(b.data.title, "tr"));
+  // Mermer öncelikli sektör: listelerde hep başta.
+  const first = (guide: Guide) => Number(guide.id === "mermer-granit" || guide.data.sector === "mermer-granit");
+  return guides.sort((a, b) => first(b) - first(a) || a.data.title.localeCompare(b.data.title, "tr"));
 }

@@ -11,9 +11,9 @@ export const SITE_NAME = "İmalathanem";
 export const SITE_LOCALE = "tr_TR";
 
 export const DEFAULT_TITLE =
-  "Atölye ve İmalathane Yönetim Yazılımı | İmalathanem";
+  "Mermer ve Granit Atölyesi Takip Programı | İmalathanem";
 export const DEFAULT_DESCRIPTION =
-  "Küçük atölye ve imalathaneler için iş emri, üretim, sevkiyat ve iş tamamlama yazılımı. Defteri kapat, tek panelde yönet.";
+  "Mermer ve granit atölyeleri için ölçü, teklif, üretim, sevkiyat ve montaj takip programı. Mobilya, metal ve tekstil atölyelerine de uyar. 15 gün ücretsiz.";
 
 export function absoluteUrl(path = "/"): string {
   const normalized = path.startsWith("/") ? path : `/${path}`;

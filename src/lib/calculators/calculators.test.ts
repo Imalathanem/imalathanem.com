@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { pieceWeightKg } from "./weight.ts";
-import { calculateCountertop } from "./countertop.ts";
+import { calculateCountertop, type CountertopInput } from "./countertop.ts";
+import { calculateStairs, type StairsInput } from "./stairs.ts";
 import { calculateQuote } from "./quote.ts";
 import { calculateWithholding } from "./withholding.ts";
 import { calculatePieceRate } from "./piecerate.ts";
@@ -43,7 +44,8 @@ test("ağırlık: geçersiz ölçüler reddedilir", () => {
   );
 });
 
-const countertop = {
+const countertop: CountertopInput = {
+  shape: "duz", arm1: 0, arm2: 0,
   length: 320, depth: 60, backsplashHeight: 10, frontHeight: 4,
   quantity: 1, scrapPercent: 15, pricePerM2: 5000,
 };
@@ -71,6 +73,48 @@ test("tezgâh: geçersiz girdiler reddedilir", () => {
   assert.throws(() => calculateCountertop({ ...countertop, depth: NaN }));
   assert.throws(() => calculateCountertop({ ...countertop, quantity: 1.5 }));
   assert.throws(() => calculateCountertop({ ...countertop, scrapPercent: -1 }));
+});
+
+test("tezgâh: L ve U'da köşe bir kez sayılır, ön alın iç kenardan gider", () => {
+  const l = calculateCountertop({ ...countertop, shape: "l", arm1: 200 });
+  close(l.top, 2.76, 1e-9);
+  close(l.backsplash, 0.52, 1e-9);
+  close(l.front, 0.16, 1e-9);
+  close(l.gross, 3.956, 1e-9);
+  const u = calculateCountertop({ ...countertop, shape: "u", arm1: 200, arm2: 200 });
+  close(u.top, 3.6, 1e-9);
+  close(u.front, 0.192, 1e-9);
+  close(u.net, 4.512, 1e-9);
+  close(u.gross, 5.1888, 1e-9);
+});
+
+test("tezgâh: düzde kol yok sayılır, imkânsız L ve U reddedilir", () => {
+  close(calculateCountertop({ ...countertop, arm1: 200, arm2: NaN }).top, 1.92, 1e-9);
+  assert.throws(() => calculateCountertop({ ...countertop, shape: "l", arm1: 60 }), /Yan kol/);
+  assert.throws(() => calculateCountertop({ ...countertop, shape: "u", arm1: 200, arm2: 0 }), /Yan kol/);
+  assert.throws(() => calculateCountertop({ ...countertop, shape: "u", length: 120, arm1: 200, arm2: 200 }), /Ana duvar/);
+});
+
+const stairs: StairsInput = {
+  treadCount: 10, riserCount: 10, width: 118, treadDepth: 33, riserHeight: 17,
+  landingLength: 0, landingWidth: 0, scrapPercent: 15, pricePerM2: 0,
+};
+
+test("merdiven: 10 basamak ve 10 rıht → net 5,90 m², fireyle 6,785 m²", () => {
+  const r = calculateStairs(stairs);
+  close(r.treads, 3.894, 1e-9);
+  close(r.risers, 2.006, 1e-9);
+  close(r.net, 5.9, 1e-9);
+  close(r.gross, 6.785, 1e-9);
+  close(calculateStairs({ ...stairs, landingLength: 240, landingWidth: 120 }).landing, 2.88, 1e-9);
+});
+
+test("merdiven: rıhtsız olur, eksik ölçüler reddedilir", () => {
+  assert.equal(calculateStairs({ ...stairs, riserCount: 0, riserHeight: 0 }).risers, 0);
+  assert.throws(() => calculateStairs({ ...stairs, treadCount: 0 }));
+  assert.throws(() => calculateStairs({ ...stairs, riserHeight: 0 }), /Rıht yüksekliğini/);
+  assert.throws(() => calculateStairs({ ...stairs, landingLength: 240 }), /Sahanlığın/);
+  assert.throws(() => calculateStairs({ ...stairs, width: NaN }));
 });
 
 test("teklif: fire, işçilik, makine ve kâr payı", () => {

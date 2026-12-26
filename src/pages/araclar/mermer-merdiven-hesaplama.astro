@@ -1,0 +1,142 @@
+---
+import ToolPage from "../../components/ToolPage.astro";
+
+const faqs = [
+  {
+    question: "Rıht adedi neden basamak adedinden farklı olabilir?",
+    answer:
+      "Merdivenin nerede bittiğine bağlıdır. Son rıhttan sonra kat döşemesi başlıyorsa rıht sayısı basamaktan bir fazla olur. Bu yüzden iki adedi yerinde ayrı ayrı sayın.",
+  },
+  {
+    question: "Basamaklar eşit değilse ne girmeliyim?",
+    answer:
+      "Teklif için en geniş basamağın ölçüsünü girin. Kesimden önce her basamağı ayrı ölçün; eski ve kaba inşaat merdivenlerinde ölçüler birbirini tutmayabilir.",
+  },
+  {
+    question: "Dönerli merdiven bu araçla hesaplanır mı?",
+    answer:
+      "Hayır. Dönen basamaklar dikdörtgen değildir ve daha çok fire verir. O basamakları tek tek şablonla ölçün, düz kolları burada hesaplayın.",
+  },
+  {
+    question: "Merdiven süpürgeliği dahil mi?",
+    answer:
+      "Hayır. Merdiven kenarındaki süpürgelik ve limonluk kaplaması çoğu işte metreyle hesaplanır. Teklife ayrı kalem olarak yazın.",
+  },
+];
+---
+
+<ToolPage slug="mermer-merdiven-hesaplama" faqs={faqs}>
+  <form id="merdiven-formu" class="grid gap-6 md:grid-cols-2" novalidate>
+    <div class="grid content-start gap-4">
+      <div class="grid grid-cols-2 gap-3">
+        <label class="tool-field">Basamak adedi<input name="treadCount" type="number" inputmode="numeric" min="1" step="1" value="10" class="tool-input" /></label>
+        <label class="tool-field">Rıht adedi<input name="riserCount" type="number" inputmode="numeric" min="0" step="1" value="10" class="tool-input" /></label>
+      </div>
+      <label class="tool-field">Merdiven genişliği (cm)<input name="width" type="number" inputmode="decimal" min="0" step="any" value="118" class="tool-input" /></label>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="tool-field">Basamak derinliği (cm)<input name="treadDepth" type="number" inputmode="decimal" min="0" step="any" value="33" class="tool-input" /></label>
+        <label class="tool-field">Rıht yüksekliği (cm)<input name="riserHeight" type="number" inputmode="decimal" min="0" step="any" value="17" class="tool-input" /></label>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="tool-field">Sahanlık boyu (cm)<input name="landingLength" type="number" inputmode="decimal" min="0" step="any" class="tool-input" /></label>
+        <label class="tool-field">Sahanlık eni (cm)<input name="landingWidth" type="number" inputmode="decimal" min="0" step="any" class="tool-input" /></label>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="tool-field">Nete eklenen fire (%)<input name="scrapPercent" type="number" inputmode="decimal" min="0" step="any" value="15" class="tool-input" /></label>
+        <label class="tool-field">m² fiyatı (TL)<input name="pricePerM2" type="number" inputmode="decimal" min="0" step="any" class="tool-input" /></label>
+      </div>
+    </div>
+
+    <div aria-live="polite">
+      <h2 class="text-lg">Sonuç</h2>
+      <dl class="mt-3" data-results>
+        <div class="tool-result"><dt>Basamaklar</dt><dd data-out="treads"></dd></div>
+        <div class="tool-result"><dt>Rıhtlar</dt><dd data-out="risers"></dd></div>
+        <div class="tool-result"><dt>Sahanlık</dt><dd data-out="landing"></dd></div>
+        <div class="tool-result"><dt>Net toplam</dt><dd data-out="net"></dd></div>
+        <div class="tool-result tool-result-main"><dt>Fireyle toplam</dt><dd data-out="gross"></dd></div>
+        <div class="tool-result"><dt>Taş tutarı</dt><dd data-out="stoneCost"></dd></div>
+      </dl>
+      <p class="mt-3 text-sm text-steel">
+        Bu sonuç teklif içindir. Kesimden önce her basamağı ayrı ölçün ve numaralayın.
+      </p>
+      <p class="mt-3 hidden text-sm font-medium text-hata" data-error></p>
+    </div>
+  </form>
+
+  <Fragment slot="aciklama">
+    <h2>Mermer merdiven metrekaresi nasıl hesaplanır?</h2>
+    <p>
+      Basamakları, rıhtları ve sahanlığı ayrı hesaplayıp toplayın, sonra fireyi ekleyin. Basamak
+      üstüne bastığınız yatay parça, <a href="/sozluk/riht">rıht</a> iki basamak arasındaki dik
+      parçadır.
+    </p>
+    <table>
+      <thead><tr><th>Parça</th><th>Hesap (m²)</th></tr></thead>
+      <tbody>
+        <tr><td>Basamaklar</td><td>adet × genişlik × basamak derinliği ÷ 10.000</td></tr>
+        <tr><td>Rıhtlar</td><td>adet × genişlik × rıht yüksekliği ÷ 10.000</td></tr>
+        <tr><td>Sahanlık</td><td>boy × en ÷ 10.000</td></tr>
+        <tr><td>Fireyle toplam</td><td>net toplam × (1 + fire ÷ 100)</td></tr>
+      </tbody>
+    </table>
+    <h2>Örnek: 10 basamaklı merdiven</h2>
+    <p>
+      Genişlik 118 cm, basamak derinliği 33 cm, rıht 17 cm olsun. Basamaklar 3,89 m², rıhtlar
+      2,01 m², net toplam 5,90 m² eder. %15 fire ekleyince 6,79 m² taş gerekir. Yalnızca basamağı
+      hesaplayan teklif, rıhtlardaki 2 metrekareyi unutur.
+    </p>
+    <h2>Ölçü alırken</h2>
+    <p>
+      Basamak derinliğine rıhtın arkasında kalan payı da katın. Ölçü sırası, numaralama ve
+      yönetmelik sınırları <a href="/rehber/mermer-merdiven-olcusu-nasil-alinir">mermer merdiven
+      ölçüsü</a> rehberinde. Atölyedeki bütün akış için <a href="/sektor/mermer-granit">mermerci
+      programı</a> sayfasına bakabilirsiniz.
+    </p>
+  </Fragment>
+</ToolPage>
+
+<script>
+  import { calculateStairs } from "../../lib/calculators/stairs";
+  import { formatNumber, formatTL, readNumber, writeOutputs } from "../../lib/calculators/format";
+
+  const form = document.getElementById("merdiven-formu") as HTMLFormElement;
+  const error = form.querySelector<HTMLElement>("[data-error]")!;
+  const results = form.querySelector<HTMLElement>("[data-results]")!;
+  const m2 = (value: number) => `${formatNumber(value)} m²`;
+
+  function update() {
+    try {
+      const pricePerM2 = readNumber(form, "pricePerM2");
+      const r = calculateStairs({
+        treadCount: readNumber(form, "treadCount"),
+        riserCount: readNumber(form, "riserCount"),
+        width: readNumber(form, "width"),
+        treadDepth: readNumber(form, "treadDepth"),
+        riserHeight: readNumber(form, "riserHeight"),
+        landingLength: readNumber(form, "landingLength"),
+        landingWidth: readNumber(form, "landingWidth"),
+        scrapPercent: readNumber(form, "scrapPercent"),
+        pricePerM2,
+      });
+      writeOutputs(form, {
+        treads: m2(r.treads),
+        risers: m2(r.risers),
+        landing: m2(r.landing),
+        net: m2(r.net),
+        gross: m2(r.gross),
+        stoneCost: pricePerM2 > 0 ? formatTL(r.stoneCost) : "Fiyat girin",
+      });
+      results.classList.remove("hidden");
+      error.classList.add("hidden");
+    } catch (err) {
+      results.classList.add("hidden");
+      error.textContent = err instanceof Error ? err.message : "Girişleri kontrol edin.";
+      error.classList.remove("hidden");
+    }
+  }
+
+  form.addEventListener("input", update);
+  form.addEventListener("submit", (event) => event.preventDefault());
+  update();
+</script>

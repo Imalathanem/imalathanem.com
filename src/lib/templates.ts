@@ -44,6 +44,75 @@ const STATUS = ["Bekliyor", "Üretimde", "Sevke hazır", "Sevk edildi", "Tamamla
 
 export const TEMPLATES: Template[] = [
   {
+    slug: "mermer-olcu-formu",
+    title: "Mermer Ölçü Formu (Excel ve PDF)",
+    shortTitle: "Mermer ölçü formu",
+    description:
+      "Mermer ve granit atölyeleri için ücretsiz ölçü formu. Tezgâh, süpürgelik, eviye, ocak ve taşıma bilgisini tek kâğıtta toplayın, eksik ölçüyle kesime girmeyin.",
+    layout: "form",
+    fields: [
+      "Müşteri ve telefon",
+      "Adres, kat ve asansör",
+      "Ölçü tarihi ve ölçen",
+      "Taş, kalınlık ve yüzey",
+      "Eviye marka, model ve montaj",
+      "Ocak marka ve model",
+      "Kenar biçimi",
+      "Ek yeri ve damar yönü",
+      "Teslim tarihi",
+    ],
+    columns: [
+      { label: "No", width: 6 },
+      { label: "Parça", width: 26 },
+      { label: "Boy (cm)", width: 12, kind: "number" },
+      { label: "En (cm)", width: 12, kind: "number" },
+      { label: "Adet", width: 8, kind: "number" },
+      { label: "m²", width: 10, kind: "number" },
+      { label: "Not", width: 34 },
+    ],
+    rows: 12,
+    example: [
+      ["1", "Mutfak tezgâhı", "320", "60", "1", "1,92", "Eviye alttan, boşluk eviye gelince kesilecek"],
+      ["2", "Süpürgelik", "320", "10", "1", "0,32", "Sağda bir priz var"],
+      ["3", "Ön alın", "320", "4", "1", "0,13", "Pahlı kenar"],
+    ],
+    signatures: ["Ölçen", "Müşteri onayı"],
+    steps: [
+      "Müşteri, adres ve asansör bilgisini doldurun. Parçanın eve nasıl gireceğini ölçü günü öğrenin.",
+      "Eviye ve ocağın marka ile modelini yazın. Ürün henüz alınmadıysa alana \"bekleniyor\" yazın.",
+      "Her parçaya numara verip boyunu ve enini santimetre olarak yazın. Süpürgelik ve ön alın ayrı satır olsun.",
+      "Metrekareyi boy × en × adet ÷ 10.000 ile bulun. Bu net metrekaredir, fireyi teklifte ekleyin.",
+      "Krokiyi formun arkasına çizin. Ek yerini ve damar yönünü gösterip müşteriye imzalatın.",
+    ],
+    guide: {
+      heading: "Mermer ölçü formunda neler olmalı?",
+      paragraphs: [
+        "Ölçü formu, müşterinin evinde konuşulanı atölyeye eksiksiz taşır. Ölçüyü alan ile taşı kesen aynı kişi değilse yazılmayan her ayrıntı telefonla sorulur ya da tahmin edilir.",
+        "En çok unutulanlar dar parçalar ve eviyedir. Süpürgelik ile ön alın ayrı satırda durursa teklifte de unutulmaz. Eviyenin modeli ve montaj biçimi yazılmadan boşluk kesilmemelidir.",
+        "Merdivende her basamağı ayrı satıra yazın ve numarasını taşın arkasına da işaretleyin. Satır yetmezse Excel dosyasında çoğaltabilirsiniz.",
+      ],
+    },
+    faqs: [
+      {
+        question: "Bu form merdiven için de kullanılır mı?",
+        answer:
+          "Evet. Her basamağı ve rıhtı ayrı satıra yazın, eviye ve ocak alanlarını boş bırakın. Dönen basamaklarda ölçünün yanında şablon da çıkarın.",
+      },
+      {
+        question: "Formdaki metrekareye fire dahil mi?",
+        answer:
+          "Hayır. Formdaki metrekare nettir. Fireyi teklif hazırlarken ekleyin; tezgâh hesaplayıcısı bunu sizin yerinize yapar.",
+      },
+      {
+        question: "Müşterinin imzası şart mı?",
+        answer:
+          "Zorunlu bir belge değildir. Yine de ek yeri, damar yönü ve eviye modeli gibi kararların yazılı onayı, sonradan çıkacak anlaşmazlığı azaltır.",
+      },
+    ],
+    terms: ["plaka", "on-alin", "supurgelik"],
+    tools: ["mermer-tezgah-metrekare-hesaplama", "mermer-merdiven-hesaplama"],
+  },
+  {
     slug: "is-emri-formu",
     title: "İş Emri Formu (Excel ve PDF)",
     shortTitle: "İş emri formu",
