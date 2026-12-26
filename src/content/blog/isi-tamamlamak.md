@@ -2,8 +2,8 @@
 title: "İşi tamamlamak: açık uç atölyeyi şişirir"
 description: "Teslim oldu sanılan iş emri açık kalırsa stok, fatura ve usta emeği birbirini tutmaz. Tamamlama, akışın son kilididir."
 pubDate: 2026-08-18
-image: photo-1581092918056-0c4c3acd3789
-imageAlt: "İmalathane üretim alanı"
+image: photo-1772567732996-bc693c4a016c
+imageAlt: "Montajı bitmiş mermer mutfak tezgâhı"
 ---
 
 İş yola çıktı, müşteri aldığını söyledi, ama iş emri hâlâ “açık” duruyor. Ay sonunda bakarsınız: bitmemiş işler listesi şişmiş, kimin mesaisi nereye gitti belirsiz.

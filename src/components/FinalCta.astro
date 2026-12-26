@@ -1,18 +1,28 @@
 ---
+import { Image } from "astro:assets";
 import { PANEL_SIGNUP } from "../lib/links";
+import kaynak from "../assets/foto/kaynak.jpg";
 ---
 
-<section class="mx-auto max-w-6xl px-5 py-16 sm:py-20">
-  <div class="flex flex-col items-start gap-7 rounded-2xl bg-ink px-6 py-10 text-white sm:px-10 lg:flex-row lg:items-center lg:justify-between">
-    <div>
-      <h2 class="text-section font-bold">İlk iş emrini oluştur.</h2>
-      <p class="mt-3 max-w-lg leading-relaxed text-slate-300">
-        Üretim ve sevkiyat takibini atölyen için tek yerde topla. 15 gün ücretsiz, kart gerekmez.
+<section class="mx-auto max-w-[96rem] sm:px-5 sm:pb-5">
+  <div class="relative overflow-hidden bg-ink text-white sm:rounded-[2.5rem]">
+    <Image
+      src={kaynak}
+      alt=""
+      widths={[800, 1600]}
+      sizes="100vw"
+      class="absolute inset-0 h-full w-full object-cover object-[60%_40%]"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-[#0b1728] via-[#0b1728]/85 to-[#0b1728]/35"></div>
+    <div class="relative mx-auto max-w-[78rem] px-5 py-24 sm:px-8 sm:py-36">
+      <h2 class="text-display max-w-2xl">İlk işinizi bugün girin.</h2>
+      <p class="mt-6 max-w-lg text-lg text-white/85">
+        Üretim ve sevkiyat takibini atölyeniz için tek yerde toplayın. 15 gün ücretsiz, kart gerekmez.
       </p>
-    </div>
-    <div class="flex flex-wrap items-center gap-4">
-      <a class="btn-primary shrink-0" href={PANEL_SIGNUP}>Ücretsiz dene</a>
-      <a class="font-medium text-white underline underline-offset-4" href="#demo-talebi">Demo talep et</a>
+      <div class="mt-9 flex flex-wrap items-center gap-6">
+        <a class="btn-primary !bg-white !text-ink hover:!bg-seftali" href={PANEL_SIGNUP}>Ücretsiz dene</a>
+        <a class="font-semibold underline underline-offset-4" href="#demo-talebi">Demo talep et</a>
+      </div>
     </div>
   </div>
 </section>

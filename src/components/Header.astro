@@ -14,11 +14,10 @@ const nav: { href: string; label: string; match?: string }[] = [
 
 <header
   id="site-header"
-  class="site-header sticky top-0 z-40 border-b border-line bg-panel"
-  data-stuck="false"
+  class="sticky top-0 z-40 bg-paper"
 >
   <div
-    class="header-inner mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3"
+    class="mx-auto flex max-w-[82rem] items-center justify-between gap-4 px-5 py-4 sm:px-8"
   >
     <a
       href="/"
@@ -29,7 +28,7 @@ const nav: { href: string; label: string; match?: string }[] = [
     </a>
 
     <nav
-      class="hidden items-center gap-5 text-sm font-medium text-steel lg:flex"
+      class="hidden items-center gap-6 text-[0.95rem] font-medium lg:flex"
       aria-label="Ana menü"
     >
       {
@@ -50,8 +49,8 @@ const nav: { href: string; label: string; match?: string }[] = [
     </nav>
 
     <div class="hidden items-center gap-2 lg:flex">
-      <a class="btn-ghost !px-4 !py-2" href={PANEL_LOGIN}>Giriş</a>
-      <a class="btn-primary !px-4 !py-2" href={PANEL_SIGNUP}
+      <a class="nav-link px-3 font-medium" href={PANEL_LOGIN}>Giriş</a>
+      <a class="btn-primary !min-h-11 !px-5 !py-2" href={PANEL_SIGNUP}
         >Hemen başla</a
       >
     </div>
@@ -59,7 +58,7 @@ const nav: { href: string; label: string; match?: string }[] = [
     <button
       id="menu-toggle"
       type="button"
-      class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-ink/15 bg-panel/60 transition-colors duration-300 hover:border-ink/35 lg:hidden"
+      class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-panel-sub lg:hidden"
       aria-expanded="false"
       aria-controls="mobile-menu"
       aria-label="Menüyü aç"
@@ -74,9 +73,9 @@ const nav: { href: string; label: string; match?: string }[] = [
 
   <nav
     id="mobile-menu"
-    class="hidden border-t border-ink/10 px-5 py-4 lg:hidden"
+    class="hidden border-t border-line px-5 py-4 lg:hidden"
   >
-    <div class="flex flex-col gap-3 text-sm font-medium">
+    <div class="flex flex-col gap-4 text-lg font-medium">
       {nav.map(({ href, label }) => <a href={href}>{label}</a>)}
       <a class="btn-ghost mt-2" href={PANEL_LOGIN}>Giriş</a>
       <a class="btn-primary" href={PANEL_SIGNUP}>Hemen başla</a>
@@ -103,25 +102,4 @@ const nav: { href: string; label: string; match?: string }[] = [
       toggle?.classList.remove("is-open");
     });
   });
-
-  // Scroll-aware header: hareket tercihi ne olursa olsun calisir (animasyon degil, durum).
-  const header = document.getElementById("site-header");
-
-  if (header) {
-    let ticking = false;
-    const sync = () => {
-      header.dataset.stuck = String(window.scrollY > 24);
-      ticking = false;
-    };
-    sync();
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (ticking) return;
-        ticking = true;
-        window.requestAnimationFrame(sync);
-      },
-      { passive: true },
-    );
-  }
 </script>

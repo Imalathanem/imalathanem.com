@@ -1,75 +1,89 @@
 ---
-import MockOrder from "./mocks/MockOrder.astro";
-import MockProduction from "./mocks/MockProduction.astro";
-import MockShipping from "./mocks/MockShipping.astro";
-import MockDone from "./mocks/MockDone.astro";
+import { Image } from "astro:assets";
+import Telefon from "./Telefon.astro";
+import mermer from "../assets/foto/mermer.jpg";
+import tasla from "../assets/foto/tasla.jpg";
+import depo from "../assets/foto/depo.jpg";
+import mutfak from "../assets/foto/mutfak.jpg";
+import pano from "../assets/ekran/pano-masaustu.webp";
+import cari from "../assets/ekran/cari-masaustu.webp";
+import is from "../assets/ekran/is-telefon.webp";
+import stok from "../assets/ekran/stok-telefon.webp";
 
-const features = [
-  {
-    step: "01",
-    title: "İş emri gir",
-    body: "Siparişi iş emrine çevir. Kim neyi, ne zaman üretecek net olsun.",
-    mock: MockOrder,
-  },
-  {
-    step: "02",
-    title: "Üretime gönder",
-    body: "İş emrini hatta ver. Hangi hatta kaç adet bittiğini anlık gör.",
-    mock: MockProduction,
-  },
-  {
-    step: "03",
-    title: "Sevkiyatı başlat",
-    body: "Hazır ürünü sevk et. Ne yola çıktı, ne depoda kaldı karışmasın.",
-    mock: MockShipping,
-  },
-  {
-    step: "04",
-    title: "İşi tamamla",
-    body: "Teslimi kapat, iş emrini bitir. Atölyede yarım iş kalmasın.",
-    mock: MockDone,
-  },
+const steps = [
+  { title: "İş emri girin", body: "Siparişi iş emrine çevirin. Kim neyi, ne zaman üretecek belli olsun.", image: mermer, alt: "Taş bloğu kesen usta", position: "object-right" },
+  { title: "Üretime gönderin", body: "İşin hangi aşamada, hangi ustada olduğunu görün.", image: tasla, alt: "Taşlama makinesinde çalışan usta", position: "object-[35%_50%]" },
+  { title: "Sevkiyatı başlatın", body: "Ne yola çıktı, ne depoda kaldı karışmasın.", image: depo, alt: "Atölyede sevkiyatı bekleyen plakalar", position: "object-center" },
+  { title: "İşi tamamlayın", body: "Teslimi kapatın. Atölyede yarım iş kalmasın.", image: mutfak, alt: "Montajı bitmiş mermer mutfak tezgâhı", position: "object-[35%_50%]" },
 ];
 ---
 
-<section id="ozellikler" class="mx-auto max-w-6xl px-5 py-16 sm:py-20">
-  <p class="eyebrow" data-reveal>Özellikler</p>
-  <h2
-    class="text-section mt-4 max-w-xl font-semibold"
-    data-reveal
-    data-reveal-delay="80"
-  >
-    İş emrinden teslimata, tek akış.
-  </h2>
-  <p class="mt-4 max-w-lg text-steel" data-reveal data-reveal-delay="150">
-    Aşağıdaki ekranlar programın kendisinden. Defter, Excel ve WhatsApp yerine
-    tek yerde.
-  </p>
-
-  <div
-    class="mt-12 grid gap-5 sm:grid-cols-2"
-    data-reveal-group
-    data-reveal-variant="scale"
-    data-reveal-step="100"
-  >
+<section id="nasil-calisir" class="mx-auto max-w-[82rem] px-5 py-20 sm:px-8 sm:py-28">
+  <h2 class="text-section max-w-3xl">Sipariş geldiği an başlar, teslim edilince biter.</h2>
+  <ol class="mt-12 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
     {
-      features.map((feature) => {
-        const Mock = feature.mock;
-        return (
-          <article class="hairline lift group flex flex-col rounded-xl border border-line bg-card p-5">
-            <div class="flex items-center gap-3">
-              <span class="mono flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-ink text-[0.75rem] font-bold text-paper shadow-[0_8px_18px_-10px_rgb(16_45_58_/_0.9)] transition-colors duration-400 group-hover:bg-copper">
-                {feature.step}
-              </span>
-              <h3 class="text-2xl font-semibold">{feature.title}</h3>
-            </div>
-            <p class="mt-2 text-steel">{feature.body}</p>
-            <div class="mt-5 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1">
-              <Mock />
-            </div>
-          </article>
-        );
-      })
+      steps.map((step, index) => (
+        <li class:list={[index % 2 === 1 && "lg:mt-12"]}>
+          <Image
+            src={step.image}
+            alt={step.alt}
+            widths={[400, 700, 1100]}
+            sizes="(max-width: 640px) 130vw, (max-width: 1024px) 70vw, 560px"
+            class:list={["aspect-[4/3] w-full rounded-3xl object-cover sm:aspect-[4/5]", step.position]}
+          />
+          <h3 class="mt-5 text-2xl">{index + 1}. {step.title}</h3>
+          <p class="mt-2 max-w-xs text-steel">{step.body}</p>
+        </li>
+      ))
     }
+  </ol>
+</section>
+
+<section id="ozellikler" class="mx-auto max-w-[96rem] sm:px-5">
+  <div class="overflow-hidden bg-ink px-5 pt-16 text-white sm:rounded-[2.5rem] sm:px-10 sm:pt-24">
+    <div class="mx-auto max-w-3xl text-center">
+      <h2 class="text-section">Hangi iş nerede, bir bakışta.</h2>
+      <p class="mx-auto mt-5 max-w-xl text-lg text-white/75">
+        Bekleyen, üretimde olan, yola çıkan ve biten işler yan yana. Müşteri aradığında cevabınız hazır.
+      </p>
+    </div>
+    <div class="ekran mx-auto mt-12 max-w-5xl !rounded-b-none">
+      <Image
+        src={pano}
+        alt="İş panosu: bekleyen, üretimdeki, sevkiyattaki ve tamamlanan işler sütunlar halinde"
+        widths={[700, 1200, 2200]}
+        sizes="(max-width: 1100px) 100vw, 1024px"
+      />
+    </div>
   </div>
+
+  <div class="mt-5 grid gap-5 px-5 sm:px-0 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <div class="flex flex-col overflow-hidden rounded-[2rem] bg-seftali px-7 pt-10 sm:rounded-[2.5rem] sm:px-12 sm:pt-14">
+      <h3 class="text-3xl sm:text-4xl">Usta telefondan bakar.</h3>
+      <p class="mt-4 max-w-md text-lg text-ink/80">
+        Ölçü, teklif, üretim, sevkiyat ve montaj. Her adım kaydedilir, kimin yaptığı yazılır.
+      </p>
+      <div class="mt-auto flex h-[25rem] justify-center gap-5 pt-10">
+        <Telefon src={is} alt="Telefonda bir mutfak tezgâhı işinin adımları" class="h-fit w-56 shrink-0" />
+        <Telefon src={stok} alt="Telefonda stok listesi" class="mt-14 hidden h-fit w-56 shrink-0 sm:block" />
+      </div>
+    </div>
+    <div class="flex flex-col overflow-hidden rounded-[2rem] bg-panel-sub pl-7 pt-10 sm:rounded-[2.5rem] sm:pl-12 sm:pt-14">
+      <h3 class="pr-7 text-3xl sm:text-4xl">Kimin ne kadar borcu kaldı, belli.</h3>
+      <p class="mt-4 max-w-lg pr-7 text-lg text-steel">
+        Fatura, tahsilat ve müşteri bakiyeleri aynı yerde. Ay sonunda defter karıştırmak yok.
+      </p>
+      <div class="mt-10 h-[17rem] sm:h-[25rem]">
+        <div class="ekran w-[46rem] max-w-none !rounded-r-none sm:w-[56rem]">
+          <Image
+            src={cari}
+            alt="Cari ekranı: müşteriler, bakiyeleri ve durumları"
+            widths={[800, 1400, 2200]}
+            sizes="900px"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="mt-4 px-5 text-sm text-steel">Ekranlardaki kayıtlar örnektir.</p>
 </section>

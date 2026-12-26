@@ -34,7 +34,7 @@ const jsonLd = [
   <Header />
   <main id="icerik" class="mx-auto max-w-5xl px-5 py-14">
     <p class="eyebrow">Şablonlar</p>
-    <h1 class="mt-4 text-3xl font-semibold sm:text-5xl">Atölye şablonları</h1>
+    <h1 class="mt-4 text-3xl sm:text-5xl">Atölye şablonları</h1>
     <p class="mt-4 max-w-2xl text-lg text-steel">
       Her şablon Excel ve PDF olarak iner. Kayıt ya da e-posta istemiyoruz.
     </p>
@@ -42,7 +42,7 @@ const jsonLd = [
       {
         TEMPLATES.map((template) => (
           <li class="surface flex flex-col p-6">
-            <h2 class="text-xl font-semibold">
+            <h2 class="text-xl">
               <a class="hover:text-copper" href={templatePath(template.slug)}>
                 {template.shortTitle}
               </a>

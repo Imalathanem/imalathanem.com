@@ -2,6 +2,8 @@
 import Layout from "../layouts/Layout.astro";
 import Header from "./Header.astro";
 import Footer from "./Footer.astro";
+import { Image } from "astro:assets";
+import { SECTOR_PHOTOS } from "../lib/images";
 import { SECTIONS, getGuides, guidePath, type GuideSection } from "../lib/guides";
 import { SITE_NAME } from "../lib/site";
 
@@ -18,19 +20,27 @@ const guides = await getGuides(section);
 <Layout title={`${heading} | ${SITE_NAME}`} description={intro}>
   <Header />
   <main id="icerik" class="mx-auto max-w-4xl px-5 py-16">
-    <p class="text-sm font-semibold tracking-[0.18em] text-copper uppercase">{SECTIONS[section].label}</p>
-    <h1 class="mt-3 text-4xl font-semibold sm:text-5xl">{heading}</h1>
+    <p class="text-sm font-semibold text-copper">{SECTIONS[section].label}</p>
+    <h1 class="mt-3 text-4xl sm:text-5xl">{heading}</h1>
     <p class="mt-4 max-w-xl text-lg text-steel">{intro}</p>
     <ul class="mt-12 divide-y divide-line border-y border-line">
       {
-        guides.map((guide) => (
-          <li class="py-5">
+        guides.map((guide) => {
+          const photo = section === "sektor" ? SECTOR_PHOTOS[guide.id] : undefined;
+          return (
+          <li class:list={["py-6", photo && "sm:grid sm:grid-cols-[15rem_1fr] sm:items-center sm:gap-8"]}>
+            {photo && (
+              <Image src={photo.src} alt={photo.alt} widths={[400, 800]} sizes="(max-width: 640px) 100vw, 300px" class:list={["mb-5 aspect-[3/2] w-full rounded-2xl object-cover sm:mb-0", photo.position]} />
+            )}
+            <div>
             <a class="text-xl font-semibold hover:text-copper" href={guidePath(section, guide.id)}>
               {guide.data.title}
             </a>
             <p class="mt-1 text-steel">{guide.data.description}</p>
+            </div>
           </li>
-        ))
+          );
+        })
       }
     </ul>
   </main>

@@ -64,7 +64,7 @@ const jsonLd: Record<string, unknown>[] = [
       <span aria-hidden="true"> / </span>
       <span class="text-ink">{tool.shortTitle}</span>
     </nav>
-    <h1 class="mt-5 text-3xl font-semibold sm:text-5xl">{tool.title}</h1>
+    <h1 class="mt-5 text-3xl sm:text-5xl">{tool.title}</h1>
     <p class="mt-4 max-w-2xl text-lg text-steel">{tool.description}</p>
 
     <section class="surface mt-10 p-5 sm:p-7" aria-label="Hesaplayıcı">
@@ -76,7 +76,7 @@ const jsonLd: Record<string, unknown>[] = [
     </div>
 
     <section class="mt-12" aria-labelledby="sss-baslik">
-      <h2 id="sss-baslik" class="text-2xl font-semibold">Sık sorulanlar</h2>
+      <h2 id="sss-baslik" class="text-2xl">Sık sorulanlar</h2>
       <div class="mt-5 divide-y divide-line border-y border-line">
         {
           faqs.map((item) => (
@@ -92,7 +92,7 @@ const jsonLd: Record<string, unknown>[] = [
     {
       terms.length > 0 && (
         <section class="mt-12" aria-labelledby="terim-baslik">
-          <h2 id="terim-baslik" class="text-2xl font-semibold">İlgili terimler</h2>
+          <h2 id="terim-baslik" class="text-2xl">İlgili terimler</h2>
           <ul class="mt-4 flex flex-wrap gap-2">
             {terms.map((term) => (
               <li>
@@ -107,7 +107,7 @@ const jsonLd: Record<string, unknown>[] = [
     }
 
     <section class="surface mt-12 p-6 sm:p-8">
-      <h2 class="text-2xl font-semibold">Hesap tamam, iş nerede kalıyor?</h2>
+      <h2 class="text-2xl">Hesap tamam, iş nerede kalıyor?</h2>
       <p class="mt-3 max-w-2xl text-steel">
         İmalathanem ile teklifi iş emrine çevirin, üretime gönderin, sevkiyatı ve teslimi tek
         panelden takip edin. Defter ve WhatsApp mesajı arasında iş kaybolmasın.
@@ -119,12 +119,12 @@ const jsonLd: Record<string, unknown>[] = [
     </section>
 
     <section class="mt-12" aria-labelledby="diger-baslik">
-      <h2 id="diger-baslik" class="text-2xl font-semibold">Diğer araçlar</h2>
+      <h2 id="diger-baslik" class="text-2xl">Diğer araçlar</h2>
       <ul class="mt-4 grid gap-3 sm:grid-cols-2">
         {
           otherTools.map((item) => (
             <li>
-              <a class="surface lift block p-4" href={toolPath(item.slug)}>
+              <a class="surface block p-4" href={toolPath(item.slug)}>
                 <span class="font-semibold">{item.shortTitle}</span>
                 <span class="mt-1 block text-sm text-steel">{item.description}</span>
               </a>

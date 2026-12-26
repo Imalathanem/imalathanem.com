@@ -21,10 +21,10 @@ const { plan } = Astro.props;
     <a href="/#fiyatlar" class="text-sm font-semibold text-copper hover:underline">
       <span aria-hidden="true">←</span> Fiyatlara dön
     </a>
-    <h1 class="text-section mt-5 font-bold">Ödeme</h1>
+    <h1 class="text-section mt-5">Ödeme</h1>
     <div class="mt-7 grid items-start gap-5 md:grid-cols-2">
       <section class="surface p-6 sm:p-8" aria-labelledby="plan-ozeti">
-        <h2 id="plan-ozeti" class="text-lg font-semibold">Plan özeti</h2>
+        <h2 id="plan-ozeti" class="text-lg">Plan özeti</h2>
         <p class="mt-4 text-2xl font-semibold">{plan.name}</p>
         <p class="mt-2">
           <strong class="text-3xl">₺{plan.amount}</strong>
@@ -35,7 +35,7 @@ const { plan } = Astro.props;
         </ul>
       </section>
       <section class="surface p-6 sm:p-8" aria-labelledby="odeme-yontemi">
-        <h2 id="odeme-yontemi" class="text-lg font-semibold">PayTR ile kart ödemesi</h2>
+        <h2 id="odeme-yontemi" class="text-lg">PayTR ile kart ödemesi</h2>
         <div class="mt-4 rounded-lg border border-line bg-panel-sub p-4">
           <p class="font-semibold">Online ödeme henüz açık değil</p>
           <p class="mt-1 text-sm leading-relaxed text-steel">

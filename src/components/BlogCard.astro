@@ -12,9 +12,9 @@ const { post } = Astro.props;
 
 <a
   href={`/blog/${post.id}`}
-  class="hairline lift group flex flex-col overflow-hidden rounded-xl border border-ink/10 bg-card/70 backdrop-blur-sm"
+  class="group flex flex-col"
 >
-  <span class="zoom-media block">
+  <span class="block overflow-hidden rounded-3xl">
     <img
       src={unsplash(post.data.image, 900)}
       srcset={`${unsplash(post.data.image, 640)} 640w, ${unsplash(post.data.image, 1100)} 1100w`}
@@ -24,30 +24,24 @@ const { post } = Astro.props;
       height="720"
       loading="lazy"
       decoding="async"
-      class="h-44 w-full object-cover"
+      class="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
     />
   </span>
-  <div class="flex flex-1 flex-col p-6">
+  <div class="flex flex-1 flex-col pt-5">
     <time
-      class="text-xs font-semibold tracking-[0.14em] text-copper uppercase"
+      class="text-sm text-steel"
       datetime={post.data.pubDate.toISOString()}
     >
       {formatPostDate(post.data.pubDate)}
     </time>
     <h3
-      class="mt-2 text-xl font-semibold transition-colors duration-300 group-hover:text-copper"
+      class="mt-2 text-2xl group-hover:text-copper"
     >
       {post.data.title}
     </h3>
-    <p class="mt-2 flex-1 text-sm leading-relaxed text-steel">
+    <p class="mt-2 flex-1 leading-relaxed text-steel">
       {post.data.description}
     </p>
-    <span class="mt-5 flex items-center gap-1.5 text-sm font-semibold text-ink">
-      Yazıyı oku
-      <span
-        class="transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1"
-        aria-hidden="true">→</span
-      >
-    </span>
+    <span class="mt-5 text-sm font-semibold underline underline-offset-4">Yazıyı oku</span>
   </div>
 </a>

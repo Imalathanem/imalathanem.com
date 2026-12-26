@@ -1,27 +1,51 @@
 ---
+import { Image } from "astro:assets";
 import { PANEL_SIGNUP } from "../lib/links";
-import PanelMock from "./PanelMock.astro";
+import Telefon from "./Telefon.astro";
+import usta from "../assets/foto/usta.jpg";
+import isler from "../assets/ekran/isler-masaustu.webp";
+import ozet from "../assets/ekran/ozet-telefon.webp";
 ---
 
-<section class="bg-ink text-white">
-  <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 sm:py-20 lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] lg:gap-12 lg:py-24">
-    <div>
-      <p class="text-sm font-semibold text-accent">Atölye ve imalathane yazılımı</p>
-      <h1 class="text-display mt-4 font-bold">
-        İş emrinden sevkiyata <span class="text-accent">tek ekranda.</span>
-      </h1>
-      <p class="mt-5 max-w-md text-base leading-relaxed text-slate-300 sm:text-lg">
-        Siparişleri iş emrine dönüştür, üretimin hangi aşamada olduğunu gör ve sevkiyatı aynı yerden takip et.
-      </p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a class="btn-primary" href={PANEL_SIGNUP}>15 gün ücretsiz dene</a>
-        <a class="btn-ghost btn-inverse" href="#demo-talebi">Demo talep et</a>
-      </div>
-      <p class="mt-4 text-sm text-slate-300">Kart bilgisi gerekmez.</p>
+<section class="mx-auto grid max-w-[82rem] gap-14 px-5 pt-10 sm:px-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,7fr)] lg:gap-6 lg:pt-6">
+  <div class="self-center lg:pb-20">
+    <h1 class="text-display">Ustalık sizde, takibi bizde.</h1>
+    <p class="mt-6 max-w-[31rem] text-lg leading-relaxed text-steel sm:text-xl sm:leading-relaxed">
+      İmalathanem, atölyeler için iş takip programı. Kim yapıyor, ne zaman bitiyor, ne kadar alacak kaldı;
+      iş emrinden sevkiyata hepsi tek ekranda.
+    </p>
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a class="btn-primary" href={PANEL_SIGNUP}>15 gün ücretsiz dene</a>
+      <a class="btn-ghost" href="#demo-talebi">Demo talep et</a>
     </div>
-    <figure class="min-w-0 rounded-2xl border border-white/15 bg-white/8 p-2.5 sm:p-3">
-      <PanelMock class="text-ink" />
-      <figcaption class="px-2 pt-3 pb-1 text-xs text-slate-300">Örnek iş emri ekranı</figcaption>
-    </figure>
+    <p class="mt-4 text-sm text-steel">Kart bilgisi gerekmez.</p>
+  </div>
+  <div class="relative ml-auto w-full max-w-[46rem] pl-[12%] pr-[4%] lg:pl-[20%]">
+    <div class="kemer aspect-[4/5] lg:aspect-[5/6.6]">
+      <Image
+        src={usta}
+        alt="Atölyede iş başında bir usta"
+        widths={[700, 1100, 1800]}
+        sizes="(max-width: 1024px) 130vw, 1000px"
+        loading="eager"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-[27%_50%]"
+      />
+    </div>
+    <div class="ekran absolute bottom-[8%] left-0 w-[70%]">
+      <Image
+        src={isler}
+        alt="İmalathanem iş emirleri ekranı: işin adı, müşterisi, termini ve durumu"
+        widths={[600, 1000, 1600]}
+        sizes="(max-width: 1024px) 70vw, 510px"
+        loading="eager"
+      />
+    </div>
+    <Telefon
+      src={ozet}
+      alt="Telefonda atölye özeti: açık işler, geciken işler ve net alacak"
+      class="absolute -right-1 bottom-[6%] w-[29%] max-w-[12.5rem] max-sm:!rounded-[1.4rem] max-sm:!border-4 lg:-right-3"
+      loading="eager"
+    />
   </div>
 </section>

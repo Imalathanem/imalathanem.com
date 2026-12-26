@@ -25,7 +25,7 @@ export function unsplashOg(photoId: string): string {
 }
 
 export const DEFAULT_OG_IMAGE = absoluteUrl("/og.png");
-export const DEFAULT_OG_ALT = "İmalathanem logosu: atölye ve imalathane yönetim yazılımı";
+export const DEFAULT_OG_ALT = "İmalathanem: Ustalık sizde, takibi bizde. Atölye ve imalathane yönetim yazılımı";
 
 export const SITE_LOGO = absoluteUrl("/icon-512.png");
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;

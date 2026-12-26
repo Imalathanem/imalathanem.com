@@ -3,70 +3,41 @@ import { PANEL_SIGNUP } from "../lib/links";
 import { plans } from "../lib/plans";
 ---
 
-<section id="fiyatlar" class="scroll-mt-24 border-y border-line bg-card/40">
-  <div class="mx-auto max-w-6xl px-5 py-16 sm:py-20">
-    <p class="eyebrow" data-reveal>Fiyatlar</p>
-    <h2
-      class="text-section mt-4 max-w-xl font-semibold"
-      data-reveal
-      data-reveal-delay="80"
-    >
-      Atölyenin ölçeğine göre.
-    </h2>
-    <p class="mt-4 text-steel" data-reveal data-reveal-delay="150">
-      Önce 15 gün ücretsiz, kart gerekmez. Fiyatlar aylık ve KDV hariçtir.
-    </p>
-
-    <div
-      class="mt-14 grid gap-5 lg:grid-cols-3"
-      data-reveal-group
-      data-reveal-step="120"
-    >
+<section id="fiyatlar" class="bg-panel-sub">
+  <div class="mx-auto max-w-[82rem] px-5 py-20 sm:px-8 sm:py-28">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="text-section">Atölyenizin ölçeğine göre.</h2>
+      <p class="mt-5 text-lg text-steel">
+        Önce 15 gün ücretsiz, kart gerekmez. Fiyatlar aylık ve KDV hariçtir.
+      </p>
+    </div>
+    <div class="mt-14 grid items-start gap-5 lg:grid-cols-3">
       {
         plans.map((plan) => (
           <article
             class:list={[
-              "lift relative flex flex-col rounded-xl border bg-panel p-7",
-              plan.featured
-                ? "border-copper shadow-glow"
-                : "hairline border-line",
+              "flex h-full flex-col rounded-[2rem] p-7 sm:p-9",
+              plan.featured ? "bg-ink text-white" : "bg-panel",
             ]}
           >
-            {plan.featured && (
-              <p class="mb-3 flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-copper uppercase">
-                <span class="live-dot-copper" />
-                Önerilen
-              </p>
-            )}
-            <h3 class="font-display text-2xl font-semibold">{plan.name}</h3>
-            <p class="mt-1 text-sm text-steel">{plan.who}</p>
-            <p class="mono mt-6 text-4xl font-semibold tracking-tight">
-              {plan.amount === null ? (
-                <span class="font-sans">Özel teklif</span>
-              ) : (
-                <>
-                  <span data-count={String(plan.amount)} data-count-prefix="₺" data-count-format="tr">
-                    ₺{plan.amount}
-                  </span>
-                  <span class="font-sans text-base font-medium text-steel"> / ay</span>
-                </>
-              )}
+            <div class="flex items-center justify-between gap-3">
+              <h3 class="text-3xl">{plan.name}</h3>
+              {plan.featured && <span class="rounded-full bg-seftali px-3 py-1 text-sm font-semibold text-ink">Önerilen</span>}
+            </div>
+            <p class:list={["mt-2 first-letter:uppercase", plan.featured ? "text-white/75" : "text-steel"]}>{plan.who}</p>
+            <p class="mt-8 font-display text-4xl font-medium tracking-tight">
+              {plan.amount === null ? "Özel teklif" : <>₺{plan.amount}<span class="font-sans text-base font-normal tracking-normal"> / ay</span></>}
             </p>
-            <ul class="mt-6 flex flex-1 flex-col gap-2.5 text-sm">
+            <ul class="mb-9 mt-7 grid gap-3">
               {plan.items.map((item) => (
-                <li class="flex gap-2">
-                  <span class="text-copper" aria-hidden="true">
-                    ▸
-                  </span>
+                <li class="flex gap-3">
+                  <svg class:list={["mt-1 h-4 w-4 shrink-0", plan.featured ? "text-[#f79a68]" : "text-copper"]} viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 8.5 3.5 3.5 7.5-8" /></svg>
                   {item}
                 </li>
               ))}
             </ul>
             <a
-              class:list={[
-                "mt-8 w-full",
-                plan.featured ? "btn-primary" : "btn-ghost",
-              ]}
+              class:list={["mt-auto", plan.featured ? "btn-primary !bg-white !text-ink hover:!bg-seftali" : "btn-ghost"]}
               href={plan.amount === null ? "#demo-talebi" : PANEL_SIGNUP}
             >
               {plan.amount === null ? "Teklif iste" : "15 gün ücretsiz dene"}

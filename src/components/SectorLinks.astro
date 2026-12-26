@@ -1,24 +1,40 @@
 ---
+import { Image } from "astro:assets";
 import { getGuides, guidePath } from "../lib/guides";
+import { SECTOR_PHOTOS } from "../lib/images";
 
 const sectors = await getGuides("sektor");
 ---
 
-<section id="sektorler" class="mx-auto max-w-6xl px-5 pt-16 sm:pt-20">
-  <p class="eyebrow" data-reveal>Sektörler</p>
-  <h2 class="text-section mt-4 max-w-xl font-semibold" data-reveal>
-    Atölyenin işine göre başla.
-  </h2>
-  <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+<section id="sektorler" class="mx-auto max-w-[82rem] px-5 py-20 sm:px-8 sm:py-28">
+  <div class="flex flex-wrap items-end justify-between gap-5">
+    <h2 class="text-section max-w-2xl">Her atölyenin işi ayrı. Sizinkini seçin.</h2>
+    <a class="btn-ghost" href="/sektor">Tüm sektörler</a>
+  </div>
+  <ul class="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2">
     {
-      sectors.map((sector) => (
-        <li>
-          <a class="surface lift hairline block h-full p-6" href={guidePath(sector.collection, sector.id)}>
-            <h3 class="text-lg font-semibold">{sector.data.title}</h3>
-            <p class="mt-2 text-steel">{sector.data.description}</p>
-          </a>
-        </li>
-      ))
+      sectors.map((sector) => {
+        const photo = SECTOR_PHOTOS[sector.id];
+        return (
+          <li>
+            <a class="group block" href={guidePath(sector.collection, sector.id)}>
+              {photo && (
+                <span class="block overflow-hidden rounded-3xl">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    widths={[600, 1000, 1500]}
+                    sizes="(max-width: 640px) 100vw, 620px"
+                    class:list={["aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none", photo.position]}
+                  />
+                </span>
+              )}
+              <h3 class="mt-5 text-2xl group-hover:text-copper">{sector.data.title}</h3>
+              <p class="mt-2 max-w-lg text-steel">{sector.data.description}</p>
+            </a>
+          </li>
+        );
+      })
     }
   </ul>
 </section>

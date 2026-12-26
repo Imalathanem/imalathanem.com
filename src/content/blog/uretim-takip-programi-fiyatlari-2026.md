@@ -2,8 +2,8 @@
 title: "Üretim takip programı fiyatları 2026: yayımlanan fiyatlar"
 description: Atölye ve küçük imalathaneler için üretim takip programı fiyatlarını okurken nelere bakılmalı, İmalathanem fiyatı ve satın almadan önce sorulacak sorular.
 pubDate: 2026-12-12
-image: photo-1504328345606-18bbc8c9d7d1
-imageAlt: "Atölye tezgahı ve el aletleri"
+image: photo-1661446600373-125cfeadf275
+imageAlt: "Atölyesinde tek başına çalışan usta"
 ---
 
 Üretim takip programlarının fiyatları çoğu zaman karşılaştırılabilir biçimde yazılmaz: kimi KDV dahil, kimi yıllık ödemeye göre, kimi kampanyalı gösterilir. Bu sayfa, fiyat karşılaştırırken nelere bakmanız gerektiğini ve İmalathanem'in fiyatını bir arada verir.

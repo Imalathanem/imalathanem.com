@@ -5,20 +5,12 @@ import BlogCard from "./BlogCard.astro";
 const posts = (await getPublishedPosts()).slice(0, 3);
 ---
 
-<section id="blog" class="mx-auto max-w-6xl px-5 py-16 sm:py-20">
-  <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
-    <div>
-      <p class="eyebrow">Blog</p>
-      <h2 class="text-section mt-4 max-w-xl font-semibold">Atölyeden notlar.</h2>
-    </div>
+<section id="blog" class="mx-auto max-w-[82rem] px-5 py-20 sm:px-8 sm:py-28">
+  <div class="flex flex-wrap items-end justify-between gap-5">
+    <h2 class="text-section">Atölyeden notlar.</h2>
     <a class="btn-ghost" href="/blog">Tüm yazılar</a>
   </div>
-  <div
-    class="mt-12 grid gap-5 md:grid-cols-3"
-    data-reveal-group
-    data-reveal-variant="scale"
-    data-reveal-step="110"
-  >
+  <div class="mt-12 grid gap-x-6 gap-y-12 md:grid-cols-3">
     {posts.map((post) => <BlogCard post={post} />)}
   </div>
 </section>

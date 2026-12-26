@@ -2,8 +2,8 @@
 title: "İş emri defterde kalırsa üretim neden aksar"
 description: "Sözlü iş ve defter kaydı atölyede karışıklık üretir. İş emrini yazmak, üretimi başlatmanın ilk adımıdır."
 pubDate: 2026-08-04
-image: photo-1504328345606-18bbc8c9d7d1
-imageAlt: "Atölye tezgahı ve el aletleri"
+image: photo-1590880795696-20c7dfadacde
+imageAlt: "Aletlerle dolu ahşap atölyesi"
 ---
 
 Küçük atölyede iş çoğu zaman şöyle başlar: müşteri arar, bir şey söylenir, tezgaha “bunu yap” denir. Kâğıda bir satır düşer ya da hiç düşmez. Gün sonunda kim neyi yaptığını tam hatırlamaz.

@@ -1,95 +1,36 @@
 ---
-const before = [
-  "İş emri defterde, sayfası yırtılıyor",
-  "Termin tarihi kimin aklındaysa o",
-  "Sevkiyat WhatsApp grubunda kayboluyor",
-  "Ay sonunda kaç iş bitti, kimse bilmiyor",
-] as const;
+import { Image } from "astro:assets";
+import ofis from "../assets/foto/ofis.jpg";
 
-const after = [
-  "İş emri kayıtta, numarası var",
-  "Termin ekranda, geciken kırmızı",
-  "Sevkiyat irsaliyeye bağlı, plakası belli",
-  "Rapor hazır: açık, üretimde, tamamlanan",
+const rows = [
+  ["İş emri defterde, sayfası yırtılıyor.", "İş emri kayıtta, numarası var."],
+  ["Termin tarihi kimin aklındaysa o.", "Termin ekranda, geciken iş hemen görünüyor."],
+  ["Sevkiyat WhatsApp grubunda kayboluyor.", "Sevkiyat irsaliyeye bağlı, plakası belli."],
+  ["Ay sonunda kaç iş bitti, kimse bilmiyor.", "Rapor hazır: açık, üretimde, tamamlanan."],
 ] as const;
 ---
 
-<!-- overflow-x-clip: left/right reveal keyframe'leri ±34px'den basliyor,
-     dar ekranda yatay tasmayi engeller. -->
-<section class="relative overflow-x-clip border-y border-line bg-card/60">
-  <div class="relative mx-auto grid max-w-6xl gap-0 px-5 md:grid-cols-2">
-    <span
-      class="pointer-events-none absolute top-12 bottom-12 left-1/2 hidden w-px bg-gradient-to-b from-transparent via-ink/20 to-transparent md:block"
-      data-reveal="line-y"
-      aria-hidden="true"></span>
-
-    <div class="border-b border-line py-12 md:border-b-0 md:py-16 md:pr-12">
-      <p
-        class="text-xs font-semibold tracking-[0.2em] text-wait uppercase"
-        data-reveal="left"
-      >
-        Şimdi
-      </p>
-      <h2
-        class="mt-3 text-2xl font-semibold sm:text-3xl"
-        data-reveal="left"
-        data-reveal-delay="90"
-      >
-        İş emri defterde, üretim tezgahda, sevkiyat WhatsApp’ta.
-      </h2>
-      <ul
-        class="mt-6 flex flex-col gap-2.5 text-steel"
-        data-reveal-group
-        data-reveal-variant="left"
-        data-reveal-step="75"
-        data-reveal-delay="180"
-      >
+<section class="bg-panel-sub">
+  <div class="mx-auto grid max-w-[82rem] items-center gap-10 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+    <Image
+      src={ofis}
+      alt="Tezgâhta ahşap rendeleyen usta"
+      widths={[600, 1000, 1500]}
+      sizes="(max-width: 1024px) 100vw, 900px"
+      class="aspect-[4/3] w-full rounded-3xl object-cover object-[62%_50%] lg:aspect-[4/5]"
+    />
+    <div>
+      <h2 class="text-section">İş emri defterde, üretim tezgâhta, sevkiyat WhatsApp’ta kalmasın.</h2>
+      <dl class="mt-10">
         {
-          before.map((item) => (
-            <li class="flex items-start gap-2.5">
-              <span
-                class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-wait/12 text-[0.7rem] font-bold text-wait"
-                aria-hidden="true"
-              >
-                ✕
-              </span>
-              <span>{item}</span>
-            </li>
+          rows.map(([before, after]) => (
+            <div class="border-t border-ink/15 py-5 sm:grid sm:grid-cols-2 sm:gap-8">
+              <dt class="text-steel">{before}</dt>
+              <dd class="mt-1 text-lg font-semibold leading-snug sm:mt-0">{after}</dd>
+            </div>
           ))
         }
-      </ul>
-    </div>
-
-    <div class="py-12 md:py-16 md:pl-12">
-      <p class="eyebrow" data-reveal="right">İmalathanem ile</p>
-      <h2
-        class="mt-3 text-2xl font-semibold sm:text-3xl"
-        data-reveal="right"
-        data-reveal-delay="90"
-      >
-        İş emrinden üretime, sevkiyata ve tamamlamaya tek akışta yürür.
-      </h2>
-      <ul
-        class="mt-6 flex flex-col gap-2.5 text-steel"
-        data-reveal-group
-        data-reveal-variant="right"
-        data-reveal-step="75"
-        data-reveal-delay="180"
-      >
-        {
-          after.map((item) => (
-            <li class="flex items-start gap-2.5">
-              <span
-                class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ok/12 text-[0.7rem] font-bold text-ok"
-                aria-hidden="true"
-              >
-                ✓
-              </span>
-              <span>{item}</span>
-            </li>
-          ))
-        }
-      </ul>
+      </dl>
     </div>
   </div>
 </section>

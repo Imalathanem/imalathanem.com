@@ -2,33 +2,24 @@
 import { FAQS } from "../lib/faq";
 ---
 
-<section id="sss" class="border-y border-line bg-card/50">
-  <div class="mx-auto max-w-6xl px-5 py-16 sm:py-20">
-    <p class="eyebrow" data-reveal>Sık sorulanlar</p>
-    <h2
-      class="text-section mt-4 max-w-xl font-semibold"
-      data-reveal
-      data-reveal-delay="80"
-    >
-      Atölye yazılımı hakkında.
-    </h2>
-
-    <div
-      class="mt-12 flex max-w-3xl flex-col gap-3"
-      data-reveal-group
-      data-reveal-step="80"
-    >
-      {
-        FAQS.map((item, index) => (
-          <details class="faq-item" open={index === 0}>
-            <summary>
-              <span>{item.question}</span>
-              <span class="faq-icon" aria-hidden="true" />
-            </summary>
-            <div class="faq-answer">{item.answer}</div>
-          </details>
-        ))
-      }
-    </div>
+<section id="sss" class="mx-auto grid max-w-[82rem] gap-10 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
+  <div>
+    <h2 class="text-section">Aklınıza takılanlar.</h2>
+    <p class="mt-5 max-w-sm text-lg text-steel">
+      Cevabı burada yoksa <a class="font-semibold text-ink underline underline-offset-4" href="#demo-talebi">numaranızı bırakın</a>, arayalım.
+    </p>
+  </div>
+  <div class="border-t border-line">
+    {
+      FAQS.map((item, index) => (
+        <details class="faq-item" open={index === 0}>
+          <summary>
+            <span>{item.question}</span>
+            <span class="faq-icon" aria-hidden="true" />
+          </summary>
+          <div class="faq-answer text-steel">{item.answer}</div>
+        </details>
+      ))
+    }
   </div>
 </section>

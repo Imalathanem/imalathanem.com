@@ -4,8 +4,6 @@ import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import Problem from "../components/Problem.astro";
 import Features from "../components/Features.astro";
-import HowItWorks from "../components/HowItWorks.astro";
-import Gallery from "../components/Gallery.astro";
 import Pricing from "../components/Pricing.astro";
 import SectorLinks from "../components/SectorLinks.astro";
 import BlogPreview from "../components/BlogPreview.astro";
@@ -94,13 +92,11 @@ const jsonLd: Record<string, unknown>[] = [
   <Header />
   <main id="icerik">
     <Hero />
-    <Features />
-    <HowItWorks />
     <Problem />
-    <Gallery />
+    <Features />
+    <SectorLinks />
     <Pricing />
     <Faq />
-    <SectorLinks />
     <ToolsPreview />
     <BlogPreview />
     <FinalCta />

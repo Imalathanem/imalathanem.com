@@ -5,72 +5,63 @@ import DemoRequest from "./DemoRequest.astro";
 const whatsapp = import.meta.env.PUBLIC_WHATSAPP_NUMBER?.trim();
 ---
 
-<footer class="border-t border-line bg-panel">
-  <div
-    class="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-12 sm:flex-row sm:items-center sm:justify-between"
-    data-reveal
-  >
-    <div>
-      <a href="/" class="inline-block">
-        <img src="/logo/imalathanem-logo-renkli.svg" alt="İmalathanem" width="195" height="36" />
-      </a>
-      <p class="mt-2 text-sm text-steel">
-        Atölye ve imalathane yönetim yazılımı. İş emrinden teslimata.
-      </p>
-    </div>
-    <nav
-      class="flex flex-wrap gap-x-5 gap-y-2.5 text-sm text-steel"
-      aria-label="Alt menü"
-    >
-      <a class="nav-link" href="/#nasil-calisir">Nasıl çalışır</a>
-      <a class="nav-link" href="/#ozellikler">Özellikler</a>
-      <a class="nav-link" href="/#sss">Sık sorulanlar</a>
-      <a class="nav-link" href="/blog">Atölye blogu</a>
-      <a class="nav-link" href="/araclar">Hesaplama araçları</a>
-      <a class="nav-link" href="/sablonlar">Ücretsiz şablonlar</a>
-      <a class="nav-link" href="/rehber">Rehberler</a>
-      <a class="nav-link" href="/sektor">Sektörler</a>
-      <a class="nav-link" href="/sozluk">İmalat sözlüğü</a>
-      <a class="nav-link" href="/rss.xml">RSS</a>
-      <a class="nav-link" href={PANEL_LOGIN}>Giriş</a>
-      <a class="nav-link" href={PANEL_SIGNUP}>Hemen başla</a>
-    </nav>
-  </div>
-  <section
-    id="iletisim"
-    aria-labelledby="iletisim-baslik"
-    class="scroll-mt-24 border-t border-line"
-  >
-    <div class="mx-auto max-w-6xl px-5 py-8">
-      <h2 id="iletisim-baslik" class="font-display text-lg font-semibold">İletişim</h2>
-      <dl class="mt-4 grid gap-4 text-sm sm:grid-cols-3">
-        <div>
-          <dt class="font-medium">Genel bilgi ve demo</dt>
-          <dd><a class="nav-link text-steel underline" href="mailto:merhaba@imalathanem.com">merhaba@imalathanem.com</a></dd>
-        </div>
-        <div>
-          <dt class="font-medium">Teknik destek</dt>
-          <dd><a class="nav-link text-steel underline" href="mailto:destek@imalathanem.com">destek@imalathanem.com</a></dd>
-        </div>
-        <div>
-          <dt class="font-medium">Fatura ve ödeme</dt>
-          <dd><a class="nav-link text-steel underline" href="mailto:fatura@imalathanem.com">fatura@imalathanem.com</a></dd>
-        </div>
-      </dl>
-      {whatsapp && /^[1-9]\d{6,14}$/.test(whatsapp) && (
-        <a class="btn-ghost mt-5" href={`https://wa.me/${whatsapp}`}>WhatsApp’tan yaz</a>
-      )}
+<footer>
+  <section id="iletisim" aria-labelledby="iletisim-baslik" class="mx-auto max-w-[82rem] px-5 py-20 sm:px-8 sm:py-28">
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
+      <div>
+        <h2 id="iletisim-baslik" class="text-section">Bir çay içimi konuşalım.</h2>
+        <p class="mt-5 max-w-md text-lg text-steel">Atölyenizin nasıl çalıştığını anlatın, programı sizin işiniz üzerinden gösterelim.</p>
+        <dl class="mt-10 grid gap-5">
+          <div>
+            <dt class="text-steel">Genel bilgi ve demo</dt>
+            <dd><a class="nav-link text-lg font-semibold" href="mailto:merhaba@imalathanem.com">merhaba@imalathanem.com</a></dd>
+          </div>
+          <div>
+            <dt class="text-steel">Teknik destek</dt>
+            <dd><a class="nav-link text-lg font-semibold" href="mailto:destek@imalathanem.com">destek@imalathanem.com</a></dd>
+          </div>
+          <div>
+            <dt class="text-steel">Fatura ve ödeme</dt>
+            <dd><a class="nav-link text-lg font-semibold" href="mailto:fatura@imalathanem.com">fatura@imalathanem.com</a></dd>
+          </div>
+        </dl>
+        {whatsapp && /^[1-9]\d{6,14}$/.test(whatsapp) && (
+          <a class="btn-ghost mt-8" href={`https://wa.me/${whatsapp}`}>WhatsApp’tan yaz</a>
+        )}
+      </div>
       <DemoRequest />
     </div>
   </section>
-  <div
-    class="flex flex-col items-center gap-2 border-t border-ink/10 py-4 text-xs text-steel sm:flex-row sm:justify-center sm:gap-5"
-  >
-    <p>© 2026 İmalathanem</p>
-    <nav class="flex flex-wrap justify-center gap-x-4 gap-y-1" aria-label="Yasal">
-      <a class="nav-link" href="/kvkk">KVKK Aydınlatma Metni</a>
-      <a class="nav-link" href="/gizlilik">Gizlilik ve Çerezler</a>
-      <a class="nav-link" href="/kullanim-kosullari">Kullanım Koşulları</a>
-    </nav>
+  <div class="border-t border-line">
+    <div class="mx-auto grid max-w-[82rem] gap-10 px-5 py-14 sm:px-8 md:grid-cols-[minmax(0,1fr)_auto] md:gap-20">
+      <div>
+        <a href="/" class="inline-block">
+          <img src="/logo/imalathanem-logo-renkli.svg" alt="İmalathanem" width="195" height="36" />
+        </a>
+        <p class="mt-4 max-w-xs text-steel">Atölye ve imalathane yönetim yazılımı. İş emrinden teslimata.</p>
+      </div>
+      <nav class="grid grid-cols-2 gap-x-12 gap-y-3 sm:grid-cols-3" aria-label="Alt menü">
+        <a class="nav-link" href="/#nasil-calisir">Nasıl çalışır</a>
+        <a class="nav-link" href="/#ozellikler">Özellikler</a>
+        <a class="nav-link" href="/#sss">Sık sorulanlar</a>
+        <a class="nav-link" href="/araclar">Hesaplama araçları</a>
+        <a class="nav-link" href="/sablonlar">Ücretsiz şablonlar</a>
+        <a class="nav-link" href="/sektor">Sektörler</a>
+        <a class="nav-link" href="/blog">Atölye blogu</a>
+        <a class="nav-link" href="/rehber">Rehberler</a>
+        <a class="nav-link" href="/sozluk">İmalat sözlüğü</a>
+        <a class="nav-link" href={PANEL_LOGIN}>Giriş</a>
+        <a class="nav-link" href={PANEL_SIGNUP}>Hemen başla</a>
+        <a class="nav-link" href="/rss.xml">RSS</a>
+      </nav>
+    </div>
+    <div class="mx-auto flex max-w-[82rem] flex-wrap justify-between gap-x-8 gap-y-3 px-5 pb-10 text-sm text-steel sm:px-8">
+      <p>© 2026 İmalathanem</p>
+      <nav class="flex flex-wrap gap-x-6 gap-y-2" aria-label="Yasal">
+        <a class="nav-link" href="/kvkk">KVKK Aydınlatma Metni</a>
+        <a class="nav-link" href="/gizlilik">Gizlilik ve Çerezler</a>
+        <a class="nav-link" href="/kullanim-kosullari">Kullanım Koşulları</a>
+      </nav>
+    </div>
   </div>
 </footer>

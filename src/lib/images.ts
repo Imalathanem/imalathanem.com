@@ -1,12 +1,17 @@
+import type { ImageMetadata } from "astro";
+import metal from "../assets/foto/metal.jpg";
+import mobilya from "../assets/foto/mobilya.jpg";
+import tekstil from "../assets/foto/tekstil.jpg";
+import tezgah from "../assets/foto/tezgah.jpg";
+
 export function unsplash(photoId: string, width: number): string {
   return `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=${width}&q=80`;
 }
 
-export const PHOTOS = {
-  hero: "photo-1504328345606-18bbc8c9d7d1",
-  stock: "photo-1553413077-190dd305871c",
-  production: "photo-1565043666747-69f6646db940",
-  gallery1: "photo-1581091226825-a6a2a5aee158",
-  gallery2: "photo-1581092918056-0c4c3acd3789",
-  gallery3: "photo-1581092160562-40aa08e78837",
-} as const;
+/** Sektör sayfalarının fotoğrafları (Unsplash lisansı). Anahtar: içerik dosyasının adı. */
+export const SECTOR_PHOTOS: Record<string, { src: ImageMetadata; alt: string; position: string }> = {
+  "mermer-granit": { src: tezgah, alt: "Mermer tezgâhlı mutfak", position: "object-[50%_70%]" },
+  "metal-cnc": { src: metal, alt: "Abkant preste sac büken operatör", position: "object-center" },
+  mobilya: { src: mobilya, alt: "Ahşap parçayı ölçen marangoz", position: "object-center" },
+  "fason-tekstil": { src: tekstil, alt: "Dikiş makinesinde çalışan usta", position: "object-left" },
+};

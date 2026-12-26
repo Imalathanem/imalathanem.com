@@ -26,8 +26,8 @@ const jsonLd: Record<string, unknown> = {
 <Layout title={`Ücretsiz Atölye Hesaplama Araçları | ${SITE_NAME}`} description={description} jsonLd={jsonLd}>
   <Header />
   <main id="icerik" class="mx-auto max-w-6xl px-5 py-16">
-    <p class="text-sm font-semibold tracking-[0.18em] text-copper uppercase">Araçlar</p>
-    <h1 class="mt-3 text-4xl font-semibold sm:text-5xl">Atölye hesapları, tek tıkla.</h1>
+    <p class="text-sm font-semibold text-copper">Araçlar</p>
+    <h1 class="mt-3 text-4xl sm:text-5xl">Atölye hesapları, tek tıkla.</h1>
     <p class="mt-4 max-w-xl text-lg text-steel">
       Kayıt gerekmez, ücretsizdir. Teklif vermeden önce ağırlığı, maliyeti ve vergiyi hesaplayın.
     </p>
@@ -35,10 +35,10 @@ const jsonLd: Record<string, unknown> = {
       {
         TOOLS.map((tool) => (
           <li>
-            <a class="surface lift hairline block h-full p-6" href={toolPath(tool.slug)}>
-              <h2 class="text-xl font-semibold">{tool.title}</h2>
+            <a class="surface block h-full p-6" href={toolPath(tool.slug)}>
+              <h2 class="text-xl">{tool.title}</h2>
               <p class="mt-2 text-steel">{tool.description}</p>
-              <span class="mt-4 inline-block font-medium text-copper">Hesapla →</span>
+              <span class="mt-4 inline-block font-medium text-copper">Hesapla</span>
             </a>
           </li>
         ))
