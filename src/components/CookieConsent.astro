@@ -1,0 +1,99 @@
+---
+/**
+ * Microsoft Clarity izni. Ziyaretçi kabul etmeden Clarity'ye hiçbir istek gitmez.
+ * Yalnızca canlı alan adında çalışır; yerel ve önizleme sürümleri veri göndermez.
+ */
+---
+
+<section
+  id="cerez-tercihi"
+  class="surface fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl p-5 text-base sm:flex sm:items-center sm:gap-6"
+  aria-label="Çerez tercihi"
+  tabindex="-1"
+  hidden
+>
+  <p class="flex-1">
+    Siteyi iyileştirmek için ziyaretinizi Microsoft Clarity ile kaydedelim mi?
+    <a class="underline underline-offset-4" href="/gizlilik">Ayrıntılar</a>
+  </p>
+  <div class="mt-4 flex gap-3 sm:mt-0">
+    <button type="button" class="btn-ghost flex-1" data-consent="denied">Reddet</button>
+    <button type="button" class="btn-ghost flex-1 whitespace-nowrap" data-consent="granted">Kabul et</button>
+  </div>
+</section>
+
+<script>
+  const PROJECT_ID = "zza6aeul5f";
+  const PRODUCTION_HOSTS = ["imalathanem.com", "www.imalathanem.com"];
+  const CONSENT_KEY = "imalathanem.clarityConsent";
+
+  type Consent = "granted" | "denied";
+  type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[] };
+  const page = window as Window & { clarity?: ClarityFn };
+
+  // Depolama kapalıysa seçim saklanamaz; onay yok sayılır.
+  function readConsent(): string | null {
+    try {
+      return localStorage.getItem(CONSENT_KEY);
+    } catch {
+      return "denied";
+    }
+  }
+
+  function saveConsent(consent: Consent): Consent {
+    try {
+      localStorage.setItem(CONSENT_KEY, consent);
+      return consent;
+    } catch {
+      return "denied";
+    }
+  }
+
+  function sendConsent(analytics: Consent) {
+    page.clarity?.("consentv2", { ad_Storage: "denied", analytics_Storage: analytics });
+  }
+
+  function loadClarity() {
+    if (page.clarity) return;
+    // Betik yüklenene kadar çağrıları sırada tutan resmi Clarity kuyruğu.
+    const queue: ClarityFn = (...args) => {
+      (queue.q ??= []).push(args);
+    };
+    page.clarity = queue;
+    sendConsent("granted");
+
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.clarity.ms/tag/${PROJECT_ID}`;
+    document.head.append(script);
+  }
+
+  const bar = document.querySelector<HTMLElement>("#cerez-tercihi");
+
+  if (bar && PRODUCTION_HOSTS.includes(location.hostname)) {
+    const consent = readConsent();
+    if (consent === "granted") loadClarity();
+    bar.hidden = consent === "granted" || consent === "denied";
+
+    bar.querySelectorAll<HTMLButtonElement>("[data-consent]").forEach((button) =>
+      button.addEventListener("click", () => {
+        bar.hidden = true;
+        if (saveConsent(button.dataset.consent as Consent) === "granted") {
+          loadClarity();
+        } else if (page.clarity) {
+          // Çerezleri siler; yenileme çalışan kaydı tamamen durdurur.
+          sendConsent("denied");
+          location.reload();
+        }
+      }),
+    );
+
+    document.querySelectorAll<HTMLButtonElement>("[data-cookie-settings]").forEach((button) => {
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        bar.hidden = false;
+        bar.focus();
+      });
+    });
+  }
+</script>
