@@ -8,17 +8,21 @@
 <section
   id="cerez-tercihi"
   class="surface fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl p-5 text-base sm:flex sm:items-center sm:gap-6"
-  aria-label="Çerez tercihi"
+  aria-labelledby="cerez-basligi"
   tabindex="-1"
   hidden
 >
-  <p class="flex-1">
-    Siteyi iyileştirmek için ziyaretinizi Microsoft Clarity ile kaydedelim mi?
-    <a class="underline underline-offset-4" href="/gizlilik">Ayrıntılar</a>
-  </p>
-  <div class="mt-4 flex gap-3 sm:mt-0">
-    <button type="button" class="btn-ghost flex-1" data-consent="denied">Reddet</button>
-    <button type="button" class="btn-ghost flex-1 whitespace-nowrap" data-consent="granted">Kabul et</button>
+  <div class="flex-1">
+    <h2 id="cerez-basligi" class="font-semibold">Çerez Politikası</h2>
+    <p class="mt-1">
+      Zorunlu olmayan çerezleri yalnızca izin verirseniz kullanırız. Kabul ederseniz Microsoft Clarity
+      çerezleriyle ziyaretinizi izleriz; reklam çerezi kullanmayız.{" "}
+      <a class="underline underline-offset-4" href="/gizlilik">Çerez politikasının tamamı</a>
+    </p>
+  </div>
+  <div class="mt-4 flex flex-col gap-3 sm:mt-0">
+    <button type="button" class="btn-ghost" data-consent="denied">Reddet</button>
+    <button type="button" class="btn-ghost whitespace-nowrap" data-consent="granted">Çerezleri kabul et</button>
   </div>
 </section>
 
